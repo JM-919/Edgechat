@@ -64,37 +64,43 @@ class_name = "Scheduler"
 name = "USER_INBOX"
 class_name = "UserInbox"
 
-[[migrations]]
-tag = "v1"
-new_sqlite_classes = ["ChannelRoom", "Scheduler"]
-
-[[migrations]]
-tag = "v2"
-new_sqlite_classes = ["UserInbox"]
-
 [[durable_objects.bindings]]
 name = "INSTANCE_BRIDGE"
 class_name = "InstanceBridge"
-
-[[migrations]]
-tag = "v3"
-new_sqlite_classes = ["InstanceBridge"]
 
 [[durable_objects.bindings]]
 name = "VOICE_CALL"
 class_name = "VoiceCall"
 
-[[migrations]]
-tag = "v4"
-new_sqlite_classes = ["VoiceCall"]
-
 [[durable_objects.bindings]]
 name = "TELEGRAM_NOTIFICATIONS"
 class_name = "TelegramNotifications"
 
-[[migrations]]
-tag = "v5"
-new_sqlite_classes = ["TelegramNotifications"]
+# 使用声明式 exports 注册 Durable Object 类。
+# 该 Worker 曾以 exports 流程部署，Cloudflare 不允许回退到旧式 migrations。
+[exports.ChannelRoom]
+type = "durable-object"
+storage = "sqlite"
+
+[exports.Scheduler]
+type = "durable-object"
+storage = "sqlite"
+
+[exports.UserInbox]
+type = "durable-object"
+storage = "sqlite"
+
+[exports.InstanceBridge]
+type = "durable-object"
+storage = "sqlite"
+
+[exports.VoiceCall]
+type = "durable-object"
+storage = "sqlite"
+
+[exports.TelegramNotifications]
+type = "durable-object"
+storage = "sqlite"
 
 [assets]
 directory = "./frontend/dist"
