@@ -278,6 +278,26 @@
 }
 
 /* 紧凑只压缩容器留白；触屏保留完整点按面积，包括「更多」和撤销菜单。 */
+/* 移动端：创建表单与邀请卡片改为单列，避免固定列宽叠加后超出屏幕。 */
+@media (max-width: 56rem) {
+  .invite-create-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .invite-create-form > .ui-button {
+    width: 100%;
+  }
+
+  .admin-invite-card {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .admin-invite-card__actions {
+    width: 100%;
+  }
+}
+
 @media (max-width: 40rem), (pointer: coarse) {
   .admin-invite-card__actions .ui-button,
   .admin-invite-menu__popover button {

@@ -23,7 +23,7 @@ function fixture() {
   const queries = [];
   const db = createD1Adapter(database);
   const env = { DB: { ...db, prepare(sql) { queries.push(sql); return db.prepare(sql); } }, SESSIONS: createKvAdapter(),
-    EDGECHAT_TURNSTILE_SECRET_KEY: 'test-secret',
+    ZYCHAT_TURNSTILE_SECRET_KEY: 'test-secret',
     LOGIN_RATE_LIMITER: { async limit() { return { success: true }; } },
     API_RATE_LIMITER: { async limit() { return { success: true }; } },
   };
@@ -95,7 +95,7 @@ test('错误 action、上游故障和缺失 Secret 不放行，也不写尝试�
   await assert.rejects(verifyLoginSecurity(f.env, req, 'token'), { code: 'verification_failed' });
   mock.mock.mockImplementation(async () => { throw new Error('sensitive upstream error'); });
   await assert.rejects(verifyLoginSecurity(f.env, req, 'token'), { code: 'verification_unavailable' });
-  delete f.env.EDGECHAT_TURNSTILE_SECRET_KEY;
+  delete f.env.ZYCHAT_TURNSTILE_SECRET_KEY;
   await assert.rejects(verifyLoginSecurity(f.env, req, 'token'), { code: 'verification_unavailable' });
   assert.equal(f.changes(), before);
 });
@@ -159,7 +159,7 @@ test('Actions 模板默认带原生限流，Secret 使用 secret put，前端逐
   assert.match(config, /name = "LOGIN_RATE_LIMITER"[\s\S]*?limit = 10, period = 60/);
   assert.match(config, /name = "API_RATE_LIMITER"[\s\S]*?limit = 120, period = 60/);
   const workflow = readFileSync(new URL('../.github/workflows/deploy-worker.yml', import.meta.url), 'utf8');
-  assert.match(workflow, /wrangler secret put EDGECHAT_TURNSTILE_SECRET_KEY --config wrangler.ci.toml/);
+  assert.match(workflow, /wrangler secret put ZYCHAT_TURNSTILE_SECRET_KEY --config wrangler.ci.toml/);
   const component = readFileSync(new URL('../frontend/src/components/LoginVerification.vue', import.meta.url), 'utf8');
   assert.match(component, /execution: 'execute'/);
   assert.match(component, /onBeforeUnmount/);

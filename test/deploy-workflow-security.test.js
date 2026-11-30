@@ -60,11 +60,11 @@ test("Cloudflare 生产凭据只注入实际调用 Cloudflare 的步骤", () => 
 test("Actions 在管理员初始化后、发布前验证可登录超管，并拒绝只填一项凭据", () => {
 	const generation = getStep("Sync administrator credentials (optional)");
 	assert.match(generation, /node \.github\/scripts\/sync-admin-credentials\.ts/);
-	assert.match(generation, /EDGECHAT_D1_DATABASE_ID: \$\{\{ steps\.ensure_resources\.outputs\.d1_database_id \}\}/);
-	assert.match(generation, /elif \[\[ -n "\$EDGECHAT_ADMIN_USERNAME" \|\| -n "\$EDGECHAT_ADMIN_PASSWORD" \]\]/);
+	assert.match(generation, /ZYCHAT_D1_DATABASE_ID: \$\{\{ steps\.ensure_resources\.outputs\.d1_database_id \}\}/);
+	assert.match(generation, /elif \[\[ -n "\$ZYCHAT_ADMIN_USERNAME" \|\| -n "\$ZYCHAT_ADMIN_PASSWORD" \]\]/);
 	assert.match(generation, /exit 1/);
 	assert.match(getStep("Verify login administrator"), /prepare-d1-migrations\.mjs --verify-admin/);
-	assert.match(getStep("Verify login administrator"), /EDGECHAT_D1_DATABASE_ID: \$\{\{ steps\.ensure_resources\.outputs\.d1_database_id \}\}/);
+	assert.match(getStep("Verify login administrator"), /ZYCHAT_D1_DATABASE_ID: \$\{\{ steps\.ensure_resources\.outputs\.d1_database_id \}\}/);
 	assert.ok(workflow.indexOf("      - name: Sync administrator credentials") < workflow.indexOf("      - name: Verify login administrator"));
 	assert.ok(workflow.indexOf("      - name: Verify login administrator") < workflow.indexOf("      - name: Deploy worker"));
 });
@@ -93,10 +93,10 @@ test("首次部署自动创建密钥，普通部署保留密钥，手动轮换�
 	assert.match(prepareStep, /prepare-worker-encryption-secret\.mjs/);
 	assert.match(
 		prepareStep,
-		/EDGECHAT_ENCRYPTION_KEYRING: \$\{\{ secrets\.EDGECHAT_ENCRYPTION_KEYRING \}\}/,
+		/ZYCHAT_ENCRYPTION_KEYRING: \$\{\{ secrets\.ZYCHAT_ENCRYPTION_KEYRING \}\}/,
 	);
-	assert.match(prepareStep, /EDGECHAT_APPLY_ENCRYPTION_KEYRING:/);
-	assert.match(prepareStep, /EDGECHAT_ROTATE_ENCRYPTION_KEY:/);
+	assert.match(prepareStep, /ZYCHAT_APPLY_ENCRYPTION_KEYRING:/);
+	assert.match(prepareStep, /ZYCHAT_ROTATE_ENCRYPTION_KEY:/);
 	assert.match(workflow, /apply_encryption_keyring:/);
 	assert.match(workflow, /rotate_encryption_key:/);
 
@@ -122,7 +122,7 @@ test("资源确认脚本仅复用配置的 KV 标题，避免隐式共享会话�
 	const resourceStep = getStep("Ensure Cloudflare resources");
 	assert.match(
 		resourceStep,
-		/EDGECHAT_KV_NAMESPACE_TITLE: \$\{\{ vars\.EDGECHAT_KV_NAMESPACE_TITLE \|\| 'cfchat-sessions' \}\}/,
+		/ZYCHAT_KV_NAMESPACE_TITLE: \$\{\{ vars\.ZYCHAT_KV_NAMESPACE_TITLE \|\| 'cfchat-sessions' \}\}/,
 	);
 });
 
@@ -145,14 +145,14 @@ test("S3 uses one optional repository secret with safe deployment ordering and n
   const custom = getStep('Configure custom S3 secret (optional)');
   const restore = getStep('Restore native R2 selection (optional)');
   for (const step of [custom, restore, getStep('Ensure Cloudflare resources')]) {
-    assert.match(step, /EDGECHAT_S3: \$\{\{ secrets\.EDGECHAT_S3 \}\}/);
+    assert.match(step, /ZYCHAT_S3: \$\{\{ secrets\.ZYCHAT_S3 \}\}/);
     assert.doesNotMatch(step.split('run:')[1] || '', /\$\{\{ secrets\./);
   }
-  assert.match(custom, /printf '%s' "\$EDGECHAT_S3" \| npx wrangler secret put EDGECHAT_S3/);
+  assert.match(custom, /printf '%s' "\$ZYCHAT_S3" \| npx wrangler secret put ZYCHAT_S3/);
   assert.match(custom, /!= "r2"/);
   assert.match(restore, /== "r2"/);
-  assert.match(restore, /printf '%s' 'r2' \| npx wrangler secret put EDGECHAT_S3/);
+  assert.match(restore, /printf '%s' 'r2' \| npx wrangler secret put ZYCHAT_S3/);
   assert.ok(workflow.indexOf('      - name: Configure custom S3') < workflow.indexOf('      - name: Prepare Worker encryption secret'));
   assert.ok(workflow.indexOf('      - name: Restore native R2') > workflow.indexOf('      - name: Deploy worker'));
-  assert.doesNotMatch(workflow, /secret delete EDGECHAT_S3/);
+  assert.doesNotMatch(workflow, /secret delete ZYCHAT_S3/);
 });

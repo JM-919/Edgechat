@@ -1,5 +1,5 @@
 // 部署工具与 Worker 共用采集、判定规则；这里不依赖 Node，也不执行修复或业务数据查询。
-export const D1_MIGRATION_LEDGER = 'edgechat_schema_migrations';
+export const D1_MIGRATION_LEDGER = 'zychat_schema_migrations';
 
 type Row = Record<string, string | number | null>;
 export type SchemaQuery = (sql: string) => Promise<Row[]>;

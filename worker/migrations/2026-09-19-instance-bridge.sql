@@ -78,7 +78,7 @@ CREATE INDEX IF NOT EXISTS idx_bridge_receipts_expiry ON bridge_receipts(expires
 -- 在真实 INSERT 事务内登记，HTTP/WS/移动 API 都不会遗漏，也不会把旧历史补入队列。
 CREATE TRIGGER IF NOT EXISTS enqueue_instance_bridge_message
 AFTER INSERT ON messages
-WHEN NEW.sender_kind = 'local' AND NEW.source = 'edgechat'
+WHEN NEW.sender_kind = 'local' AND NEW.source = 'zychat'
   AND NEW.attachment_key IS NULL AND NEW.deleted_at IS NULL
 BEGIN
   UPDATE instance_bindings SET discarded_count = discarded_count + 1, last_error = 'queue_full'

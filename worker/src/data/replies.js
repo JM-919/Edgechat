@@ -70,7 +70,7 @@ export async function getMessageSourceReference(db, { channelId, messageId }) {
 		.all();
 	if (!results[0]?.source_message_id) return null;
 	return {
-		source: String(results[0].source || "edgechat"),
+		source: String(results[0].source || "zychat"),
 		sourceMessageId: String(results[0].source_message_id),
 	};
 }

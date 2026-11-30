@@ -31,7 +31,7 @@ function exportReport() {
   const url = URL.createObjectURL(new Blob([JSON.stringify(report.value, null, 2)], { type: 'application/json' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = `edgechat-diagnostics-${report.value.checkedAt.slice(0, 10)}.json`;
+  link.download = `zychat-diagnostics-${report.value.checkedAt.slice(0, 10)}.json`;
   link.click();
   URL.revokeObjectURL(url);
 }

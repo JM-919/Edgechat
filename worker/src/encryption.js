@@ -1,6 +1,6 @@
-const MESSAGE_V1_PREFIX = 'edgechat:enc:v1:';
-const MESSAGE_V2_PREFIX = 'edgechat:enc:v2:';
-const SECRET_PREFIX = 'edgechat:secret:v1:';
+const MESSAGE_V1_PREFIX = 'zychat:enc:v1:';
+const MESSAGE_V2_PREFIX = 'zychat:enc:v2:';
+const SECRET_PREFIX = 'zychat:secret:v1:';
 const KEY_ID_PATTERN = /^[A-Za-z0-9._-]{1,64}$/;
 const AES_KEY_BYTES = 32;
 const NONCE_BYTES = 12;
@@ -46,11 +46,11 @@ function getKeyringSource(source) {
     };
   }
 
-  const legacyRaw = String(source?.EDGECHAT_ENCRYPTION_KEYRING || '');
-  const activeKeyId = String(source?.EDGECHAT_ENCRYPTION_ACTIVE_KEY_ID || '');
+  const legacyRaw = String(source?.ZYCHAT_ENCRYPTION_KEYRING || '');
+  const activeKeyId = String(source?.ZYCHAT_ENCRYPTION_ACTIVE_KEY_ID || '');
   const generatedKeys = Object.entries(source || {})
     .map(([bindingName, value]) => {
-      const match = /^EDGECHAT_ENCRYPTION_KEY_(\d+)$/.exec(bindingName);
+      const match = /^ZYCHAT_ENCRYPTION_KEY_(\d+)$/.exec(bindingName);
       return match ? [`auto-v${Number(match[1])}`, String(value || '')] : null;
     })
     .filter(Boolean)
@@ -73,7 +73,7 @@ function parseLegacyKeyring(raw) {
   try {
     payload = JSON.parse(raw);
   } catch {
-    throw new Error('EDGECHAT_ENCRYPTION_KEYRING must be valid JSON');
+    throw new Error('ZYCHAT_ENCRYPTION_KEYRING must be valid JSON');
   }
 
   const activeKeyId = String(payload?.activeKeyId || '');
@@ -107,7 +107,7 @@ function addKey(keys, keyId, encodedKey) {
 export function loadEncryptionKeyring(source) {
   const keyringSource = getKeyringSource(source);
   if (!keyringSource.legacyRaw && keyringSource.generatedKeys.length === 0) {
-    throw new Error('EDGECHAT_ENCRYPTION_KEYRING is required');
+    throw new Error('ZYCHAT_ENCRYPTION_KEYRING is required');
   }
   if (keyringSource.cacheKey === cachedRawKeyring && cachedKeyring) {
     return cachedKeyring;
@@ -146,22 +146,22 @@ async function getCryptoKey(keyring, keyId) {
 
 function messageAad(channelId, senderId) {
   // 把密文绑定到原会话与发送者，防止数据库中的密文被挪到另一条消息后仍能通过认证。
-  return encoder.encode(`edgechat:message:v1:${Number(channelId)}:${Number(senderId)}`);
+  return encoder.encode(`zychat:message:v1:${Number(channelId)}:${Number(senderId)}`);
 }
 
 function externalMessageAad(channelId, senderContext) {
   // 外部用户没有本地数值账号，v2 使用来源与外部 ID 绑定密文，同时保留 v1 本地消息兼容性。
-  return encoder.encode(`edgechat:message:v2:${Number(channelId)}:${String(senderContext)}`);
+  return encoder.encode(`zychat:message:v2:${Number(channelId)}:${String(senderContext)}`);
 }
 
 function attachmentAad(objectKey) {
   // R2 对象键参与认证，避免同一份密文被替换到其他下载地址。
-  return encoder.encode(`edgechat:attachment:v1:${String(objectKey)}`);
+  return encoder.encode(`zychat:attachment:v1:${String(objectKey)}`);
 }
 
 function secretAad(context) {
   // 配置密文绑定到明确用途，避免数据库中的 Bot Token 与 Webhook Secret 被互换后仍能解密。
-  return encoder.encode(`edgechat:secret:v1:${String(context)}`);
+  return encoder.encode(`zychat:secret:v1:${String(context)}`);
 }
 
 export function isEncryptedMessageContent(value) {

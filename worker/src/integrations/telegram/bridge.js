@@ -14,7 +14,7 @@ import { sendTelegramMedia, sendTelegramText } from "./client.js";
 import {
 	deleteImportedTelegramAttachment,
 	importTelegramAttachment,
-	loadEdgeChatAttachment,
+	loadZYChatAttachment,
 	TELEGRAM_FILE_SKIP_REASON,
 } from "./files.js";
 
@@ -90,7 +90,7 @@ async function sendMessageToTelegram(env, botToken, mapping, message, replyToMes
 		return;
 	}
 
-	const loaded = await loadEdgeChatAttachment(env, message.attachment);
+	const loaded = await loadZYChatAttachment(env, message.attachment);
 	if (!loaded.file) {
 		logBridgeFailure("telegram outbound attachment skipped", {
 			roomId: Number(mapping.channelId),
@@ -134,7 +134,7 @@ function telegramReplyMessageId(reference, telegramChatId) {
 	return Number.isInteger(messageId) && messageId > 0 ? messageId : null;
 }
 
-export async function forwardEdgeChatMessageToTelegram(env, { room, message }) {
+export async function forwardZYChatMessageToTelegram(env, { room, message }) {
 	if (!isGroupChannelKind(room.kind) || !isLocalBridgeMessage(message)) {
 		return;
 	}

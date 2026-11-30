@@ -7,7 +7,7 @@ const dirname = fileURLToPath(new URL('.', import.meta.url));
 
 export default mergeConfig(baseConfig, {
   define: {
-    'globalThis.__EDGECHAT_DEMO__': 'true'
+    'globalThis.__ZYCHAT_DEMO__': 'true'
   },
   resolve: {
     alias: [

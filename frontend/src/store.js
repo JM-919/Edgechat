@@ -27,8 +27,8 @@ function collectLoginNetwork(session) {
   loginProbeController = controller;
   // 探测失败不影响登录；先记一次性 ID，刷新和重新进入后台时不重复加载或探测。
   void (async () => {
-    if (localStorage.getItem('edgechat.login-probe') === session.loginProbeId) return;
-    localStorage.setItem('edgechat.login-probe', session.loginProbeId);
+    if (localStorage.getItem('zychat.login-probe') === session.loginProbeId) return;
+    localStorage.setItem('zychat.login-probe', session.loginProbeId);
     const { probeWebRtc } = await import('./login-network.ts');
     if (controller.signal.aborted) return;
     const result = await probeWebRtc({ signal: controller.signal });
@@ -42,7 +42,7 @@ const state = reactive({
   token: isDemoMode ? runtimeSessionToken : getStoredToken(),
   session: null,
   site: {
-    siteName: 'Edgechat',
+    siteName: 'ZY-Chat',
     siteIconUrl: '',
     colorTheme: 'default'
   }
@@ -168,7 +168,7 @@ function refreshAuthorization() {
 
 function setSite(site) {
   state.site = {
-    siteName: String(site?.siteName || 'Edgechat').trim() || 'Edgechat',
+    siteName: String(site?.siteName || 'ZY-Chat').trim() || 'ZY-Chat',
     siteIconUrl: String(site?.siteIconUrl || '').trim(),
     colorTheme: normalizeSiteColorTheme(site?.colorTheme)
   };

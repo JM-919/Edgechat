@@ -20,7 +20,7 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
-          token: ${{ secrets.EDGECHAT_SYNC_TOKEN || github.token }}
+          token: ${{ secrets.ZYCHAT_SYNC_TOKEN || github.token }}
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
@@ -28,6 +28,6 @@ jobs:
       - name: Merge marked upstream update and dispatch deployment
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          EDGECHAT_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-          EDGECHAT_HAS_SYNC_TOKEN: ${{ secrets.EDGECHAT_SYNC_TOKEN != '' }}
+          ZYCHAT_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          ZYCHAT_HAS_SYNC_TOKEN: ${{ secrets.ZYCHAT_SYNC_TOKEN != '' }}
         run: node .github/scripts/sync-upstream.mjs

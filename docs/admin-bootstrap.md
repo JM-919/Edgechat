@@ -12,17 +12,17 @@
 
 | Repository Secret | 填写内容 |
 | --- | --- |
-| `EDGECHAT_ADMIN_USERNAME` | 自己选择的管理员用户名，例如 `admin` |
-| `EDGECHAT_ADMIN_PASSWORD` | 自己设置的强密码，没有系统默认值 |
-| `EDGECHAT_ADMIN_DISPLAY_NAME` | 可选显示名，默认使用用户名 |
+| `ZYCHAT_ADMIN_USERNAME` | 自己选择的管理员用户名，例如 `admin` |
+| `ZYCHAT_ADMIN_PASSWORD` | 自己设置的强密码，没有系统默认值 |
+| `ZYCHAT_ADMIN_DISPLAY_NAME` | 可选显示名，默认使用用户名 |
 
 旧的 `CFCHAT_ADMIN_*` 名称仍兼容，新名称优先。重新运行 `Actions -> 00 Deploy Worker -> Run workflow`，账号初始化成功后，使用上述用户名和密码登录。首次漏配无需重新建库或重复导入 schema。
 
 已有可登录超管时，更新不要求再次提供初始化凭据。只配置用户名或密码其中一项会报错；初始化后仍无有效超管，也会停止发布并给出配置提示。
 
-**从 `2.20.2` 起，每次 Actions 部署都以当前配置的密码为准。** 忘记密码时，只需把 `EDGECHAT_ADMIN_PASSWORD` Repository Secret 改成新密码，保留对应的 `EDGECHAT_ADMIN_USERNAME`，再运行 `00 Deploy Worker`。同步成功后用新密码登录，无需手动执行 SQL 或重建数据库。这是 GitHub Actions Secret，不是在 Cloudflare 面板添加同名 Worker 变量；它不会作为明文运行时变量发布。
+**从 `2.20.2` 起，每次 Actions 部署都以当前配置的密码为准。** 忘记密码时，只需把 `ZYCHAT_ADMIN_PASSWORD` Repository Secret 改成新密码，保留对应的 `ZYCHAT_ADMIN_USERNAME`，再运行 `00 Deploy Worker`。同步成功后用新密码登录，无需手动执行 SQL 或重建数据库。这是 GitHub Actions Secret，不是在 Cloudflare 面板添加同名 Worker 变量；它不会作为明文运行时变量发布。
 
-已有超管密码相同时不写库、不影响会话；密码不同时只更新密码并使该账号旧会话失效，保留显示名、权限和分组。若在站内改密，也应更新 Secret，否则下次部署会恢复为 Secret 中的密码；不再需要部署同步时，成对删除用户名和密码 Secrets 即可。`EDGECHAT_ADMIN_DISPLAY_NAME` 仅用于创建新账号。
+已有超管密码相同时不写库、不影响会话；密码不同时只更新密码并使该账号旧会话失效，保留显示名、权限和分组。若在站内改密，也应更新 Secret，否则下次部署会恢复为 Secret 中的密码；不再需要部署同步时，成对删除用户名和密码 Secrets 即可。`ZYCHAT_ADMIN_DISPLAY_NAME` 仅用于创建新账号。
 
 ### 手动部署：SQL 已执行，但无法首次登录
 
@@ -33,28 +33,28 @@
 **PowerShell：**
 
 ```powershell
-$env:EDGECHAT_ADMIN_USERNAME = 'admin'
-$env:EDGECHAT_ADMIN_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host '设置管理员密码' -AsSecureString)).Password
+$env:ZYCHAT_ADMIN_USERNAME = 'admin'
+$env:ZYCHAT_ADMIN_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host '设置管理员密码' -AsSecureString)).Password
 npm run admin:bootstrap
 $bootstrapExit = $LASTEXITCODE
-Remove-Item Env:EDGECHAT_ADMIN_PASSWORD
+Remove-Item Env:ZYCHAT_ADMIN_PASSWORD
 if ($bootstrapExit -ne 0) { throw '管理员 SQL 生成失败，停止执行' }
 # 仅在上一步成功后执行；DB 是 wrangler.toml 中的数据库 binding。
-npx wrangler d1 execute DB --remote --config wrangler.toml --file .tmp/edgechat-admin-upsert.sql
+npx wrangler d1 execute DB --remote --config wrangler.toml --file .tmp/zychat-admin-upsert.sql
 ```
 
 **Bash / macOS / Linux：**
 
 ```bash
-export EDGECHAT_ADMIN_USERNAME=admin
-read -r -s -p 'Set administrator password: ' EDGECHAT_ADMIN_PASSWORD
-export EDGECHAT_ADMIN_PASSWORD
+export ZYCHAT_ADMIN_USERNAME=admin
+read -r -s -p 'Set administrator password: ' ZYCHAT_ADMIN_PASSWORD
+export ZYCHAT_ADMIN_PASSWORD
 if npm run admin:bootstrap; then
-  unset EDGECHAT_ADMIN_PASSWORD
+  unset ZYCHAT_ADMIN_PASSWORD
   # 确认配置指向网站使用的 D1。
-  npx wrangler d1 execute DB --remote --config wrangler.toml --file .tmp/edgechat-admin-upsert.sql
+  npx wrangler d1 execute DB --remote --config wrangler.toml --file .tmp/zychat-admin-upsert.sql
 else
-  unset EDGECHAT_ADMIN_PASSWORD
+  unset ZYCHAT_ADMIN_PASSWORD
 fi
 ```
 
@@ -74,22 +74,22 @@ Since `2.21.1`, new usernames contain 1–64 Unicode characters, start with a le
 
 ### GitHub Actions
 
-Add `EDGECHAT_ADMIN_USERNAME` (your chosen name, such as `admin`) and `EDGECHAT_ADMIN_PASSWORD` (your own strong password) as Repository Secrets under `Settings -> Secrets and variables -> Actions -> Secrets`. `EDGECHAT_ADMIN_DISPLAY_NAME` is optional. Legacy `CFCHAT_ADMIN_*` names remain supported; new names take precedence.
+Add `ZYCHAT_ADMIN_USERNAME` (your chosen name, such as `admin`) and `ZYCHAT_ADMIN_PASSWORD` (your own strong password) as Repository Secrets under `Settings -> Secrets and variables -> Actions -> Secrets`. `ZYCHAT_ADMIN_DISPLAY_NAME` is optional. Legacy `CFCHAT_ADMIN_*` names remain supported; new names take precedence.
 
 Run `Actions -> 00 Deploy Worker -> Run workflow` again, then sign in with these credentials. Missing initial credentials do not require recreating the database. Later updates can omit them if an active super administrator already exists. Providing only one credential, or having no active super administrator after initialization, stops deployment with an actionable error.
 
-**Since `2.20.2`, every Actions deployment uses the currently configured password.** To recover a forgotten password, update the `EDGECHAT_ADMIN_PASSWORD` Repository Secret, keep the matching `EDGECHAT_ADMIN_USERNAME`, and run `00 Deploy Worker` again. Sign in with the new password after sync succeeds; no manual SQL or database reset is needed. Configure GitHub Actions Secrets, not same-named Worker runtime variables in Cloudflare; the plaintext password is not deployed as a runtime variable.
+**Since `2.20.2`, every Actions deployment uses the currently configured password.** To recover a forgotten password, update the `ZYCHAT_ADMIN_PASSWORD` Repository Secret, keep the matching `ZYCHAT_ADMIN_USERNAME`, and run `00 Deploy Worker` again. Sign in with the new password after sync succeeds; no manual SQL or database reset is needed. Configure GitHub Actions Secrets, not same-named Worker runtime variables in Cloudflare; the plaintext password is not deployed as a runtime variable.
 
-An unchanged password leaves the database and sessions untouched. A changed password invalidates that account's old sessions without changing its profile, permissions, or group. After changing the password in the site, also update the Secret or the next deployment will restore the Secret's password. Remove both credential Secrets to stop deployment-time sync. `EDGECHAT_ADMIN_DISPLAY_NAME` applies only when creating an account.
+An unchanged password leaves the database and sessions untouched. A changed password invalidates that account's old sessions without changing its profile, permissions, or group. After changing the password in the site, also update the Secret or the next deployment will restore the Secret's password. Remove both credential Secrets to stop deployment-time sync. `ZYCHAT_ADMIN_DISPLAY_NAME` applies only when creating an account.
 
 ### Manual Deployment
 
 Use Node.js 24 and run `npm ci`. Configure your own `wrangler.toml` from the template, ensuring its `DB` binding points to the website's actual D1 database. Follow [D1 initialization and upgrades](d1-migrations.md) before creating an account: fresh installations apply the full schema and record a baseline, never replay historical migration files; existing databases use the planner. Authenticate Wrangler using your own Cloudflare login or deployment environment variables.
 
-From the repository root, use the PowerShell or Bash commands above: set `EDGECHAT_ADMIN_USERNAME`, enter `EDGECHAT_ADMIN_PASSWORD` without placing it in shell history, run `npm run admin:bootstrap`, remove the password from the environment, then execute the generated SQL:
+From the repository root, use the PowerShell or Bash commands above: set `ZYCHAT_ADMIN_USERNAME`, enter `ZYCHAT_ADMIN_PASSWORD` without placing it in shell history, run `npm run admin:bootstrap`, remove the password from the environment, then execute the generated SQL:
 
 ```bash
-npx wrangler d1 execute DB --remote --config wrangler.toml --file .tmp/edgechat-admin-upsert.sql
+npx wrangler d1 execute DB --remote --config wrangler.toml --file .tmp/zychat-admin-upsert.sql
 ```
 
 Only execute SQL if generation succeeded. The npm command generates SQL only; it does not modify D1. The ignored `.tmp` file contains a salted password hash, not the plaintext password; remove it after use. Use `--local` instead of `--remote` for a local Wrangler development database.

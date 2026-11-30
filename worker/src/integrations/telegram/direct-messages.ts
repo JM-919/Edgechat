@@ -38,7 +38,7 @@ export async function handleTelegramDirectMessage(env: DirectEnv, botToken: stri
   });
   const bound = await getTelegramBoundUser(env.DB, chatId);
   if (!bound) {
-    await send("请先在 EdgeChat「设置 → Telegram 通知」中绑定账号。", { remove_keyboard: true });
+    await send("请先在 ZY-Chat「设置 → Telegram 通知」中绑定账号。", { remove_keyboard: true });
     return true;
   }
   const userId = bound.user_id;
@@ -61,7 +61,7 @@ export async function handleTelegramDirectMessage(env: DirectEnv, botToken: stri
     keyboard.push([{ text: TELEGRAM_CHAT_LIST }, { text: TELEGRAM_CANCEL }]);
     await send(rooms.length
       ? `你的私聊联系人 · 第 ${page + 1} 页\n点击姓名，然后回复提示即可发送文字。\n这里只显示已有且可发送的私聊，不包含群组。`
-      : "暂无可发送的私聊。请先在 EdgeChat 中发起私聊，再点击「私聊列表」。",
+      : "暂无可发送的私聊。请先在 ZY-Chat 中发起私聊，再点击「私聊列表」。",
     { keyboard, resize_keyboard: true });
     return true;
   }
@@ -76,7 +76,7 @@ export async function handleTelegramDirectMessage(env: DirectEnv, botToken: stri
       return true;
     }
     if (!text || new TextEncoder().encode(text).byteLength > 8000) {
-      await send("这里只支持非空文字，单条最多 8000 字节；附件请在 EdgeChat 中发送。请回复原提示重试。");
+      await send("这里只支持非空文字，单条最多 8000 字节；附件请在 ZY-Chat 中发送。请回复原提示重试。");
       return true;
     }
     // 走站内本地用户提交器：保留加密、双向拉黑、房间授权、广播及未读投影。

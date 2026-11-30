@@ -10,7 +10,7 @@ test("Docker 初始化复用生产密码生成器且不提交默认密码", asyn
 		readFile(new URL("DOCKER.md", root), "utf8"),
 	]);
 
-	assert.match(script, /EDGECHAT_ADMIN_PASSWORD/);
+	assert.match(script, /ZYCHAT_ADMIN_PASSWORD/);
 	assert.match(script, /generate-admin-bootstrap-sql\.mjs/);
 	assert.match(script, /api\/health/);
 	assert.doesNotMatch(script, /admin123/);

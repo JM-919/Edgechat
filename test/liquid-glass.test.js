@@ -55,7 +55,7 @@ function browser({ hover = true, motion = false, transparency = false, stored = 
   const document = { ...eventTarget(), hidden: false, documentElement: { dataset: {} } };
   const frames = new Map();
   let id = 0;
-  const storage = new Map(stored === null ? [] : [['edgechat.lowEffects', stored]]);
+  const storage = new Map(stored === null ? [] : [['zychat.lowEffects', stored]]);
   const localStorage = {
     getItem: (key) => storage.get(key) ?? null,
     setItem: (key, value) => storage.set(key, value),
@@ -197,7 +197,7 @@ test('低特效偏好持久化且跟随系统动态变化，手动关闭不能�
   assert.equal(h.document.count('pointermove'), 0);
   h.setLowEffectsPreference(false);
   assert.equal(h.document.documentElement.dataset.effects, 'full');
-  assert.equal(h.storage.has('edgechat.lowEffects'), false);
+  assert.equal(h.storage.has('zychat.lowEffects'), false);
   for (const setting of ['reduced-motion', 'reduced-transparency']) {
     h.changeMedia(setting, true);
     h.setLowEffectsPreference(false);
@@ -207,17 +207,17 @@ test('低特效偏好持久化且跟随系统动态变化，手动关闭不能�
     assert.equal(h.document.documentElement.dataset.effects, 'full');
   }
   h.setLowEffectsPreference(true);
-  assert.equal(h.storage.get('edgechat.lowEffects'), 'true');
+  assert.equal(h.storage.get('zychat.lowEffects'), 'true');
   h.dispose();
 });
 
 test('跨标签同步与清空偏好及时生效，不消费其他存储事件', () => {
   const h = browser();
-  h.window.emit('storage', { key: 'edgechat.lowEffects', newValue: 'true', storageArea: {} });
+  h.window.emit('storage', { key: 'zychat.lowEffects', newValue: 'true', storageArea: {} });
   assert.equal(h.lowEffects.value, false);
   h.window.emit('storage', { key: 'unrelated', newValue: 'true', storageArea: h.localStorage });
   assert.equal(h.lowEffects.value, false);
-  h.window.emit('storage', { key: 'edgechat.lowEffects', newValue: 'true', storageArea: h.localStorage });
+  h.window.emit('storage', { key: 'zychat.lowEffects', newValue: 'true', storageArea: h.localStorage });
   assert.equal(h.lowEffects.value, true);
   h.window.emit('storage', { key: null, newValue: null, storageArea: h.localStorage });
   assert.equal(h.lowEffects.value, false);

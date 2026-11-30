@@ -22,9 +22,9 @@ DELETE FROM admin_write_guard WHERE request_id = '${requestId}';
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   if (!process.argv.includes('--confirm-super-admin-recovery')) throw new Error('Explicit --confirm-super-admin-recovery is required');
-  const sql = await generateRecoverySql(Number(process.env.EDGECHAT_RECOVER_USER_ID), process.env.EDGECHAT_RECOVER_PASSWORD);
+  const sql = await generateRecoverySql(Number(process.env.ZYCHAT_RECOVER_USER_ID), process.env.ZYCHAT_RECOVER_PASSWORD);
   mkdirSync('.tmp', { recursive: true });
-  const output = resolve('.tmp/edgechat-admin-recovery.sql');
+  const output = resolve('.tmp/zychat-admin-recovery.sql');
   writeFileSync(output, sql, 'utf8');
   console.log(`Generated recovery SQL: ${output}. Review and apply explicitly; this command does not deploy.`);
 }

@@ -33,24 +33,24 @@
 
 GitHub Actions 沿用 `prepare-d1-migrations.mjs` 规划、执行及 `--verify`，先迁移再发布。新装由全量 schema 初始化并登记基线；旧实例执行 `2026-10-06-rbac` 一次。**不要直接重复执行原始 ALTER SQL**，迁移 ledger/checksum 负责幂等，重复部署不会从旧标记重新提权，也不会覆盖已配置权限。无新增资源/Secret，不修改 Android。
 
-手动部署使用已有环境中的 `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`、`EDGECHAT_D1_DATABASE_ID`：
+手动部署使用已有环境中的 `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`、`ZYCHAT_D1_DATABASE_ID`：
 
 ```bash
 npx wrangler d1 export cfchat-db --remote --output .tmp/rbac-backup.sql
 node .github/scripts/prepare-d1-migrations.mjs
-npx wrangler d1 execute cfchat-db --remote --file .tmp/edgechat-d1-migrations.sql
+npx wrangler d1 execute cfchat-db --remote --file .tmp/zychat-d1-migrations.sql
 node .github/scripts/prepare-d1-migrations.mjs --verify
 npm run deploy
 ```
 
-手动管理员初始化只在账号不存在时创建。Actions 从 `2.20.2` 起会以当前 `EDGECHAT_ADMIN_PASSWORD` Secret 同步同名有效超管密码；忘记密码时更新 Secret 并重新运行部署即可，详见[管理员密码恢复](admin-bootstrap.md)。不会自动提权、解封或恢复已删除账号。需要恢复身份或账号状态时，部署者先备份并确认恢复目标为自己的账号，通过环境变量提供已有用户 ID 和新密码：
+手动管理员初始化只在账号不存在时创建。Actions 从 `2.20.2` 起会以当前 `ZYCHAT_ADMIN_PASSWORD` Secret 同步同名有效超管密码；忘记密码时更新 Secret 并重新运行部署即可，详见[管理员密码恢复](admin-bootstrap.md)。不会自动提权、解封或恢复已删除账号。需要恢复身份或账号状态时，部署者先备份并确认恢复目标为自己的账号，通过环境变量提供已有用户 ID 和新密码：
 
 ```bash
 node .github/scripts/generate-admin-recovery-sql.mjs --confirm-super-admin-recovery
-npx wrangler d1 execute cfchat-db --remote --file .tmp/edgechat-admin-recovery.sql
+npx wrangler d1 execute cfchat-db --remote --file .tmp/zychat-admin-recovery.sql
 ```
 
-工具读取 `EDGECHAT_RECOVER_USER_ID` 与 `EDGECHAT_RECOVER_PASSWORD`，只生成本地 SQL，不自动部署；显式执行会恢复该账号为超管、普通组、可登录状态，并使旧会话失效及写审计。不要在网页或普通 CI 自动执行恢复工具。不要把密码或部署 Token 写入源码/配置，生成物仅放 gitignore 的 `.tmp`。
+工具读取 `ZYCHAT_RECOVER_USER_ID` 与 `ZYCHAT_RECOVER_PASSWORD`，只生成本地 SQL，不自动部署；显式执行会恢复该账号为超管、普通组、可登录状态，并使旧会话失效及写审计。不要在网页或普通 CI 自动执行恢复工具。不要把密码或部署 Token 写入源码/配置，生成物仅放 gitignore 的 `.tmp`。
 
 紧急止损可由超管停用管理组。优先前向修复；不要回退至不理解 RBAC 的旧代码，它会恢复旧聊天管理员放行语义。
 

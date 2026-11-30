@@ -53,11 +53,11 @@ export async function importTelegramAttachment(env, {
 	const name = sanitizeFilename(attachment.fileName);
 	const type = normalizeContentType(attachment.mimeType) || "application/octet-stream";
 	const key = telegramObjectKey({ telegramChatId, telegramMessageId, filename: name });
-	// Telegram 只负责传输，正式附件在进入消息前即转换为 EdgeChat 自有加密对象。
+	// Telegram 只负责传输，正式附件在进入消息前即转换为 ZY-Chat 自有加密对象。
 	const encrypted = await encryptAttachment(env, bytes, key);
 	await storage.put(key, encrypted, {
 		httpMetadata: { contentType: type, cacheControl: FILE_RESPONSE_CACHE_CONTROL },
-		customMetadata: { filename: name, edgechatEncryption: "v1", source: "telegram" },
+		customMetadata: { filename: name, zychatEncryption: "v1", source: "telegram" },
 	});
 	return {
 		attachment: {
@@ -77,7 +77,7 @@ export async function importTelegramAttachment(env, {
 	};
 }
 
-export async function loadEdgeChatAttachment(env, attachment) {
+export async function loadZYChatAttachment(env, attachment) {
 	if (!attachment) {
 		return { file: null, skipReason: TELEGRAM_FILE_SKIP_REASON.NOT_FOUND };
 	}

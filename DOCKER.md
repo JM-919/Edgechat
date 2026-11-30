@@ -1,9 +1,9 @@
-# Edgechat Docker 一键部署
+# ZY-Chat Docker 一键部署
 
 ## 🚀 一键启动（推荐）
 
 ```bash
-EDGECHAT_ADMIN_PASSWORD='请替换为强密码' ./docker-start.sh
+ZYCHAT_ADMIN_PASSWORD='请替换为强密码' ./docker-start.sh
 ```
 
 这个脚本会自动：
@@ -18,9 +18,9 @@ EDGECHAT_ADMIN_PASSWORD='请替换为强密码' ./docker-start.sh
 
 ## 🔐 管理员账户
 
-- **用户名**：读取 `EDGECHAT_ADMIN_USERNAME`，未设置时使用 `admin`
-- **密码**：必须通过 `EDGECHAT_ADMIN_PASSWORD` 显式传入
-- **显示名称**：读取 `EDGECHAT_ADMIN_DISPLAY_NAME`，未设置时使用 `Administrator`
+- **用户名**：读取 `ZYCHAT_ADMIN_USERNAME`，未设置时使用 `admin`
+- **密码**：必须通过 `ZYCHAT_ADMIN_PASSWORD` 显式传入
+- **显示名称**：读取 `ZYCHAT_ADMIN_DISPLAY_NAME`，未设置时使用 `Administrator`
 
 脚本不会把密码写入仓库或固定在启动文件中。重复运行会复用已有管理员，不会覆盖现有密码。
 
@@ -35,7 +35,7 @@ docker compose up -d --build
 ### 2. 初始化数据库
 
 ```bash
-docker compose exec edgechat wrangler d1 execute cfchat-db --local --file=./worker/schema.sql
+docker compose exec zychat wrangler d1 execute cfchat-db --local --file=./worker/schema.sql
 ```
 
 `cfchat-db` is the retained legacy D1 database name. Keep using it unless you are doing a planned data migration.
@@ -44,11 +44,11 @@ docker compose exec edgechat wrangler d1 execute cfchat-db --local --file=./work
 
 ```bash
 docker compose exec \
-  -e EDGECHAT_ADMIN_USERNAME=admin \
-  -e EDGECHAT_ADMIN_PASSWORD='请替换为强密码' \
-  -e EDGECHAT_ADMIN_DISPLAY_NAME=Administrator \
-  edgechat node .github/scripts/generate-admin-bootstrap-sql.mjs
-docker compose exec edgechat wrangler d1 execute cfchat-db --local --file=.tmp/edgechat-admin-upsert.sql
+  -e ZYCHAT_ADMIN_USERNAME=admin \
+  -e ZYCHAT_ADMIN_PASSWORD='请替换为强密码' \
+  -e ZYCHAT_ADMIN_DISPLAY_NAME=Administrator \
+  zychat node .github/scripts/generate-admin-bootstrap-sql.mjs
+docker compose exec zychat wrangler d1 execute cfchat-db --local --file=.tmp/zychat-admin-upsert.sql
 ```
 
 ## 📊 常用命令

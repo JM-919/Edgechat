@@ -8,18 +8,18 @@ def signingPropertiesFile = rootProject.file('signing.properties')
 if (signingPropertiesFile.exists()) {
     signingPropertiesFile.withInputStream { signingProperties.load(it) }
 }
-def edgechatVersionCode = (project.findProperty('edgechatVersionCode') ?: '1').toInteger()
-def edgechatVersionName = project.findProperty('edgechatVersionName') ?: new JsonSlurper().parse(rootProject.file('../../package.json')).version
+def zychatVersionCode = (project.findProperty('zychatVersionCode') ?: '1').toInteger()
+def zychatVersionName = project.findProperty('zychatVersionName') ?: new JsonSlurper().parse(rootProject.file('../../package.json')).version
 
 android {
-    namespace = "com.aozorae.edgechat.web"
+    namespace = "com.zy.chat"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.aozorae.edgechat.web"
+        applicationId "com.zy.chat"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode edgechatVersionCode
-        versionName edgechatVersionName
+        versionCode zychatVersionCode
+        versionName zychatVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

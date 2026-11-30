@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="Edgechat.jpg" alt="EdgeChat" width="640" />
+  <img src="ZY-Chat.jpg" alt="ZY-Chat" width="640" />
 
   <p>
-    <a href="https://trendshift.io/repositories/140939?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-140939" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/140939/daily?language=JavaScript" alt="aozorae%2FEdgechat | Trendshift" width="250" height="55"/></a>
+    <a href="https://trendshift.io/repositories/140939?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-140939" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/140939/daily?language=JavaScript" alt="ZY-Chat%2FZY-Chat | Trendshift" width="250" height="55"/></a>
   </p>
 
   <h3>自分のチャットスペースを、サーバーの保守から始める必要はありません。</h3>
@@ -10,10 +10,10 @@
   <p>リアルタイムのグループチャットとダイレクトメッセージ · Telegram 双方向ブリッジ · 音声とファイル · メッセージと添付ファイルのサーバーサイド暗号化</p>
 
   <p>
-    <img src="https://img.shields.io/github/license/aozorae/Edgechat?style=flat-square&color=blue" alt="license" />
-    <img src="https://img.shields.io/github/stars/aozorae/Edgechat?style=flat-square&color=orange" alt="stars" />
-    <img src="https://img.shields.io/github/forks/aozorae/Edgechat?style=flat-square" alt="forks" />
-    <img src="https://img.shields.io/github/last-commit/aozorae/Edgechat?style=flat-square" alt="last commit" />
+    <img src="https://img.shields.io/github/license/ZY-Chat/ZY-Chat?style=flat-square&color=blue" alt="license" />
+    <img src="https://img.shields.io/github/stars/ZY-Chat/ZY-Chat?style=flat-square&color=orange" alt="stars" />
+    <img src="https://img.shields.io/github/forks/ZY-Chat/ZY-Chat?style=flat-square" alt="forks" />
+    <img src="https://img.shields.io/github/last-commit/ZY-Chat/ZY-Chat?style=flat-square" alt="last commit" />
     <img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare Workers" />
   </p>
 
@@ -21,15 +21,15 @@
     <a href="README.md">中文</a> ·
     <a href="README.en.md">English</a> ·
     <a href="README.ja.md"><b>日本語</b></a> ·
-    <a href="https://edgechat-demo.wcjxxgaq.workers.dev">オンラインデモ</a> ·
+    <a href="https://zychat-demo.wcjxxgaq.workers.dev">オンラインデモ</a> ·
     <a href="https://echat.azora.top/">プロジェクトドキュメント</a> ·
-    <a href="https://t.me/EdgeChatlounge">Telegram コミュニティ</a>
+    <a href="https://t.me/ZY-Chatlounge">Telegram コミュニティ</a>
   </p>
 </div>
 
 <br />
 
-**EdgeChat は Cloudflare 上で動作するオープンソースのチームチャットシステムです。** チーム、プロジェクト、または小さなコミュニティのために独立したチャットスペースを構築できます。議論はグループに、個人的な話はダイレクトメッセージに、音声やファイルも手軽に共有できます。
+**ZY-Chat は Cloudflare 上で動作するオープンソースのチームチャットシステムです。** チーム、プロジェクト、または小さなコミュニティのために独立したチャットスペースを構築できます。議論はグループに、個人的な話はダイレクトメッセージに、音声やファイルも手軽に共有できます。
 
 常時稼働するサーバーを別途保守する必要はありません。アプリケーションとデータリソースは自分の Cloudflare アカウントにデプロイされ、GitHub Actions によって自動的にデプロイ・更新されます。メンバーがすでに Telegram を使っている場合は、両方のグループを接続し、それぞれ慣れたチャット入口を使い続けることもできます。
 
@@ -39,7 +39,7 @@
 
 `2.11.0` から Web の DM で一対一音声通話を利用できます。既定は P2P、接続失敗時は TURN に切り替わり、電話横の小さな選択欄で手動切替も可能です。応答、拒否、ミュート、終了、通話時間を表示します。グループ、ビデオ、オフライン着信は対象外で、デモは実際の通話を行いません。
 
-TURN には Worker / Repository Secrets の `EDGECHAT_TURN_KEY_ID` と `EDGECHAT_TURN_API_TOKEN` が必要です。未設定では P2P のみ利用できます。Cloudflare の SFU と TURN は月間最初の 1,000 GB の無料枠を共有し、超過分は $0.05/GB です。[設定とプロトコル](docs/api/voice-calls.md) を参照してください。
+TURN には Worker / Repository Secrets の `ZYCHAT_TURN_KEY_ID` と `ZYCHAT_TURN_API_TOKEN` が必要です。未設定では P2P のみ利用できます。Cloudflare の SFU と TURN は月間最初の 1,000 GB の無料枠を共有し、超過分は $0.05/GB です。[設定とプロトコル](docs/api/voice-calls.md) を参照してください。
 
 ## インターフェースプレビュー
 
@@ -49,14 +49,14 @@ TURN には Worker / Repository Secrets の `EDGECHAT_TURN_KEY_ID` と `EDGECHAT
     <td width="50%" align="center"><strong>管理画面</strong></td>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/previews/chat-home.png" alt="EdgeChat チャット画面のプレビュー" width="100%" /></td>
-    <td width="50%"><img src="assets/previews/admin-dashboard.png" alt="EdgeChat 管理画面のプレビュー" width="100%" /></td>
+    <td width="50%"><img src="assets/previews/chat-home.png" alt="ZY-Chat チャット画面のプレビュー" width="100%" /></td>
+    <td width="50%"><img src="assets/previews/admin-dashboard.png" alt="ZY-Chat 管理画面のプレビュー" width="100%" /></td>
   </tr>
 </table>
 
 ## オンラインデモ
 
-**[EdgeChat オンラインデモを開く →](https://edgechat-demo.wcjxxgaq.workers.dev)**
+**[ZY-Chat オンラインデモを開く →](https://zychat-demo.wcjxxgaq.workers.dev)**
 
 まず画面を確認してから、デプロイするか決めてください。
 
@@ -64,11 +64,11 @@ TURN には Worker / Repository Secrets の `EDGECHAT_TURN_KEY_ID` と `EDGECHAT
 
 ページを更新するか、右上の「デモデータをリセット」をクリックすると初期状態に戻ります。デモでの操作が正式 Worker にアクセスしたり、D1、KV、R2 に書き込んだりすることはありません。
 
-## EdgeChat を選ぶ理由
+## ZY-Chat を選ぶ理由
 
-EdgeChat は、**自分のチャットスペースを持ちたいが、そのためにサーバー、データベース、一式の実行環境を長期的に保守したくない**というニーズに応えます。
+ZY-Chat は、**自分のチャットスペースを持ちたいが、そのためにサーバー、データベース、一式の実行環境を長期的に保守したくない**というニーズに応えます。
 
-| 気になること | EdgeChat の方法 |
+| 気になること | ZY-Chat の方法 |
 |---|---|
 | デプロイと保守 | Cloudflare Workers を基盤とし、常時稼働サーバーの別途保守は不要。GitHub Actions による自動デプロイに対応 |
 | メンバーと管理 | 独立したアカウント、公開・非公開グループ、ダイレクトメッセージ、管理画面を提供 |
@@ -81,14 +81,14 @@ EdgeChat は、**自分のチャットスペースを持ちたいが、そのた
 
 **全員を同じアプリに移行させる必要はありません。**
 
-管理者は管理画面で EdgeChat の公開・非公開グループを確認し、任意のグループを Telegram グループに紐付けられます。Telegram Bot を介してメッセージが双方向に転送され、Web 上で送信したメッセージは Telegram に同期され、Telegram グループのメッセージも EdgeChat に戻ってきます。一対一のダイレクトメッセージはブリッジされません。
+管理者は管理画面で ZY-Chat の公開・非公開グループを確認し、任意のグループを Telegram グループに紐付けられます。Telegram Bot を介してメッセージが双方向に転送され、Web 上で送信したメッセージは Telegram に同期され、Telegram グループのメッセージも ZY-Chat に戻ってきます。一対一のダイレクトメッセージはブリッジされません。
 
 Telegram グループがすでにあり、同時に独立した Web チャット入口も必要とするチームやコミュニティに適しています。
 
 <div align="center">
   <img
     src="https://github.com/user-attachments/assets/eb5d6b5a-4664-41c6-a760-02c4a1398b36"
-    alt="EdgeChat と Telegram の双方向メッセージブリッジのデモ"
+    alt="ZY-Chat と Telegram の双方向メッセージブリッジのデモ"
     width="90%"
   />
   <br />
@@ -125,7 +125,7 @@ Telegram グループがすでにあり、同時に独立した Web チャット
 
 ## プライバシーと暗号化
 
-EdgeChat は**新たに書き込まれるメッセージ本文と新たにアップロードされる添付ファイル**に AES-256-GCM のサーバーサイド保存時暗号化を使用します。履歴の平文データはそのまま保持され、読み取り時には新旧データの両方に対応します。デプロイやバックグラウンドタスクで一括暗号化することはありません。
+ZY-Chat は**新たに書き込まれるメッセージ本文と新たにアップロードされる添付ファイル**に AES-256-GCM のサーバーサイド保存時暗号化を使用します。履歴の平文データはそのまま保持され、読み取り時には新旧データの両方に対応します。デプロイやバックグラウンドタスクで一括暗号化することはありません。
 
 管理画面にはグループやダイレクトメッセージの本文を閲覧する入口はありませんが、メッセージ数などの集計統計は確認できます。
 
@@ -133,7 +133,7 @@ EdgeChat は**新たに書き込まれるメッセージ本文と新たにアッ
 > **これはサーバーサイド暗号化であり、エンドツーエンド暗号化ではありません。**
 > Worker はセッション権限を検証した後に内容を復号します。Cloudflare の実行環境と鍵を管理するデプロイ担当者は、引き続き信頼する必要があります。管理画面にメッセージ閲覧入口がないことは、デプロイ担当者が技術的に内容へアクセスできないことを意味しません。
 >
-> グループブリッジは引き続き全文を Telegram に同期します。個人通知は本文の先頭 8 Unicode 文字とログイン情報を含まない会話リンクのみを送り、添付ファイル名は表示しません。短いプレビューも平文であり、短文は全文が表示される場合があります。過去に送信した全文は自動撤回されません。EdgeChat 内の暗号化保存と Bot の `/chats` による DM 送信は維持されます。連携解除で通知と Bot からの送信を停止できます。
+> グループブリッジは引き続き全文を Telegram に同期します。個人通知は本文の先頭 8 Unicode 文字とログイン情報を含まない会話リンクのみを送り、添付ファイル名は表示しません。短いプレビューも平文であり、短文は全文が表示される場合があります。過去に送信した全文は自動撤回されません。ZY-Chat 内の暗号化保存と Bot の `/chats` による DM 送信は維持されます。連携解除で通知と Bot からの送信を停止できます。
 
 <details>
 <summary><strong>鍵の管理とローテーションについて</strong></summary>
@@ -142,9 +142,9 @@ EdgeChat は**新たに書き込まれるメッセージ本文と新たにアッ
 
 GitHub Actions はサーバーサイド暗号化の Worker Secrets を管理します。初回デプロイ時に対象 Worker に暗号化 Secret が存在しない場合、ワークフローはランダムな 32 バイト AES 鍵を自動生成し、独立したバージョン付き Secret として注入し、現在の active key ID を記録します。その後の通常デプロイではこれらの Secret の存在だけを確認し、再生成、上書き、ローテーションは行いません。
 
-本番環境にすでに存在する `EDGECHAT_ENCRYPTION_KEYRING` JSON 鍵リングはそのまま保持され、引き続き互換性があります。
+本番環境にすでに存在する `ZYCHAT_ENCRYPTION_KEYRING` JSON 鍵リングはそのまま保持され、引き続き互換性があります。
 
-鍵を手動で指定する場合は、`EDGECHAT_ENCRYPTION_KEYRING` という名前の GitHub Repository Secret を作成できます。
+鍵を手動で指定する場合は、`ZYCHAT_ENCRYPTION_KEYRING` という名前の GitHub Repository Secret を作成できます。
 
 ```json
 {"activeKeyId":"v1","keys":{"v1":"BASE64_ENCODED_32_BYTE_KEY"}}
@@ -178,15 +178,15 @@ GitHub Actions はサーバーサイド暗号化の Worker Secrets を管理し�
 
 既定のネイティブ R2 の設定手順は変わりません。特殊な用途では、任意の Secret 1 個で[カスタム S3 互換ストレージ](docs/s3-storage.md#english)を利用でき、公開バケットやブラウザー CORS は不要です。
 
-**初回ログイン：管理者の既定パスワードと公開登録はありません。schema SQL はアカウントを作成しません。** Actions では `EDGECHAT_ADMIN_USERNAME` / `EDGECHAT_ADMIN_PASSWORD` を Repository Secrets に設定し、手動デプロイでは管理者初期化 SQL を生成して実行してください。[初回管理者設定](docs/admin-bootstrap.md#english)にコマンドと設定漏れの対応を記載しています。ログイン後、管理者がユーザーや登録招待を作成します。
+**初回ログイン：管理者の既定パスワードと公開登録はありません。schema SQL はアカウントを作成しません。** Actions では `ZYCHAT_ADMIN_USERNAME` / `ZYCHAT_ADMIN_PASSWORD` を Repository Secrets に設定し、手動デプロイでは管理者初期化 SQL を生成して実行してください。[初回管理者設定](docs/admin-bootstrap.md#english)にコマンドと設定漏れの対応を記載しています。ログイン後、管理者がユーザーや登録招待を作成します。
 
 ### GitHub Actions による自動デプロイ
 
-管理者パスワードを忘れた場合は、リポジトリの `EDGECHAT_ADMIN_PASSWORD` Secret を更新して `00 Deploy Worker` を再実行してください。毎回のデプロイでは Secret の値が優先され、変更時のみ旧セッションが無効になります。同じパスワードならセッションは維持され、権限昇格や凍結解除は行いません。[設定と復旧](docs/admin-bootstrap.md#english)を参照してください。
+管理者パスワードを忘れた場合は、リポジトリの `ZYCHAT_ADMIN_PASSWORD` Secret を更新して `00 Deploy Worker` を再実行してください。毎回のデプロイでは Secret の値が優先され、変更時のみ旧セッションが無効になります。同じパスワードならセッションは維持され、権限昇格や凍結解除は行いません。[設定と復旧](docs/admin-bootstrap.md#english)を参照してください。
 
 メッセージの既定保持期間は **30 日間**です。期限を過ぎると毎日の定期処理で順次自動削除されます。`MESSAGE_RETENTION_DAYS` で変更でき、明示的な既存設定はアップグレード後も維持されます。削除済みメッセージは復元できません。
 
-デプロイとその後の更新には、リポジトリに組み込まれた GitHub Actions ワークフローの利用を推奨します。`Sync Upstream` は毎日 2 回確認し、コミット末尾の `EdgeChat-Update: stable` / `security` が付いた上流リリースをマージして明示的にデプロイを起動します。初回設定とトークン権限は[更新ガイド](https://echat.azora.top/en/guide/updating-fork)、`MESSAGE_RETENTION_DAYS` は[デプロイガイド](https://echat.azora.top/en/guide/actions-deploy)を参照してください。
+デプロイとその後の更新には、リポジトリに組み込まれた GitHub Actions ワークフローの利用を推奨します。`Sync Upstream` は毎日 2 回確認し、コミット末尾の `ZYChat-Update: stable` / `security` が付いた上流リリースをマージして明示的にデプロイを起動します。初回設定とトークン権限は[更新ガイド](https://echat.azora.top/en/guide/updating-fork)、`MESSAGE_RETENTION_DAYS` は[デプロイガイド](https://echat.azora.top/en/guide/actions-deploy)を参照してください。
 
 Fork 後、自分のリポジトリの **Actions** を開き、GitHub の案内に従ってワークフローを有効にしてください。一覧の上部にある **`00 Deploy Worker`** を選択し、**`Run workflow`** をクリックします。`00` は名前順で上位に表示するための接頭辞として Fork に引き継がれ、元リポジトリのピン留め設定には依存しません。サイトのデプロイに他のワークフローの実行は不要です。
 
@@ -209,13 +209,13 @@ Docker の説明は [DOCKER.md](DOCKER.md) を参照してください。
 
 <br />
 
-`capacitor/` クライアントは APK に Vue Web UI を内蔵し、少量の Kotlin コードでシステムのファイル選択、通知、マイク権限、通知からの会話移動、外部リンクに接続します。パッケージ名は `com.aozorae.edgechat.web` で、初回ログイン時に自分の EdgeChat HTTPS サービスアドレスを入力します。特定のデプロイには紐付きません。
+`capacitor/` クライアントは APK に Vue Web UI を内蔵し、少量の Kotlin コードでシステムのファイル選択、通知、マイク権限、通知からの会話移動、外部リンクに接続します。パッケージ名は `com.zy.chat` で、初回ログイン時に自分の ZY-Chat HTTPS サービスアドレスを入力します。特定のデプロイには紐付きません。
 
-- インストールパッケージ：[GitHub Releases](https://github.com/aozorae/Edgechat/releases) から `edgechat-*.apk` をダウンロードし、`SHA256SUMS.txt` を確認。
-- 初回利用：自分の EdgeChat HTTPS サービスアドレス、アカウント、パスワードを入力。
+- インストールパッケージ：[GitHub Releases](https://github.com/ZY-Chat/ZY-Chat/releases) から `zychat-*.apk` をダウンロードし、`SHA256SUMS.txt` を確認。
+- 初回利用：自分の ZY-Chat HTTPS サービスアドレス、アカウント、パスワードを入力。
 - ローカルビルド：JDK 21 と Android SDK 36 を準備し、`npm run build:capacitor` を実行。
 - Debug APK：`capacitor/android/app/build/outputs/apk/debug/app-debug.apk`。
-- CI：`.github/workflows/capacitor-android-ci.yml` が `edgechat-capacitor-debug` をアップロード。
+- CI：`.github/workflows/capacitor-android-ci.yml` が `zychat-capacitor-debug` をアップロード。
 - リリース：`android-v*` タグをプッシュするか `Android Release` を手動実行し、4 つの `ANDROID_KEYSTORE_*` Secrets で署名済み APK/AAB をビルド。
 - サービス切り替え：ログアウト後にアドレスを変更できます。インスタンス切り替え時には旧インスタンスのトークンを自動消去します。
 
@@ -231,8 +231,8 @@ Docker の説明は [DOCKER.md](DOCKER.md) を参照してください。
 
 ```bash
 # ソースコードを取得
-git clone https://github.com/aozorae/Edgechat.git
-cd Edgechat
+git clone https://github.com/ZY-Chat/ZY-Chat.git
+cd ZY-Chat
 
 # 依存関係をインストール
 npm install
@@ -267,7 +267,7 @@ npm run build:demo
 npm run deploy:demo
 ```
 
-デモサイトは `wrangler.demo.toml` と `.github/workflows/deploy-demo.yml` を使用し、Worker 名は `edgechat-demo` です。GitHub Actions は手動トリガーのみをサポートし、`DEMO_CLOUDFLARE_ACCOUNT_ID`、`DEMO_CLOUDFLARE_API_TOKEN` を読み取ります。既存の本番デプロイワークフローは変更しません。
+デモサイトは `wrangler.demo.toml` と `.github/workflows/deploy-demo.yml` を使用し、Worker 名は `zychat-demo` です。GitHub Actions は手動トリガーのみをサポートし、`DEMO_CLOUDFLARE_ACCOUNT_ID`、`DEMO_CLOUDFLARE_API_TOKEN` を読み取ります。既存の本番デプロイワークフローは変更しません。
 
 非対話環境でデプロイする場合は、あらかじめ `CLOUDFLARE_API_TOKEN` を設定してください。
 
@@ -288,7 +288,7 @@ npm run deploy
 <summary>主要ディレクトリを見る</summary>
 
 ```text
-Edgechat/
+ZY-Chat/
 ├─ assets/previews/       # インターフェースプレビュー
 ├─ frontend/              # Vue フロントエンドとブラウザー内デモ
 ├─ worker/
@@ -310,23 +310,23 @@ Edgechat/
 
 ## 交流と貢献
 
-問題がある場合、機能について議論したい場合、または独自の使い方を共有したい場合は、[Issue](https://github.com/aozorae/Edgechat/issues) を提出してください。[Telegram コミュニティ](https://t.me/EdgeChatlounge) への参加も歓迎します。
+問題がある場合、機能について議論したい場合、または独自の使い方を共有したい場合は、[Issue](https://github.com/ZY-Chat/ZY-Chat/issues) を提出してください。[Telegram コミュニティ](https://t.me/ZY-Chatlounge) への参加も歓迎します。
 
 コード、ドキュメント、翻訳、フィードバックはすべてプロジェクトの改善に役立ちます。Pull Request を歓迎します。
 
-EdgeChat を支援してくださったすべての貢献者に感謝します：
+ZY-Chat を支援してくださったすべての貢献者に感謝します：
 
-[![貢献者](https://contrib.rocks/image?repo=aozorae/Edgechat)](https://github.com/aozorae/Edgechat/graphs/contributors)
+[![貢献者](https://contrib.rocks/image?repo=ZY-Chat/ZY-Chat)](https://github.com/ZY-Chat/ZY-Chat/graphs/contributors)
 
-PWA 対応の [PR #31](https://github.com/aozorae/Edgechat/pull/31) を提出してくださった [@fix221](https://github.com/fix221) に感謝します。
+PWA 対応の [PR #31](https://github.com/ZY-Chat/ZY-Chat/pull/31) を提出してくださった [@fix221](https://github.com/fix221) に感謝します。
 
 ## Star History
 
-<a href="https://www.star-history.com/?type=date&repos=aozorae%2FEdgechat">
+<a href="https://www.star-history.com/?type=date&repos=ZY-Chat%2FZY-Chat">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=aozorae/Edgechat&type=date&theme=dark&legend=top-left&sealed_token=GpyqTbdwb3a2OHOT-WlCSoSzrumr3iwtcNluTpGbcU5CuyfP4eKf9TjtDuJ2uY4XK0P6knEB6OFCkbaAMsMCO3vnGPprGvB4f4rd7kmbUNe3fJ8LNaaGVH7JZLDT7SNNy3DC-sBxZwBmfL7gP9AFv1iKX1FgYnRZuOBGcKkbWFlBuoq2TXpYIfWmoUF9" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=aozorae/Edgechat&type=date&legend=top-left&sealed_token=GpyqTbdwb3a2OHOT-WlCSoSzrumr3iwtcNluTpGbcU5CuyfP4eKf9TjtDuJ2uY4XK0P6knEB6OFCkbaAMsMCO3vnGPprGvB4f4rd7kmbUNe3fJ8LNaaGVH7JZLDT7SNNy3DC-sBxZwBmfL7gP9AFv1iKX1FgYnRZuOBGcKkbWFlBuoq2TXpYIfWmoUF9" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=aozorae/Edgechat&type=date&legend=top-left&sealed_token=GpyqTbdwb3a2OHOT-WlCSoSzrumr3iwtcNluTpGbcU5CuyfP4eKf9TjtDuJ2uY4XK0P6knEB6OFCkbaAMsMCO3vnGPprGvB4f4rd7kmbUNe3fJ8LNaaGVH7JZLDT7SNNy3DC-sBxZwBmfL7gP9AFv1iKX1FgYnRZuOBGcKkbWFlBuoq2TXpYIfWmoUF9" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=ZY-Chat/ZY-Chat&type=date&theme=dark&legend=top-left&sealed_token=GpyqTbdwb3a2OHOT-WlCSoSzrumr3iwtcNluTpGbcU5CuyfP4eKf9TjtDuJ2uY4XK0P6knEB6OFCkbaAMsMCO3vnGPprGvB4f4rd7kmbUNe3fJ8LNaaGVH7JZLDT7SNNy3DC-sBxZwBmfL7gP9AFv1iKX1FgYnRZuOBGcKkbWFlBuoq2TXpYIfWmoUF9" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=ZY-Chat/ZY-Chat&type=date&legend=top-left&sealed_token=GpyqTbdwb3a2OHOT-WlCSoSzrumr3iwtcNluTpGbcU5CuyfP4eKf9TjtDuJ2uY4XK0P6knEB6OFCkbaAMsMCO3vnGPprGvB4f4rd7kmbUNe3fJ8LNaaGVH7JZLDT7SNNy3DC-sBxZwBmfL7gP9AFv1iKX1FgYnRZuOBGcKkbWFlBuoq2TXpYIfWmoUF9" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=ZY-Chat/ZY-Chat&type=date&legend=top-left&sealed_token=GpyqTbdwb3a2OHOT-WlCSoSzrumr3iwtcNluTpGbcU5CuyfP4eKf9TjtDuJ2uY4XK0P6knEB6OFCkbaAMsMCO3vnGPprGvB4f4rd7kmbUNe3fJ8LNaaGVH7JZLDT7SNNy3DC-sBxZwBmfL7gP9AFv1iKX1FgYnRZuOBGcKkbWFlBuoq2TXpYIfWmoUF9" />
  </picture>
 </a>
 
@@ -340,7 +340,7 @@ PWA 対応の [PR #31](https://github.com/aozorae/Edgechat/pull/31) を提出し
 
 ## 免責事項
 
-EdgeChat はセルフホスト型のオープンソースプロジェクトです。プロジェクトメンテナーはソフトウェア自体のみを提供し、ユーザーが自分でデプロイしたインスタンスの運用、管理、制御は行いません。
+ZY-Chat はセルフホスト型のオープンソースプロジェクトです。プロジェクトメンテナーはソフトウェア自体のみを提供し、ユーザーが自分でデプロイしたインスタンスの運用、管理、制御は行いません。
 
 インスタンスのデプロイ担当者と利用者は、デプロイ方法、利用行為、そこで生成されるコンテンツとデータについて自ら責任を負うものとします。
 

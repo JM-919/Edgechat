@@ -41,7 +41,7 @@ useOverlayLifecycle({
           <header class="mobile-navigation-drawer__header">
             <UiAvatar :src="session?.avatarUrl" :fallback="session?.displayName?.[0] || 'U'" />
             <div class="mobile-navigation-drawer__identity">
-              <strong>{{ session?.displayName || t('mobile.edgechatUser') }}</strong>
+              <strong>{{ session?.displayName || t('mobile.zychatUser') }}</strong>
               <span v-if="session?.username">@{{ session.username }}</span>
             </div>
             <LanguageSwitch />
@@ -77,7 +77,7 @@ useOverlayLifecycle({
               <LayoutDashboard :size="21" aria-hidden="true" />
               <span>{{ t('nav.admin') }}</span>
             </button>
-            <a href="https://github.com/aozorae/Edgechat" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/ZY-Chat/ZY-Chat" target="_blank" rel="noopener noreferrer">
               <img src="/github.svg" width="21" height="21" alt="" />
               <span>{{ t('nav.githubRepository') }}</span>
             </a>

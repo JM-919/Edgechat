@@ -11,7 +11,7 @@ CREATE TABLE messages_with_external_senders (
   external_sender_id TEXT,
   external_sender_name TEXT,
   external_sender_avatar_url TEXT,
-  source TEXT NOT NULL DEFAULT 'edgechat',
+  source TEXT NOT NULL DEFAULT 'zychat',
   source_message_id TEXT,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   deleted_at TEXT,
@@ -29,7 +29,7 @@ INSERT INTO messages_with_external_senders (
 )
 SELECT
   id, channel_id, sender_id, content, attachment_key, attachment_name,
-  attachment_type, attachment_size, 'local', 'edgechat', created_at, deleted_at
+  attachment_type, attachment_size, 'local', 'zychat', created_at, deleted_at
 FROM messages;
 
 DROP TABLE messages;

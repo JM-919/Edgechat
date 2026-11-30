@@ -14,7 +14,7 @@ interface MaintenanceEnv {
   DB?: Database;
   SESSIONS?: { get(key: string): Promise<unknown> };
   FILES?: { list(options: { limit: number }): Promise<unknown> };
-  EDGECHAT_S3?: string;
+  ZYCHAT_S3?: string;
   CHANNEL_ROOM?: Namespace;
   USER_INBOX?: Namespace;
   SCHEDULER?: Namespace;
@@ -57,11 +57,11 @@ function absent(id: string, optional = false): Check {
 
 export function inspectEnvironment(env: MaintenanceEnv) {
   const present = (name: string) => typeof env[name] === 'string' && (env[name] as string).trim().length > 0;
-  const encryptionPresent = present('EDGECHAT_ENCRYPTION_KEYRING') ||
-    (present('EDGECHAT_ENCRYPTION_ACTIVE_KEY_ID') && Object.keys(env).some((key) => /^EDGECHAT_ENCRYPTION_KEY_\d+$/.test(key) && present(key)));
+  const encryptionPresent = present('ZYCHAT_ENCRYPTION_KEYRING') ||
+    (present('ZYCHAT_ENCRYPTION_ACTIVE_KEY_ID') && Object.keys(env).some((key) => /^ZYCHAT_ENCRYPTION_KEY_\d+$/.test(key) && present(key)));
   return [
-    { name: 'EDGECHAT_ENCRYPTION_KEYRING / EDGECHAT_ENCRYPTION_ACTIVE_KEY_ID + EDGECHAT_ENCRYPTION_KEY_N', required: true, present: encryptionPresent },
-    { name: 'EDGECHAT_TURN_KEY_ID + EDGECHAT_TURN_API_TOKEN', required: false, present: present('EDGECHAT_TURN_KEY_ID') && present('EDGECHAT_TURN_API_TOKEN') },
+    { name: 'ZYCHAT_ENCRYPTION_KEYRING / ZYCHAT_ENCRYPTION_ACTIVE_KEY_ID + ZYCHAT_ENCRYPTION_KEY_N', required: true, present: encryptionPresent },
+    { name: 'ZYCHAT_TURN_KEY_ID + ZYCHAT_TURN_API_TOKEN', required: false, present: present('ZYCHAT_TURN_KEY_ID') && present('ZYCHAT_TURN_API_TOKEN') },
     ...['ADMIN_USERNAMES', 'MESSAGE_RETENTION_DAYS', 'SOFT_DELETE_RETENTION_DAYS', 'MAX_FILE_SIZE', 'ALLOWED_FILE_TYPES'].map((name) => ({ name, required: false, present: present(name) }))
   ];
 }
@@ -70,7 +70,7 @@ async function checkObject(id: string, namespace: Namespace | undefined, service
   if (!namespace) return absent(id);
   return probe(id, async () => {
     // 固定探针地址复用同一对象，不创建随机业务房间，也不触发任何持久化写入。
-    const stub = namespace.get(namespace.idFromName('__edgechat_health__'));
+    const stub = namespace.get(namespace.idFromName('__zychat_health__'));
     const response = await stub.fetch(new Request('https://internal/health', { headers: createInternalHeaders() }));
     const body = await response.json() as { ok?: boolean; service?: string };
     if (!response.ok || body.ok !== true || body.service !== service) {
@@ -96,7 +96,7 @@ export async function runSystemCheck(env: MaintenanceEnv, { timeoutMs = 8000 } =
   };
   const [dbChecks, kv, r2, room, inbox, scheduler, bridge, call, notifications] = await Promise.all([
     database(),
-    env.SESSIONS ? probe('sessions', async () => { await env.SESSIONS?.get('__edgechat_health__'); return {}; }, timeoutMs) : absent('sessions'),
+    env.SESSIONS ? probe('sessions', async () => { await env.SESSIONS?.get('__zychat_health__'); return {}; }, timeoutMs) : absent('sessions'),
     hasFileStorage(env) ? probe('files', async () => { await getFileStorage(env)?.list({ limit: 1 }); return {}; }, timeoutMs) : absent('files', true),
     checkObject('channelRoom', env.CHANNEL_ROOM, 'ChannelRoom', timeoutMs),
     checkObject('userInbox', env.USER_INBOX, 'UserInbox', timeoutMs),

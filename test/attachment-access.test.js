@@ -29,7 +29,7 @@ async function fixture(t) {
 	const env = {
 		DB: db,
 		SESSIONS: createKvAdapter(),
-		EDGECHAT_ENCRYPTION_KEYRING: keyring,
+		ZYCHAT_ENCRYPTION_KEYRING: keyring,
 		FILES: {
 			async get(key) {
 				reads.push(key);

@@ -48,7 +48,7 @@ test("Capacitor Android CI builds an independent tested APK", () => {
 	assert.match(workflow, /android-actions\/setup-android@v3[\s\S]*packages: platform-tools/);
 	assert.match(workflow, /gradle\/actions\/wrapper-validation@v4/);
 	assert.match(workflow, /npm run build:capacitor/);
-	assert.match(workflow, /edgechat-capacitor-debug/);
+	assert.match(workflow, /zychat-capacitor-debug/);
 	assert.match(
 		workflow,
 		/capacitor\/android\/app\/build\/outputs\/apk\/debug\/app-debug\.apk/,
@@ -69,8 +69,8 @@ test("Capacitor Android CI builds an independent tested APK", () => {
 test("Capacitor keeps its published Android application ID", () => {
 	const config = JSON.parse(read("../capacitor/capacitor.config.json"));
 	const appBuild = read("../capacitor/android/app/build.gradle");
-	assert.equal(config.appId, "com.aozorae.edgechat.web");
-	assert.match(appBuild, /applicationId "com\.aozorae\.edgechat\.web"/);
+	assert.equal(config.appId, "com.zy.chat");
+	assert.match(appBuild, /applicationId "com\.aozorae\.zychat\.web"/);
 });
 
 test("Capacitor asks for a server at sign-in and registers the Kotlin bridge", () => {
@@ -80,10 +80,10 @@ test("Capacitor asks for a server at sign-in and registers the Kotlin bridge", (
 		"../frontend/src/components/chat/GroupSettingsDialog.vue",
 	);
 	const mainActivity = read(
-		"../capacitor/android/app/src/main/java/com/aozorae/edgechat/web/MainActivity.kt",
+		"../capacitor/android/app/src/main/java/com/aozorae/zychat/web/MainActivity.kt",
 	);
 	const plugin = read(
-		"../capacitor/android/app/src/main/java/com/aozorae/edgechat/web/nativebridge/EdgeChatNativePlugin.kt",
+		"../capacitor/android/app/src/main/java/com/aozorae/zychat/web/nativebridge/ZYChatNativePlugin.kt",
 	);
 	assert.match(loginPage, /v-if="isCapacitorAndroid"/);
 	assert.match(loginPage, /new FormData\(event\.currentTarget\)/);
@@ -94,7 +94,7 @@ test("Capacitor asks for a server at sign-in and registers the Kotlin bridge", (
 	}
 	assert.match(settingsPage, /pickNativeFile\('image\/\*'\)/);
 	assert.match(groupSettings, /pickNativeFile\('image\/\*'\)/);
-	assert.match(mainActivity, /registerPlugin\(EdgeChatNativePlugin::class\.java\)/);
+	assert.match(mainActivity, /registerPlugin\(ZYChatNativePlugin::class\.java\)/);
 	const main = read("../frontend/src/main.js");
 	const chatPage = read("../frontend/src/pages/ChatPage.vue");
 	assert.match(main, /queueNativeRoomTarget\(target\)/);

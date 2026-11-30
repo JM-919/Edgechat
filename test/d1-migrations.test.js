@@ -114,7 +114,7 @@ test("完整数据库只登记迁移基线，不重复执行历史 SQL", async (
 
 	assert.equal(plan.decisions.every((decision) => decision.action === "baseline"), true);
 	assert.doesNotMatch(plan.sql, /ALTER TABLE registration_invites/);
-	assert.match(plan.sql, /CREATE TABLE IF NOT EXISTS edgechat_schema_migrations/);
+	assert.match(plan.sql, /CREATE TABLE IF NOT EXISTS zychat_schema_migrations/);
 });
 
 test("旧数据库只执行缺失的邀请次数迁移", async () => {
@@ -233,7 +233,7 @@ test("Windows CRLF 迁移校验值会在 Linux Actions 中自动归一化", asyn
 
 	assert.deepEqual(plan.decisions, [{ id: "cross-platform", action: "normalize" }]);
 	assert.match(plan.sql, /统一 cross-platform 的跨平台换行符校验值/);
-	assert.match(plan.sql, /UPDATE edgechat_schema_migrations/);
+	assert.match(plan.sql, /UPDATE zychat_schema_migrations/);
 });
 
 test("R2 引用迁移会替换已发布触发器，升级库与新装库使用相同不变量", async () => {
@@ -341,7 +341,7 @@ test("部署工作流每次发布都在 Worker 之前准备并执行 D1 迁移",
 		/d1_created == 'true'/,
 	);
 	assert.match(workflow, /prepare-d1-migrations\.mjs/);
-	assert.match(workflow, /\.tmp\/edgechat-d1-migrations\.sql/);
+	assert.match(workflow, /\.tmp\/zychat-d1-migrations\.sql/);
 });
 
 test("CI Wrangler 配置保留收件箱 Durable Object 与管理员变量", () => {

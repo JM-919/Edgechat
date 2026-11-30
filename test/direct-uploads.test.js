@@ -18,9 +18,9 @@ test('direct multipart reservations, owner-bound tickets and immutable publicati
   let metadata, ciphertext, object;
   let completions = 0;
   const pair = await crypto.subtle.generateKey({ name: 'RSA-OAEP', hash: 'SHA-256', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]) }, true, ['encrypt', 'decrypt']);
-  const env = { DB, EDGECHAT_ENCRYPTION_KEYRING: JSON.stringify({ activeKeyId: 'test', keys: { test: encode64(new Uint8Array(32).fill(9)) } }),
-    EDGECHAT_R2_DIRECT: JSON.stringify({ accountId: 'a'.repeat(32), bucket: 'files', accessKeyId: 'test', secretAccessKey: 'test' }),
-    EDGECHAT_FILE_WRAPPING: JSON.stringify({ publicKey: encode64(await crypto.subtle.exportKey('spki', pair.publicKey)), privateKey: encode64(await crypto.subtle.exportKey('pkcs8', pair.privateKey)) }),
+  const env = { DB, ZYCHAT_ENCRYPTION_KEYRING: JSON.stringify({ activeKeyId: 'test', keys: { test: encode64(new Uint8Array(32).fill(9)) } }),
+    ZYCHAT_R2_DIRECT: JSON.stringify({ accountId: 'a'.repeat(32), bucket: 'files', accessKeyId: 'test', secretAccessKey: 'test' }),
+    ZYCHAT_FILE_WRAPPING: JSON.stringify({ publicKey: encode64(await crypto.subtle.exportKey('spki', pair.publicKey)), privateKey: encode64(await crypto.subtle.exportKey('pkcs8', pair.privateKey)) }),
     FILES: {
       async createMultipartUpload(_key, options) { metadata = options.customMetadata; return { uploadId: 'multipart-id' }; },
       async head() { return object; },

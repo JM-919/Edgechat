@@ -1,14 +1,14 @@
 import { ApiError } from '../errors.js';
 
 export function turnConfigured(env): boolean {
-  return Boolean(env.EDGECHAT_TURN_KEY_ID && env.EDGECHAT_TURN_API_TOKEN);
+  return Boolean(env.ZYCHAT_TURN_KEY_ID && env.ZYCHAT_TURN_API_TOKEN);
 }
 
 export async function generateCallIceServers(env, fetcher = fetch) {
   if (!turnConfigured(env)) throw new ApiError('TURN 尚未配置', 503);
-  const response = await fetcher(`https://rtc.live.cloudflare.com/v1/turn/keys/${encodeURIComponent(env.EDGECHAT_TURN_KEY_ID)}/credentials/generate-ice-servers`, {
+  const response = await fetcher(`https://rtc.live.cloudflare.com/v1/turn/keys/${encodeURIComponent(env.ZYCHAT_TURN_KEY_ID)}/credentials/generate-ice-servers`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${env.EDGECHAT_TURN_API_TOKEN}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${env.ZYCHAT_TURN_API_TOKEN}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ ttl: 3600 }),
     signal: AbortSignal.timeout(10_000)
   });

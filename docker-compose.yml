@@ -1,5 +1,5 @@
 services:
-  edgechat:
+  zychat:
     build: .
     ports:
       - "8788:8787"
@@ -11,10 +11,10 @@ services:
     volumes:
       - wrangler-state:/app/.wrangler/state
     networks:
-      - edgechat-network
+      - zychat-network
 
 networks:
-  edgechat-network:
+  zychat-network:
     driver: bridge
 
 volumes:

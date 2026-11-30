@@ -38,7 +38,7 @@ function createEnvironment() {
     env: {
       DB: createD1Adapter(database),
       SESSIONS: createKvAdapter(),
-      EDGECHAT_ENCRYPTION_KEYRING: JSON.stringify({
+      ZYCHAT_ENCRYPTION_KEYRING: JSON.stringify({
         activeKeyId: 'test-v1',
         keys: { 'test-v1': encodedKey() }
       }),

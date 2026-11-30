@@ -25,17 +25,17 @@ test("KV only reuses the explicitly selected namespace title", async () => {
           success: true,
           result: [
             { id: "generic-id", title: "SESSIONS" },
-            { id: "target-id", title: "edgechat-production-sessions" },
+            { id: "target-id", title: "zychat-production-sessions" },
           ],
         });
       },
     },
-    "edgechat-production-sessions",
+    "zychat-production-sessions",
   );
 
   assert.deepEqual(result, {
     id: "target-id",
-    title: "edgechat-production-sessions",
+    title: "zychat-production-sessions",
     created: false,
   });
   assert.deepEqual(requests.map((request) => request.method), ["GET"]);
@@ -45,7 +45,7 @@ test("Custom S3 skips all R2 calls while the default and r2 selection preserve p
   for (const selection of ['', 'r2', JSON.stringify({ endpoint: 'https://s3.example.test', bucket: 'files', accessKeyId: 'test-key', secretAccessKey: 'test-secret' })]) {
     const requests = [];
     const result = await ensureCloudflareResources({
-      accountId: 'account', apiToken: 'token', env: { EDGECHAT_S3: selection },
+      accountId: 'account', apiToken: 'token', env: { ZYCHAT_S3: selection },
       async fetchImpl(url) {
         requests.push(String(url));
         if (String(url).includes('/d1/database')) return jsonResponse({ success: true, result: [{ name: 'cfchat-db', uuid: 'db-id' }] });
@@ -62,7 +62,7 @@ test("Custom S3 skips all R2 calls while the default and r2 selection preserve p
 test("Invalid S3 configuration stops before cloud requests and never exposes credentials", async () => {
   let calls = 0;
   await assert.rejects(ensureCloudflareResources({
-    env: { EDGECHAT_S3: '{secret-sensitive-invalid-json' },
+    env: { ZYCHAT_S3: '{secret-sensitive-invalid-json' },
     fetchImpl() { calls++; },
   }), (error) => !error.message.includes('secret-sensitive'));
   assert.equal(calls, 0);

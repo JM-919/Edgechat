@@ -61,7 +61,7 @@ test('call timeouts cover ringing, missing heartbeats, and maximum duration', ()
 
 test('TURN keys stay server-side and issued credentials exclude browser-blocked port 53', async () => {
   let request;
-  const result = await generateCallIceServers({ EDGECHAT_TURN_KEY_ID: 'key-id', EDGECHAT_TURN_API_TOKEN: 'secret' }, async (url, options) => {
+  const result = await generateCallIceServers({ ZYCHAT_TURN_KEY_ID: 'key-id', ZYCHAT_TURN_API_TOKEN: 'secret' }, async (url, options) => {
     request = { url, options };
     return Response.json({ iceServers: [{ urls: ['turn:turn.cloudflare.com:53?transport=udp', 'turns:turn.cloudflare.com:443?transport=tcp'], username: 'short', credential: 'temporary' }] }, { status: 201 });
   });
@@ -70,7 +70,7 @@ test('TURN keys stay server-side and issued credentials exclude browser-blocked 
   assert.equal(result.iceServers[0].urls.length, 1);
   assert.equal(JSON.stringify(result).includes('secret'), false);
   await assert.rejects(generateCallIceServers({}), /尚未配置/);
-  await assert.rejects(generateCallIceServers({ EDGECHAT_TURN_KEY_ID: 'k', EDGECHAT_TURN_API_TOKEN: 's' }, async () => Response.json({ error: 'internal secret' }, { status: 500 })), /暂时不可用/);
+  await assert.rejects(generateCallIceServers({ ZYCHAT_TURN_KEY_ID: 'k', ZYCHAT_TURN_API_TOKEN: 's' }, async () => Response.json({ error: 'internal secret' }, { status: 500 })), /暂时不可用/);
 });
 
 test('call authorization excludes groups, nonparticipants, disabled peers, and either block direction', async () => {

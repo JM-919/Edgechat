@@ -77,7 +77,7 @@ test('one R2 page is aggregated without exposing object keys', () => {
 test('storage scan returns a structured 503 response when R2 is unavailable', async () => {
   await assert.rejects(() => storageScanHandler()({
     env: {},
-    req: { url: 'https://edgechat.example/api/admin/storage/scan' }
+    req: { url: 'https://zychat.example/api/admin/storage/scan' }
   }), (error) => error.status === 503 && error.message === '当前部署没有绑定 R2，无法统计存储空间');
 });
 

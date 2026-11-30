@@ -1,12 +1,12 @@
 # 定时同步稳定版与安全更新
 
-`Sync Upstream` 每天 UTC 01:17、13:17（北京时间 09:17、21:17）检查 `aozorae/Edgechat` 默认分支；GitHub 调度可能延迟。上游主仓跳过自身，fork/源码副本更新自己的默认分支。
+`Sync Upstream` 每天 UTC 01:17、13:17（北京时间 09:17、21:17）检查 `ZY-Chat/ZY-Chat` 默认分支；GitHub 调度可能延迟。上游主仓跳过自身，fork/源码副本更新自己的默认分支。
 
 ## 部署者首次配置
 
 1. 先手动同步一次，确保默认分支已有 `.github/workflows/sync-upstream.yml`。
 2. 在 Actions 中启用工作流。GitHub 默认禁用新 fork 的定时任务；公开仓库 60 天无活动也可能暂停定时运行，需要重新启用。
-3. 推荐添加 Repository Secret `EDGECHAT_SYNC_TOKEN`：使用仅授权当前 fork 的 fine-grained PAT，授予 **Contents: Read and write**、**Workflows: Read and write**。它仅用于 checkout/推送；派发部署使用内置 `GITHUB_TOKEN` 的 Actions 写权限。Classic PAT 对应 `repo` 和 `workflow` 权限，但范围更大，不推荐。
+3. 推荐添加 Repository Secret `ZYCHAT_SYNC_TOKEN`：使用仅授权当前 fork 的 fine-grained PAT，授予 **Contents: Read and write**、**Workflows: Read and write**。它仅用于 checkout/推送；派发部署使用内置 `GITHUB_TOKEN` 的 Actions 写权限。Classic PAT 对应 `repo` 和 `workflow` 权限，但范围更大，不推荐。
 4. 保留原有 Cloudflare Secrets/仓库变量，允许工作流写入默认分支。分支保护、组织策略及令牌过期可能阻止同步，不会强推绕过保护。
 5. 手动运行一次 `Actions -> Sync Upstream -> Run workflow` 检查配置，之后由定时任务执行。要停用自动更新，直接 Disable workflow。
 
@@ -18,11 +18,11 @@
 
 ```bash
 # 稳定版本
-git commit -m "release: stable version" -m "EdgeChat-Update: stable"
+git commit -m "release: stable version" -m "ZYChat-Update: stable"
 git push origin master
 
 # 必须跟进的安全修复
-git commit -m "fix: critical security vulnerability" -m "EdgeChat-Update: security"
+git commit -m "fix: critical security vulnerability" -m "ZYChat-Update: security"
 git push origin master
 ```
 

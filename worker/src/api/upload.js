@@ -187,7 +187,7 @@ export async function saveUploadedFile(env, session, file, { clientUploadId = nu
   const encryptedFile = await encryptAttachment(env, await file.arrayBuffer(), key);
   await storage.put(key, encryptedFile, {
     httpMetadata: { contentType, cacheControl: FILE_RESPONSE_CACHE_CONTROL },
-    customMetadata: { filename, edgechatEncryption: 'v1' }
+    customMetadata: { filename, zychatEncryption: 'v1' }
   });
 
   try {

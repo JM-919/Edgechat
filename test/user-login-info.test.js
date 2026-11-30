@@ -26,7 +26,7 @@ async function harness() {
   const admin = await createSession(env, { id: 1, username: 'admin', display_name: 'admin', is_super_admin: 1, session_version: 0 });
   const alice = await createSession(env, { id: 2, username: 'alice', display_name: 'alice', session_version: 0 });
   async function request(path, { token = admin.token, body, headers = {}, method = body ? 'POST' : 'GET' } = {}) {
-    const response = await worker.fetch(new Request(`https://edgechat.test/api${path}`, {
+    const response = await worker.fetch(new Request(`https://zychat.test/api${path}`, {
       method, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}), ...headers },
       ...(body ? { body: JSON.stringify(body) } : {}),
     }), env, {});
@@ -75,8 +75,8 @@ test('登录信息：失败不采集、只信 CF 来源、恢复会话不写库'
 test('隐身与 v1 登录共用快照，UA 限长与账号硬删除级联清理', async () => {
   const { database, env, request } = await harness();
   const settings = { loginPath: '/login', formId: 'test', appearance: createGateAppearance() };
-  const gate = await submitGate(new Request('https://edgechat.test/login', {
-    method: 'POST', headers: { Origin: 'https://edgechat.test', 'Content-Type': 'application/x-www-form-urlencoded', 'CF-Connecting-IP': '192.0.2.2', 'User-Agent': 'x'.repeat(2000) },
+  const gate = await submitGate(new Request('https://zychat.test/login', {
+    method: 'POST', headers: { Origin: 'https://zychat.test', 'Content-Type': 'application/x-www-form-urlencoded', 'CF-Connecting-IP': '192.0.2.2', 'User-Agent': 'x'.repeat(2000) },
     body: 'username=alice&password=password',
   }), env, settings);
   assert.equal(gate.status, 303);
@@ -95,7 +95,7 @@ test('隐身与 v1 登录共用快照，UA 限长与账号硬删除级联清理'
 
 test('辅助采集写入故障不暴露信息，也不阻断登录', async (context) => {
   const log = context.mock.method(console, 'error', () => {});
-  await recordLoginInfo({ prepare() { throw new Error('private SQL'); } }, 1, new Request('https://edgechat.test'));
+  await recordLoginInfo({ prepare() { throw new Error('private SQL'); } }, 1, new Request('https://zychat.test'));
   assert.deepEqual(log.mock.calls[0].arguments, ['user_login_info_write_failed']);
 });
 

@@ -7,9 +7,9 @@ import { fileURLToPath } from 'node:url';
 import { loadEncryptionKeyring } from '../../worker/src/encryption.js';
 
 const API_BASE_URL = 'https://api.cloudflare.com/client/v4';
-const KEYRING_SECRET_NAME = 'EDGECHAT_ENCRYPTION_KEYRING';
-const ACTIVE_KEY_SECRET_NAME = 'EDGECHAT_ENCRYPTION_ACTIVE_KEY_ID';
-const AUTO_KEY_SECRET_PATTERN = /^EDGECHAT_ENCRYPTION_KEY_(\d+)$/;
+const KEYRING_SECRET_NAME = 'ZYCHAT_ENCRYPTION_KEYRING';
+const ACTIVE_KEY_SECRET_NAME = 'ZYCHAT_ENCRYPTION_ACTIVE_KEY_ID';
+const AUTO_KEY_SECRET_PATTERN = /^ZYCHAT_ENCRYPTION_KEY_(\d+)$/;
 
 function requireEnv(name) {
   const value = process.env[name];
@@ -51,7 +51,7 @@ export function createKeyring() {
 function createAutomaticKey(version) {
   return {
     keyId: `auto-v${version}`,
-    bindingName: `EDGECHAT_ENCRYPTION_KEY_${version}`,
+    bindingName: `ZYCHAT_ENCRYPTION_KEY_${version}`,
     encodedKey: randomBytes(32).toString('base64')
   };
 }
@@ -96,7 +96,7 @@ export async function prepareWorkerEncryptionSecret({
 
   if (applySuppliedKeyring && !suppliedKeyring) {
     throw new Error(
-      'EDGECHAT_ENCRYPTION_KEYRING repository secret is required when applying a manual keyring'
+      'ZYCHAT_ENCRYPTION_KEYRING repository secret is required when applying a manual keyring'
     );
   }
 
@@ -132,11 +132,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   prepareWorkerEncryptionSecret({
     accountId: requireEnv('CLOUDFLARE_ACCOUNT_ID'),
     apiToken: requireEnv('CLOUDFLARE_API_TOKEN'),
-    workerName: process.env.EDGECHAT_WORKER_NAME || 'cfchat',
-    secretsFile: process.env.EDGECHAT_SECRETS_FILE || '.tmp/worker-secrets.json',
-    suppliedKeyring: process.env.EDGECHAT_ENCRYPTION_KEYRING || '',
-    applySuppliedKeyring: process.env.EDGECHAT_APPLY_ENCRYPTION_KEYRING === 'true',
-    rotateEncryptionKey: process.env.EDGECHAT_ROTATE_ENCRYPTION_KEY === 'true'
+    workerName: process.env.ZYCHAT_WORKER_NAME || 'cfchat',
+    secretsFile: process.env.ZYCHAT_SECRETS_FILE || '.tmp/worker-secrets.json',
+    suppliedKeyring: process.env.ZYCHAT_ENCRYPTION_KEYRING || '',
+    applySuppliedKeyring: process.env.ZYCHAT_APPLY_ENCRYPTION_KEYRING === 'true',
+    rotateEncryptionKey: process.env.ZYCHAT_ROTATE_ENCRYPTION_KEY === 'true'
   }).catch((error) => {
     console.error(error instanceof Error ? error.message : error);
     process.exit(1);

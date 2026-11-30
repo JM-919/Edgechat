@@ -5,6 +5,7 @@ import router from './router.js';
 import store from './store.js';
 import {
   installCapacitorIntegration,
+  isCapacitorAndroid,
   queueNativeRoomTarget
 } from './capacitor-platform.ts';
 import './styles/base.css';
@@ -42,7 +43,7 @@ if ('serviceWorker' in navigator && !isCapacitorNative) {
   // 系统通知（Service Worker 弹出）被点击时，打开对应会话。
   navigator.serviceWorker.addEventListener('message', (event) => {
     const payload = event.data;
-    if (payload?.type !== 'edgechat:notification-click') return;
+    if (payload?.type !== 'zychat:notification-click') return;
     const target = parseNotificationRoomTarget(payload.data);
     if (!target) return;
     queueNativeRoomTarget(target);
@@ -66,8 +67,35 @@ initializeI18n().finally(() => {
   });
   app.use(router);
   app.mount('#app');
+
+  // 原生返回键桥接：hash 路由不产生 WebView 历史条目，需要由 Vue Router 判断能否后退。
+  // 返回值约定：'back' 表示已处理，'exit' 表示应退出应用。
+  if (isCapacitorAndroid) {
+    globalThis.__zychatNativeBack = () => {
+      const current = router.currentRoute.value;
+      const path = current?.path || '';
+      // 登录页与聊天首页是栈底，按返回直接退出应用。
+      if (!current || path === '/login' || path === '/') {
+        return 'exit';
+      }
+      // 后台管理子页：回到后台首页或聊天页，避免退出应用。
+      if (path.startsWith('/admin')) {
+        router.push('/').catch(() => {});
+        return 'back';
+      }
+      // 其余页面优先走浏览器历史，失败则回聊天首页。
+      try {
+        if (router.options.history.state?.back) {
+          router.back();
+          return 'back';
+        }
+      } catch (_) {}
+      router.push('/').catch(() => {});
+      return 'back';
+    };
+  }
   if (typeof document.modelContext?.registerTool === 'function') {
-    void import('./webmcp.ts').then(({ registerEdgeChatWebMcp }) => registerEdgeChatWebMcp()).catch(() => {
+    void import('./webmcp.ts').then(({ registerZYChatWebMcp }) => registerZYChatWebMcp()).catch(() => {
       // 实验性浏览器集成不可用时，普通聊天仍应正常启动。
     });
   }

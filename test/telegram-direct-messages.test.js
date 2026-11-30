@@ -24,14 +24,14 @@ async function fixture(t) {
   db.run("INSERT INTO channel_members (channel_id, user_id) VALUES (17, 1), (17, 2), (18, 2), (18, 3), (19, 1), (19, 2)");
   const pending = [];
   const env = { DB: createD1Adapter(db),
-    EDGECHAT_ENCRYPTION_KEYRING: JSON.stringify({ activeKeyId: "v1", keys: { v1: Buffer.alloc(32, 7).toString("base64") } }) };
+    ZYCHAT_ENCRYPTION_KEYRING: JSON.stringify({ activeKeyId: "v1", keys: { v1: Buffer.alloc(32, 7).toString("base64") } }) };
   const room = new ChannelRoom({ getWebSockets: () => [], waitUntil: p => pending.push(p) }, env);
   env.CHANNEL_ROOM = { idFromName: name => name, get: () => room };
   env.USER_INBOX = { idFromName: name => name, get: () => ({ fetch: async () => Response.json({ ok: true }) }) };
   env.TELEGRAM_NOTIFICATIONS = { idFromName: name => name, get: () => ({ fetch: async () => Response.json({ ok: true }) }) };
   const bot = await encryptSecretValue(env, "123456:example-token", "telegram:bot-token");
   const secret = await encryptSecretValue(env, "secret", "telegram:webhook-secret");
-  db.run("INSERT INTO telegram_bridge_config (id, bot_token_ciphertext, webhook_secret_ciphertext, bot_username) VALUES (1, ?, ?, 'EdgeChatBot')", [bot, secret]);
+  db.run("INSERT INTO telegram_bridge_config (id, bot_token_ciphertext, webhook_secret_ciphertext, bot_username) VALUES (1, ?, ?, 'ZYChatBot')", [bot, secret]);
   const sent = [];
   let nextPrompt = 500;
   const originalFetch = globalThis.fetch;
@@ -73,7 +73,7 @@ test("Telegram：命令→私聊按钮→回复→真实 DO 加密写入、投�
   assert.equal((await f.post("你好 <b>明文</b>", reply)).status, 200);
   assert.equal(f.count(), 1);
   const row = await f.env.DB.prepare("SELECT id, content, sender_id, client_message_id FROM messages WHERE channel_id = 17").first();
-  assert.match(row.content, /^edgechat:enc:v1:/);
+  assert.match(row.content, /^zychat:enc:v1:/);
   assert.equal(row.sender_id, 1);
   assert.equal(row.client_message_id, "tg:1001:100");
   assert.equal((await getMessageById(f.env, row.id)).content, "你好 <b>明文</b>");
@@ -164,7 +164,7 @@ test("Telegram：推送仅前8个Unicode字符和无凭据会话链接；删除/
   assert.ok(!notification.text.includes("must-not-leak"));
   assert.ok(!notification.text.includes("/api/"));
   assert.ok(notification.text.length <= 4096);
-  assert.match(notification.text, /打开 EdgeChat 查看/);
+  assert.match(notification.text, /打开 ZY-Chat 查看/);
   assert.equal(await buildTelegramNotification(f.env, { ...args, chatId: "someone-else" }), null);
   f.db.run("UPDATE telegram_notification_users SET dm_enabled = 0 WHERE user_id = 2");
   assert.equal(await buildTelegramNotification(f.env, args), null);

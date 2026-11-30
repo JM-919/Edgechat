@@ -19,7 +19,7 @@ const okDb = { prepare: () => ({ all: async () => ({ results: [{ ok: 1 }] }) }) 
 const ns = (response = { ok: true, service: "ChannelRoom" }) => ({ idFromName: () => "health", get: () => ({ fetch: async () => Response.json(response) }) });
 
 test("environment exposes presence only, never secret values", () => {
-  const result = inspectEnvironment({ EDGECHAT_ENCRYPTION_KEYRING: "super-secret", ADMIN_USERNAMES: "admin" });
+  const result = inspectEnvironment({ ZYCHAT_ENCRYPTION_KEYRING: "super-secret", ADMIN_USERNAMES: "admin" });
   assert.equal(JSON.stringify(result).includes("super-secret"), false);
   assert.equal(result.find((x) => x.required).present, true);
 });
@@ -83,7 +83,7 @@ test("system probes use fixed KV key, R2 limit one, and do not read payloads", a
     FILES: { list: async (value) => { options = value; return { objects: [], truncated: false }; } }
   }, { timeoutMs: 10 });
   read = JSON.stringify(result).includes("must-not-be-read");
-  assert.equal(key, "__edgechat_health__");
+  assert.equal(key, "__zychat_health__");
   assert.deepEqual(options, { limit: 1 });
   assert.equal(read, false);
 });

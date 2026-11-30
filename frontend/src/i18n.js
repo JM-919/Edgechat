@@ -11,7 +11,7 @@ export const LOCALE_OPTIONS = Object.freeze([
   { value: ENGLISH_LOCALE, label: 'English' }
 ]);
 
-const STORAGE_KEY = 'edgechat.locale';
+const STORAGE_KEY = 'zychat.locale';
 const TRADITIONAL_CHINESE_REGIONS = new Set(['tw', 'hk', 'mo']);
 const localeLoaders = {
   [SIMPLIFIED_CHINESE_LOCALE]: () => import('./locales/zh-CN.js'),

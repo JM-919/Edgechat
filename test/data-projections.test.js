@@ -227,7 +227,7 @@ test("站点设置 projection 使用稳定默认值", async () => {
 	});
 	const defaults = createQueryDb([]);
 	assert.deepEqual(await getSiteSettings(defaults.db), {
-		siteName: "Edgechat",
+		siteName: "ZY-Chat",
 		siteIconUrl: "",
 		colorTheme: "default",
 	});
@@ -263,7 +263,7 @@ test("消息 projection 保持附件和发送者字段", () => {
 			mentionUserIds: [],
 			mentions: [],
 			createdAt: "2026-07-23",
-			source: "edgechat",
+			source: "zychat",
 			sender: {
 				kind: "local",
 				id: 2,
@@ -272,7 +272,7 @@ test("消息 projection 保持附件和发送者字段", () => {
 				avatarUrl: "/files/avatar.png",
 				isAdmin: true,
 				isDisabled: true,
-				source: "edgechat",
+				source: "zychat",
 			},
 			attachment: {
 				key: "files/a b.txt",

@@ -336,7 +336,7 @@ test("消息预检查后发生完整 GC，实际提交路径返回附件不可�
 		submit(
 			{
 				DB: racingDb,
-				EDGECHAT_ENCRYPTION_KEYRING: JSON.stringify({
+				ZYCHAT_ENCRYPTION_KEYRING: JSON.stringify({
 					activeKeyId: "test",
 					keys: { test: Buffer.alloc(32, 7).toString("base64") },
 				}),

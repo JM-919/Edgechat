@@ -44,7 +44,7 @@ function fixture(t, kind = "private") {
 			},
 		},
 		SESSIONS: createKvAdapter(),
-		EDGECHAT_ENCRYPTION_KEYRING: JSON.stringify({ activeKeyId: "test", keys: { test: Buffer.alloc(32, 7).toString("base64") } }),
+		ZYCHAT_ENCRYPTION_KEYRING: JSON.stringify({ activeKeyId: "test", keys: { test: Buffer.alloc(32, 7).toString("base64") } }),
 	};
 	let kvReads = 0;
 	const get = env.SESSIONS.get;
@@ -312,7 +312,7 @@ test("批次回读保留加密正文、提及、回复、语音附件和规范�
 	assert.equal(result.message.mentions[0].username, "bob");
 	assert.equal(result.message.attachment.kind, "voice");
 	assert.deepEqual(result.message, await getMessageById(h.env, result.message.id));
-	assert.match(h.database.exec(`SELECT content FROM messages WHERE id = ${result.message.id}`)[0].values[0][0], /^edgechat:enc:/);
+	assert.match(h.database.exec(`SELECT content FROM messages WHERE id = ${result.message.id}`)[0].values[0][0], /^zychat:enc:/);
 });
 
 test("批次回读失败回滚消息和事件，原 ID 可重试", async t => {

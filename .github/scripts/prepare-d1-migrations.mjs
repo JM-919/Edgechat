@@ -11,7 +11,7 @@ import { generateSchemaManifest } from "./generate-schema-manifest.mjs";
 import { verifyAdminBootstrap } from "./generate-admin-bootstrap-sql.mjs";
 import { createD1Query } from "./cloudflare-d1.ts";
 
-const OUTPUT_PATH = ".tmp/edgechat-d1-migrations.sql";
+const OUTPUT_PATH = ".tmp/zychat-d1-migrations.sql";
 const queryD1 = createD1Query();
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 

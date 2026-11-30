@@ -1,4 +1,4 @@
-package com.aozorae.edgechat.web.nativebridge
+package com.zy.chat.nativebridge
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -15,8 +15,8 @@ import android.provider.Settings
 import androidx.activity.result.ActivityResult
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import com.aozorae.edgechat.web.MainActivity
-import com.aozorae.edgechat.web.R
+import com.zy.chat.MainActivity
+import com.zy.chat.R
 import com.getcapacitor.JSObject
 import com.getcapacitor.Plugin
 import com.getcapacitor.PluginCall
@@ -29,14 +29,14 @@ import com.getcapacitor.annotation.PermissionCallback
 
 private const val NOTIFICATION_PERMISSION_ALIAS = "notifications"
 private const val MICROPHONE_PERMISSION_ALIAS = "microphone"
-private const val NOTIFICATION_CHANNEL_ID = "edgechat_messages"
-private const val NOTIFICATION_ACTION = "com.aozorae.edgechat.web.OPEN_NOTIFICATION"
+private const val NOTIFICATION_CHANNEL_ID = "zychat_messages"
+private const val NOTIFICATION_ACTION = "com.zy.chat.OPEN_NOTIFICATION"
 private const val EXTRA_ROOM_KIND = "roomKind"
 private const val EXTRA_ROOM_ID = "roomId"
 private const val MAX_FILE_BYTES = 20 * 1024 * 1024
 
 @CapacitorPlugin(
-    name = "EdgeChatNative",
+    name = "ZYChatNative",
     permissions = [
         Permission(
             alias = NOTIFICATION_PERMISSION_ALIAS,
@@ -48,7 +48,7 @@ private const val MAX_FILE_BYTES = 20 * 1024 * 1024
         ),
     ],
 )
-class EdgeChatNativePlugin : Plugin() {
+class ZYChatNativePlugin : Plugin() {
     override fun load() {
         createNotificationChannel()
         emitNotificationTarget(activity.intent)
@@ -142,7 +142,7 @@ class EdgeChatNativePlugin : Plugin() {
 
         val title = call.getString("title") ?: return call.reject("通知标题不能为空")
         val body = call.getString("body") ?: ""
-        val tag = call.getString("tag", "edgechat") ?: "edgechat"
+        val tag = call.getString("tag", "zychat") ?: "zychat"
         val roomKind = call.getString("roomKind")
         val roomId = call.getInt("roomId")
         val launchIntent = Intent(context, MainActivity::class.java).apply {
@@ -158,8 +158,8 @@ class EdgeChatNativePlugin : Plugin() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val notification = NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_stat_edgechat)
-            .setColor(context.getColor(R.color.edgechat_notification))
+            .setSmallIcon(R.drawable.ic_stat_zychat)
+            .setColor(context.getColor(R.color.zychat_notification))
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))

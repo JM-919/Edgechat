@@ -76,9 +76,9 @@ test("migration plan handles CRLF checksums and rejects changed or partial migra
 
 test("inspectSchema reads a real SQLite ledger", async () => {
   const db = new SQL.Database();
-  db.exec("CREATE TABLE a (id INTEGER); CREATE TABLE edgechat_schema_migrations (migration_id TEXT, checksum TEXT);");
-  db.run("INSERT INTO edgechat_schema_migrations VALUES ('m1','good')");
-  const manifest = { version: "1", schemaHash: "h", artifacts: ["table:a", "table:edgechat_schema_migrations", "column:a.id"], migrations: [{ id: "m1", checksum: "good", compatibleChecksums: [] }] };
+  db.exec("CREATE TABLE a (id INTEGER); CREATE TABLE zychat_schema_migrations (migration_id TEXT, checksum TEXT);");
+  db.run("INSERT INTO zychat_schema_migrations VALUES ('m1','good')");
+  const manifest = { version: "1", schemaHash: "h", artifacts: ["table:a", "table:zychat_schema_migrations", "column:a.id"], migrations: [{ id: "m1", checksum: "good", compatibleChecksums: [] }] };
   assert.equal((await inspectSchema(async (sql) => rows(db, sql), manifest)).status, "ok");
   db.close();
 });
@@ -114,7 +114,7 @@ test("full schema executes baseline migration plan into ledger and passes system
     INSTANCE_BRIDGE: namespace('InstanceBridge'),
     VOICE_CALL: namespace('VoiceCall'),
     TELEGRAM_NOTIFICATIONS: namespace('TelegramNotifications'),
-    EDGECHAT_ENCRYPTION_KEYRING: 'presence-only'
+    ZYCHAT_ENCRYPTION_KEYRING: 'presence-only'
   });
   assert.equal(result.status, 'ok');
   assert.ok(result.checks.every((check) => check.status === 'ok'));
@@ -140,14 +140,14 @@ test("retired migration is optional but its historical checksum is still verifie
 });
 
 test("schema contract identifies missing ledger, migration, ahead, and checksum states", () => {
-  const manifest = { version: "1", schemaHash: "h", artifacts: ["table:a", "table:edgechat_schema_migrations", "column:a.id"], migrations: [{ id: "m1", checksum: "good", compatibleChecksums: [] }] };
+  const manifest = { version: "1", schemaHash: "h", artifacts: ["table:a", "table:zychat_schema_migrations", "column:a.id"], migrations: [{ id: "m1", checksum: "good", compatibleChecksums: [] }] };
   const missingLedger = assessSchema(manifest, new Set(["table:a", "column:a.id"]), new Map());
   assert.equal(missingLedger.ledgerPresent, false);
   assert.equal(missingLedger.status, "missing_migrations");
-  assert.equal(assessSchema(manifest, new Set(["table:a", "table:edgechat_schema_migrations", "column:a.id"]), new Map()).status, "untracked");
-  assert.equal(assessSchema(manifest, new Set(["table:a", "table:edgechat_schema_migrations", "column:a.id"]), new Map([["m1", "good"]])).status, "ok");
-  assert.equal(assessSchema(manifest, new Set(["table:a", "table:edgechat_schema_migrations", "column:a.id"]), new Map([["other", "x"]])).status, "ahead");
-  assert.equal(assessSchema(manifest, new Set(["table:a", "table:edgechat_schema_migrations", "column:a.id"]), new Map([["m1", "bad"]])).status, "checksum_mismatch");
+  assert.equal(assessSchema(manifest, new Set(["table:a", "table:zychat_schema_migrations", "column:a.id"]), new Map()).status, "untracked");
+  assert.equal(assessSchema(manifest, new Set(["table:a", "table:zychat_schema_migrations", "column:a.id"]), new Map([["m1", "good"]])).status, "ok");
+  assert.equal(assessSchema(manifest, new Set(["table:a", "table:zychat_schema_migrations", "column:a.id"]), new Map([["other", "x"]])).status, "ahead");
+  assert.equal(assessSchema(manifest, new Set(["table:a", "table:zychat_schema_migrations", "column:a.id"]), new Map([["m1", "bad"]])).status, "checksum_mismatch");
 });
 
 test("demo maintenance report uses the generated manifest and matches the production check ids", () => {

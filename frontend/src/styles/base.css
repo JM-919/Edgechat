@@ -12,6 +12,8 @@ body,
 html,
 body {
   overflow-x: clip;
+  /* 兜底：任何子元素（含 fixed 装饰层）都不撑出横向滚动。 */
+  max-width: 100%;
 }
 
 html {
@@ -48,8 +50,9 @@ body::after {
   z-index: 0;
   width: 65vw;
   height: 65vw;
-  min-width: 480px;
-  min-height: 480px;
+  /* 小屏（<480px）不得用 min-width 撑破视口，否则后台管理页会出现横向溢出。 */
+  min-width: min(480px, 100vw);
+  min-height: min(480px, 100vw);
   max-width: 800px;
   max-height: 800px;
   border-radius: 50%;

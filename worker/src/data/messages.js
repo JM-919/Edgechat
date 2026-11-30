@@ -59,7 +59,7 @@ function mapReplySender(row) {
 			: row.reply_sender_avatar_key
 				? publicFileUrl(row.reply_sender_avatar_key)
 				: "",
-		source: isExternal ? row.reply_source : "edgechat",
+		source: isExternal ? row.reply_source : "zychat",
 	};
 }
 
@@ -83,7 +83,7 @@ export function mapMessage(row, content = row.content, replyTo = null) {
 			: row.sender_avatar_key
 				? publicFileUrl(row.sender_avatar_key)
 				: "",
-		source: isExternal ? row.source : "edgechat",
+		source: isExternal ? row.source : "zychat",
 	};
 	if (!isExternal) {
 		sender.isAdmin = Boolean(Number(row.sender_is_admin));
@@ -98,7 +98,7 @@ export function mapMessage(row, content = row.content, replyTo = null) {
 		mentionUserIds: normalizeMentionUserIds(JSON.parse(row.mention_user_ids || "[]")),
 		mentions,
 		createdAt: row.created_at,
-		source: row.source || "edgechat",
+		source: row.source || "zychat",
 		sender,
 		attachment: mapAttachment(row),
 	};
@@ -406,7 +406,7 @@ async function persistMessage(env, {
 	externalSender = null,
 	content,
 	attachment = null,
-	source = "edgechat",
+	source = "zychat",
 	sourceMessageId = null,
 	sourceAttachmentId = null,
 	sourceAttachmentUniqueId = null,
@@ -490,7 +490,7 @@ async function persistMessage(env, {
 					isExternal ? externalId : null,
 					isExternal ? externalName : null,
 					isExternal ? String(externalSender.avatarUrl || "") : null,
-					String(source || "edgechat"),
+					String(source || "zychat"),
 					sourceMessageId ? String(sourceMessageId) : null,
 					sourceAttachmentId ? String(sourceAttachmentId) : null,
 						sourceAttachmentUniqueId ? String(sourceAttachmentUniqueId) : null,

@@ -60,7 +60,7 @@ const markdown = new MarkdownIt({
 
 markdown.validateLink = isSafeWebUrl;
 
-markdown.core.ruler.after("inline", "edgechat-message-text", (state) => {
+markdown.core.ruler.after("inline", "zychat-message-text", (state) => {
 	const environment = state.env as MarkdownEnvironment;
 	for (const blockToken of state.tokens) {
 		if (blockToken.type !== "inline" || !blockToken.children) continue;
@@ -81,7 +81,7 @@ markdown.core.ruler.after("inline", "edgechat-message-text", (state) => {
 						continue;
 					}
 
-					const customToken = new state.Token(`edgechat_${part.type}`, "", 0);
+					const customToken = new state.Token(`zychat_${part.type}`, "", 0);
 					customToken.content = part.text;
 					customToken.meta = {
 						...part,
@@ -130,7 +130,7 @@ markdown.renderer.rules.image = (tokens, index, options, environment, renderer) 
 	return `<a class="message-link message-image-link" href="${markdown.utils.escapeHtml(url?.href || source)}" target="_blank" rel="noopener noreferrer">${content}</a>`;
 };
 
-markdown.renderer.rules.edgechat_mention = (tokens, index) => {
+markdown.renderer.rules.zychat_mention = (tokens, index) => {
 	const token = tokens[index];
 	const classes = token.meta.self
 		? "message-mention message-mention--self"
@@ -138,7 +138,7 @@ markdown.renderer.rules.edgechat_mention = (tokens, index) => {
 	return `<span class="${classes}">${markdown.utils.escapeHtml(token.content)}</span>`;
 };
 
-markdown.renderer.rules.edgechat_link = (tokens, index) => {
+markdown.renderer.rules.zychat_link = (tokens, index) => {
 	const token = tokens[index];
 	return `<a class="message-link" href="${markdown.utils.escapeHtml(token.meta.href)}" target="_blank" rel="noopener noreferrer">${markdown.utils.escapeHtml(token.content)}</a>`;
 };

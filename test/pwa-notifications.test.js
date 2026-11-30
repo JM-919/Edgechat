@@ -44,7 +44,7 @@ test('通知点击复用窗口时发送目标并聚焦', async () => {
   assert.equal(result.closed, true);
   assert.equal(focused, true);
   assert.deepEqual(result.opened, []);
-  assert.equal(messages[0].type, 'edgechat:notification-click');
+  assert.equal(messages[0].type, 'zychat:notification-click');
   assert.equal(messages[0].data.roomId, 42);
 });
 

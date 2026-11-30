@@ -29,7 +29,7 @@ function preview(text: string) {
   return result;
 }
 function label(text: string) {
-  return String(text || "EdgeChat").replace(/[\r\n]/g, " ").slice(0, 80);
+  return String(text || "ZY-Chat").replace(/[\r\n]/g, " ").slice(0, 80);
 }
 
 export async function buildTelegramNotification(env: { DB: TelegramDatabase }, {
@@ -73,7 +73,7 @@ export async function buildTelegramNotification(env: { DB: TelegramDatabase }, {
     });
     const title = kind === "dm" ? label(row.sender_name) : `${label(row.room_name)} · ${label(row.sender_name)}`;
     const attachment = row.attachment_key ? "\n[有附件，请在站内查看]" : "";
-    let link = "打开 EdgeChat 查看";
+    let link = "打开 ZY-Chat 查看";
     if (site) {
       const url = new URL(site);
       url.searchParams.set("notificationRoomKind", row.room_kind);
@@ -84,7 +84,7 @@ export async function buildTelegramNotification(env: { DB: TelegramDatabase }, {
     if (kind === "dm") rooms.set(row.channel_id, { id: row.channel_id, name: label(row.sender_name) });
   }
   return {
-    text: `${kind === "dm" ? "EdgeChat 私信" : "EdgeChat 群聊提及"}\n\n${blocks.join("\n\n")}`,
+    text: `${kind === "dm" ? "ZY-Chat 私信" : "ZY-Chat 群聊提及"}\n\n${blocks.join("\n\n")}`,
     replyMarkup: {
       keyboard: [...rooms.values()].map(room => [telegramDmButton(room)])
         .concat([[{ text: TELEGRAM_CHAT_LIST }]]),

@@ -7,6 +7,17 @@
   min-width: 54rem;
 }
 
+/* 移动端：取消 54rem 强制宽度，改为容器内横向滚动，避免整页超屏。 */
+@media (max-width: 56rem) {
+  .admin-page .admin-storage-table {
+    min-width: 0;
+  }
+
+  .admin-storage-table td:not(:first-child) {
+    white-space: normal;
+  }
+}
+
 .admin-storage-table td:not(:first-child) {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

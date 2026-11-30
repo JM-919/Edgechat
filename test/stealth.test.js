@@ -30,13 +30,13 @@ async function fixture(enabled = true) {
   const env = {
     DB: createD1Adapter(database),
     SESSIONS: createKvAdapter(),
-    EDGECHAT_ENCRYPTION_KEYRING: JSON.stringify({ activeKeyId: 'test', keys: { test: Buffer.alloc(32, 1).toString('base64') } }),
+    ZYCHAT_ENCRYPTION_KEYRING: JSON.stringify({ activeKeyId: 'test', keys: { test: Buffer.alloc(32, 1).toString('base64') } }),
     ASSETS: {
       async fetch(request) {
         accessed.push(request.url);
         const path = new URL(request.url).pathname;
         const contentType = path.endsWith('.js') ? 'application/javascript' : 'text/html';
-        return new Response('<html><head><title>EdgeChat</title></head><body>SPA</body></html>', {
+        return new Response('<html><head><title>ZY-Chat</title></head><body>SPA</body></html>', {
           headers: { 'Content-Type': contentType, 'Cache-Control': 'public, max-age=31536000', ETag: '"product"', Server: 'product' },
         });
       },
@@ -63,7 +63,7 @@ test('隐身模式默认关闭，未配置时保留常规站点与登录 API', a
     await put(key, value, options);
   };
   assert.equal(await getStealthSettings(f.env.DB), null);
-  assert.match(await (await f.request('/')).text(), /EdgeChat/);
+  assert.match(await (await f.request('/')).text(), /ZY-Chat/);
   assert.equal((await f.request('/api/site')).status, 200);
   const response = await f.request('/api/auth/login', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -81,7 +81,7 @@ test('未认证网关无品牌、脚本、外部资源、manifest 或构建信�
   assert.equal(response.status, 200);
   assert.match(html, /<title>(Sign in|Log in|Account access|Welcome)<\/title>/);
   assert.match(html, /<form action="\/[A-Za-z0-9_-]+" method="post">/);
-  assert.doesNotMatch(html, /edgechat|cfchat|cloudflare|vite|vue|websocket|manifest|<script|<link|assets|logo/i);
+  assert.doesNotMatch(html, /zychat|cfchat|cloudflare|vite|vue|websocket|manifest|<script|<link|assets|logo/i);
   assert.equal(response.headers.get('cache-control'), 'private, no-store');
   assert.equal(response.headers.get('referrer-policy'), 'same-origin');
   assert.equal(f.accessed.length, 0);
@@ -127,7 +127,7 @@ test('网关登录成功才能读正式页面、静态资源和随机 API，Cook
   const cookie = response.headers.get('set-cookie').split(';')[0];
   const page = await f.request('/admin/stealth', { headers: { cookie } });
   const html = await page.text();
-  assert.match(html, /<title>EdgeChat<\/title>/);
+  assert.match(html, /<title>ZY-Chat<\/title>/);
   assert.ok(html.includes(`<meta name="app-path" content="${f.settings.apiPrefix}">`));
   assert.ok(!html.includes(cookie.split('=')[1]));
   assert.equal(page.headers.get('cache-control'), 'private, no-store');
@@ -301,13 +301,13 @@ test('Telegram 有效凭据照常回调，无凭据/伪造凭据只得到普通 
 test('伪造跨实例请求不暴露协议错误，签名后的业务错误仍交还可信对端', async () => {
   const f = await fixture();
   const invalid = await f.request('/api/integrations/instance-bridge/v1', {
-    method: 'POST', headers: { 'x-edgechat-signature': 'fake' }, body: '{}',
+    method: 'POST', headers: { 'x-zychat-signature': 'fake' }, body: '{}',
   });
   assert.equal(invalid.status, 404);
   assert.equal(await invalid.text(), 'Not Found');
-  const entry = createSiteEntry(async () => new Response('signed error', { status: 409, headers: { 'x-edgechat-signature': 'verified-response' } }));
+  const entry = createSiteEntry(async () => new Response('signed error', { status: 409, headers: { 'x-zychat-signature': 'verified-response' } }));
   const signed = await entry(new Request(`${origin}/api/integrations/instance-bridge/v1`, {
-    method: 'POST', headers: { 'x-edgechat-signature': 'request' },
+    method: 'POST', headers: { 'x-zychat-signature': 'request' },
   }), f.env, context);
   assert.equal(signed.status, 409);
   assert.equal(await signed.text(), 'signed error');
@@ -339,7 +339,7 @@ test('页面模块的两两组合保持小体积、无外部资源、固定表�
         const settings = { ...f.settings, appearance };
         const html = await gatePage(settings, true, 401).text();
         assert.ok(Buffer.byteLength(html) < 5000);
-        assert.doesNotMatch(html, /edgechat|cfchat|cloudflare|vite|vue|websocket|manifest|<script|<link|assets|logo|https?:\/\//i);
+        assert.doesNotMatch(html, /zychat|cfchat|cloudflare|vite|vue|websocket|manifest|<script|<link|assets|logo|https?:\/\//i);
         assert.match(html, /<form action="\/[A-Za-z0-9_-]+" method="post">/);
         assert.match(html, /name="username" autocomplete="username" maxlength="100" required/);
         assert.match(html, /type="password" name="password" autocomplete="current-password" maxlength="1024" required/);

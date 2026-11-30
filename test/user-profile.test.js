@@ -31,7 +31,7 @@ async function harness() {
 		id: 1, username: "alice", display_name: "alice", session_version: 0,
 	});
 	async function request(path, { body, token = session.token, method = body === undefined ? "GET" : "PATCH" } = {}) {
-		const response = await worker.fetch(new Request(`https://edgechat.test/api${path}`, {
+		const response = await worker.fetch(new Request(`https://zychat.test/api${path}`, {
 			method,
 			headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), "Content-Type": "application/json" },
 			...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -170,7 +170,7 @@ test("用户简介新安装、旧库升级与重复迁移规划保持数据", as
 		database.exec(first.sql);
 		assert.equal(database.exec("SELECT bio FROM users")[0].values[0][0], "");
 		database.run("UPDATE users SET bio = 'keep me'");
-		const ledger = new Map(database.exec("SELECT migration_id, checksum FROM edgechat_schema_migrations")[0].values);
+		const ledger = new Map(database.exec("SELECT migration_id, checksum FROM zychat_schema_migrations")[0].values);
 		const repeated = await buildD1MigrationPlan({ ...options, appliedMigrations: ledger, artifacts: new Set(["column:users.bio"]) });
 		assert.equal(repeated.decisions[0].action, "skip");
 		database.exec(repeated.sql);

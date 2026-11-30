@@ -58,7 +58,7 @@ function currentSender() {
     displayName: demoState.session.displayName,
     avatarUrl: demoState.session.avatarUrl,
     kind: 'user',
-    source: 'edgechat'
+    source: 'zychat'
   };
 }
 

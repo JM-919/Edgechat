@@ -16,7 +16,7 @@ import {
 } from "../.github/scripts/sync-upstream.mjs";
 
 function fixture(t, { customized = false, conflict = false } = {}) {
-	const root = mkdtempSync(join(tmpdir(), "edgechat-sync-"));
+	const root = mkdtempSync(join(tmpdir(), "zychat-sync-"));
 	t.after(() => rmSync(root, { recursive: true, force: true }));
 	const upstream = join(root, "upstream");
 	const origin = join(root, "fork.git");
@@ -72,14 +72,14 @@ function fixture(t, { customized = false, conflict = false } = {}) {
 		git: (args) => command(checkout, args),
 		async sync(hasSyncToken = false) {
 			return syncUpstream({
-				repository: "example/Edgechat",
+				repository: "example/ZY-Chat",
 				branch: "main",
 				hasSyncToken,
 				git: async (args) => {
 					if (rejectPush && args[0] === "push")
 						throw new Error("Branch protection rejected push");
 					const localArgs = args.map((arg) =>
-						arg === "https://github.com/aozorae/Edgechat.git" ? upstream : arg,
+						arg === "https://github.com/ZY-Chat/ZY-Chat.git" ? upstream : arg,
 					);
 					try {
 						return command(checkout, localArgs);
@@ -91,7 +91,7 @@ function fixture(t, { customized = false, conflict = false } = {}) {
 				},
 				request: async (path, body) => {
 					requests.push({ path, body });
-					if (path === "/repos/aozorae/Edgechat")
+					if (path === "/repos/ZY-Chat/ZY-Chat")
 						return { default_branch: "main" };
 					if (path.includes("/runs?")) return { workflow_runs: runs };
 					assert.match(
@@ -108,7 +108,7 @@ function fixture(t, { customized = false, conflict = false } = {}) {
 
 test("上游主仓不同步自身也不派发部署", async () => {
 	const result = await syncUpstream({
-		repository: "aozorae/Edgechat",
+		repository: "ZY-Chat/ZY-Chat",
 		branch: "master",
 		git: () => assert.fail("No git on upstream"),
 		request: () => assert.fail("No API on upstream"),
@@ -118,8 +118,8 @@ test("上游主仓不同步自身也不派发部署", async () => {
 
 test("没有发布 trailer 的提交不会自动同步", async (t) => {
 	const f = fixture(t);
-	f.commit("Mention EdgeChat-Update: stable in subject", "development.txt");
-	f.commit("Unknown\n\nEdgeChat-Update: beta", "beta.txt");
+	f.commit("Mention ZYChat-Update: stable in subject", "development.txt");
+	f.commit("Unknown\n\nZYChat-Update: beta", "beta.txt");
 	assert.deepEqual(await f.sync(), { updated: false, dispatched: false });
 	assert.equal(f.originHead(), f.base);
 	assert.equal(f.requests.length, 1);
@@ -129,7 +129,7 @@ test("stable 一次合并之前的所有提交与版本，但不包含之后的�
 	const f = fixture(t);
 	f.commit("Earlier feature", "feature.txt");
 	const release = f.commit(
-		"Release\n\nEdgeChat-Update: stable",
+		"Release\n\nZYChat-Update: stable",
 		"package.json",
 		'{"version":"1.1.0"}\n',
 	);
@@ -152,8 +152,8 @@ test("stable 一次合并之前的所有提交与版本，但不包含之后的�
 
 test("security 优先跟进最新标记并保留 fork 自定义提交", async (t) => {
 	const f = fixture(t, { customized: true });
-	f.commit("Stable\n\nEdgeChat-Update: stable", "stable.txt");
-	const security = f.commit("Fix\n\nEdgeChat-Update: security", "security.txt");
+	f.commit("Stable\n\nZYChat-Update: stable", "stable.txt");
+	const security = f.commit("Fix\n\nZYChat-Update: security", "security.txt");
 	const result = await f.sync();
 	assert.equal(result.updated, true);
 	assert.equal(result.dispatched, true);
@@ -166,7 +166,7 @@ test("合并冲突不推送、不派发、不覆盖自定义版本", async (t) =
 	const f = fixture(t, { conflict: true });
 	const before = f.originHead();
 	f.commit(
-		"Fix\n\nEdgeChat-Update: security",
+		"Fix\n\nZYChat-Update: security",
 		"package.json",
 		'{"version":"1.0.1"}\n',
 	);
@@ -177,7 +177,7 @@ test("合并冲突不推送、不派发、不覆盖自定义版本", async (t) =
 
 test("分支保护拒绝推送时不派发部署", async (t) => {
 	const f = fixture(t);
-	f.commit("Release\n\nEdgeChat-Update: stable", "release.txt");
+	f.commit("Release\n\nZYChat-Update: stable", "release.txt");
 	f.rejectPush();
 	await assert.rejects(f.sync(), /Branch protection/);
 	assert.equal(f.originHead(), f.base);
@@ -187,10 +187,10 @@ test("分支保护拒绝推送时不派发部署", async (t) => {
 test("工作流更新必须显式提供同步令牌，未配置时远端保持原样", async (t) => {
 	const f = fixture(t);
 	f.commit(
-		"CI update\n\nEdgeChat-Update: stable",
+		"CI update\n\nZYChat-Update: stable",
 		".github/workflows/example.yml",
 	);
-	await assert.rejects(f.sync(), /EDGECHAT_SYNC_TOKEN/);
+	await assert.rejects(f.sync(), /ZYCHAT_SYNC_TOKEN/);
 	assert.equal(f.originHead(), f.base);
 	assert.equal(f.requests.length, 1);
 	assert.equal((await f.sync(true)).dispatched, true);
@@ -198,7 +198,7 @@ test("工作流更新必须显式提供同步令牌，未配置时远端保持�
 
 test("推送后派发失败，下次检查对当前 SHA 补派部署", async (t) => {
 	const f = fixture(t);
-	f.commit("Fix\n\nEdgeChat-Update: security", "fix.txt");
+	f.commit("Fix\n\nZYChat-Update: security", "fix.txt");
 	f.failDispatch(true);
 	await assert.rejects(f.sync(), /Dispatch failed/);
 	const release = f.originHead();
@@ -214,7 +214,7 @@ test("推送后派发失败，下次检查对当前 SHA 补派部署", async (t)
 
 test("当前 SHA 已部署或部署中时不重复派发", async (t) => {
 	const f = fixture(t);
-	f.commit("Release\n\nEdgeChat-Update: stable", "release.txt");
+	f.commit("Release\n\nZYChat-Update: stable", "release.txt");
 	await f.sync();
 	const release = f.originHead();
 	for (const run of [

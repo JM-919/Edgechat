@@ -1,7 +1,7 @@
 {
-  "name": "Edgechat",
-  "short_name": "Edgechat",
-  "description": "Edgechat 团队沟通与协作空间",
+  "name": "ZY-Chat",
+  "short_name": "ZY-Chat",
+  "description": "ZY-Chat 团队沟通与协作空间",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

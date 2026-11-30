@@ -58,7 +58,7 @@ test("个人资料接口清除头像时同步数据库与会话", async () => {
 	};
 
 	const response = await worker.fetch(
-		new Request("https://edgechat.test/api/me/profile", {
+		new Request("https://zychat.test/api/me/profile", {
 			method: "PATCH",
 			headers: {
 				Authorization: "Bearer session-token",

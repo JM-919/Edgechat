@@ -58,7 +58,7 @@ test("Telegram binding is private, single-use, and notification deliveries dedup
 	const env = {
 		DB: d1(db),
 		TELEGRAM_NOTIFICATIONS: { idFromName: (name) => name, get: () => ({ fetch: async () => Response.json({ ok: true }) }) },
-		EDGECHAT_ENCRYPTION_KEYRING: JSON.stringify({
+		ZYCHAT_ENCRYPTION_KEYRING: JSON.stringify({
 			activeKeyId: "v1",
 			keys: { v1: Buffer.alloc(32, 7).toString("base64") },
 		}),
@@ -66,7 +66,7 @@ test("Telegram binding is private, single-use, and notification deliveries dedup
 	const bot = await encryptSecretValue(env, "123456:example-token", "telegram:bot-token");
 	const secret = await encryptSecretValue(env, "webhook-secret", "telegram:webhook-secret");
 	db.run(`INSERT INTO telegram_bridge_config (id, bot_token_ciphertext, webhook_secret_ciphertext, bot_username)
-	        VALUES (1, ?, ?, 'EdgeChatBot')`, [bot, secret]);
+	        VALUES (1, ?, ?, 'ZYChatBot')`, [bot, secret]);
 	const link = await createTelegramNotificationLink(env, 1);
 	const token = new URL(link).searchParams.get("start");
 	assert.equal(await consumeTelegramNotificationLink(env, start(100, token, "group")), false);

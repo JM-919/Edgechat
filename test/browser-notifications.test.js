@@ -61,7 +61,7 @@ test("浏览器通知需由用户授权开启，并按账号持久化", async ()
 	assert.equal(notifications.notificationActionLabel.value, "开启通知");
 	await notifications.toggleNotifications();
 	assert.equal(notifications.notificationsEnabled.value, true);
-	assert.match(storage.getItem("edgechat:browser-notifications:7"), /"enabled":true/);
+	assert.match(storage.getItem("zychat:browser-notifications:7"), /"enabled":true/);
 
 	const restored = useBrowserNotifications({
 		userId: 7,
@@ -113,7 +113,7 @@ test("会话免打扰阻止通知，取消后通知可聚合并打开会话", as
 	assert.equal(shown[0].title, "Alice");
 	assert.deepEqual(shown[0].options, {
 		body: "收到一条新私信",
-		tag: "edgechat:dm:12",
+		tag: "zychat:dm:12",
 		renotify: true,
 	});
 	shown[0].onclick();
@@ -253,7 +253,7 @@ test("Capacitor 通知复用会话偏好并交给原生插件展示", async () =
 		{
 			title: "项目组",
 			body: "收到一条新群聊消息",
-			tag: "edgechat:private:6",
+			tag: "zychat:private:6",
 			roomKind: "private",
 			roomId: 6,
 		},

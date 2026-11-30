@@ -140,7 +140,7 @@ onMounted(loadState);
         </div>
         <form v-if="can('telegram.mappings.manage')" class="telegram-mapping-form" @submit.prevent="createMapping">
           <label class="field">
-            <span>{{ t('telegram.edgechatGroup') }}</span>
+            <span>{{ t('telegram.zychatGroup') }}</span>
             <select v-model="mappingForm.channelId" required>
               <option disabled value="">{{ t('telegram.selectGroup') }}</option>
               <option v-for="channel in state.channels" :key="channel.id" :value="channel.id">
@@ -161,7 +161,7 @@ onMounted(loadState);
         <div class="admin-table-wrap">
           <table class="list-table telegram-mapping-table">
             <thead>
-              <tr><th>EdgeChat</th><th>Telegram</th><th>{{ t('telegram.sync') }}</th><th>{{ t('telegram.actions') }}</th></tr>
+              <tr><th>ZY-Chat</th><th>Telegram</th><th>{{ t('telegram.sync') }}</th><th>{{ t('telegram.actions') }}</th></tr>
             </thead>
             <tbody>
               <tr v-if="loading && !state.mappings.length"><td colspan="4" class="muted">{{ t('telegram.loadingMappings') }}</td></tr>

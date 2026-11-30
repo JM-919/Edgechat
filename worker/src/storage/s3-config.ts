@@ -19,14 +19,14 @@ export function parseS3Config(value: string): S3Config {
   try {
     config = JSON.parse(value);
   } catch {
-    throw new Error('EDGECHAT_S3 必须是 JSON 配置，或填写 r2 使用原生 R2');
+    throw new Error('ZYCHAT_S3 必须是 JSON 配置，或填写 r2 使用原生 R2');
   }
   if (!config || typeof config !== 'object' || Array.isArray(config)) {
-    throw new Error('EDGECHAT_S3 必须是 JSON 对象');
+    throw new Error('ZYCHAT_S3 必须是 JSON 对象');
   }
   for (const key of ['endpoint', 'bucket', 'accessKeyId', 'secretAccessKey']) {
     if (typeof config[key] !== 'string' || !config[key].trim()) {
-      throw new Error(`EDGECHAT_S3 缺少 ${key}`);
+      throw new Error(`ZYCHAT_S3 缺少 ${key}`);
     }
   }
   let endpoint: URL;

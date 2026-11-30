@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const apiBase = 'https://api.cloudflare.com/client/v4';
-const ruleId = 'edgechat-direct-v2';
+const ruleId = 'zychat-direct-v2';
 
 export async function configureR2Direct({ accountId, apiToken, bucket, origins = [], fetchImpl = fetch, installSecret, workerName = 'cfchat' }) {
   async function api(path, init = {}) {
@@ -43,13 +43,13 @@ export async function configureR2Direct({ accountId, apiToken, bucket, origins =
     required(await api(path, { method: 'PUT', body: JSON.stringify({ rules: [...rules.filter(rule => rule.id !== ruleId), next] }) }), 'Configure R2 CORS');
   }
   const names = required(await api(base + '/workers/scripts/' + encodeURIComponent(workerName) + '/secrets'), 'List Worker secrets');
-  if (!names.some(item => item.name === 'EDGECHAT_FILE_WRAPPING')) {
+  if (!names.some(item => item.name === 'ZYCHAT_FILE_WRAPPING')) {
     // RSA 首次生成交给部署机，避免消耗免费 Worker 的请求 CPU。后续部署复用原公私钥。
     const pair = generateKeyPairSync('rsa', { modulusLength: 2048, publicKeyEncoding: { type: 'spki', format: 'der' },
       privateKeyEncoding: { type: 'pkcs8', format: 'der' } });
-    await installSecret('EDGECHAT_FILE_WRAPPING', { publicKey: pair.publicKey.toString('base64'), privateKey: pair.privateKey.toString('base64') });
+    await installSecret('ZYCHAT_FILE_WRAPPING', { publicKey: pair.publicKey.toString('base64'), privateKey: pair.privateKey.toString('base64') });
   }
-  await installSecret('EDGECHAT_R2_DIRECT', { accountId, bucket, accessKeyId: token.id, secretAccessKey: createHash('sha256').update(apiToken).digest('hex') });
+  await installSecret('ZYCHAT_R2_DIRECT', { accountId, bucket, accessKeyId: token.id, secretAccessKey: createHash('sha256').update(apiToken).digest('hex') });
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
@@ -58,8 +58,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const wrangler = resolve(dirname(require.resolve('wrangler/package.json')), 'bin/wrangler.js');
   await configureR2Direct({
     accountId: env.CLOUDFLARE_ACCOUNT_ID, apiToken: env.CLOUDFLARE_API_TOKEN,
-    bucket: env.R2_BUCKET_NAME, workerName: env.EDGECHAT_WORKER_NAME || 'cfchat',
-    origins: (env.EDGECHAT_R2_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean),
+    bucket: env.R2_BUCKET_NAME, workerName: env.ZYCHAT_WORKER_NAME || 'cfchat',
+    origins: (env.ZYCHAT_R2_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean),
     installSecret(name, value) {
       const child = spawnSync(process.execPath, [wrangler, 'secret', 'put', name, '--config', process.argv[2] || 'wrangler.ci.toml'], {
         input: JSON.stringify(value), stdio: ['pipe', 'inherit', 'inherit'],

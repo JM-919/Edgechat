@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue';
 
-const storageKey = 'edgechat.lowEffects';
+const storageKey = 'zychat.lowEffects';
 const preference = ref(false);
 const systemPreference = ref(false);
 

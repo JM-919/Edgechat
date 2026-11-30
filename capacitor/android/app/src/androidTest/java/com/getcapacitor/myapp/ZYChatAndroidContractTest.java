@@ -16,8 +16,8 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.webkit.WebView;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
-import com.aozorae.edgechat.web.MainActivity;
-import com.aozorae.edgechat.web.nativebridge.EdgeChatNativePlugin;
+import com.zy.chat.MainActivity;
+import com.zy.chat.nativebridge.ZYChatNativePlugin;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -31,8 +31,8 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
-public class EdgeChatAndroidContractTest {
-    private static final String APPLICATION_ID = "com.aozorae.edgechat.web";
+public class ZYChatAndroidContractTest {
+    private static final String APPLICATION_ID = "com.zy.chat";
 
     @Test
     public void appUsesProductionApplicationIdAndDeclaresAudioPermissions() throws Exception {
@@ -50,11 +50,11 @@ public class EdgeChatAndroidContractTest {
 
     @Test
     public void nativePluginExposesMicrophoneRecoveryContract() throws Exception {
-        CapacitorPlugin annotation = EdgeChatNativePlugin.class.getAnnotation(CapacitorPlugin.class);
+        CapacitorPlugin annotation = ZYChatNativePlugin.class.getAnnotation(CapacitorPlugin.class);
         assertNotNull(annotation);
-        assertEquals("EdgeChatNative", annotation.name());
-        assertNotNull(EdgeChatNativePlugin.class.getMethod("requestMicrophonePermission", com.getcapacitor.PluginCall.class));
-        assertNotNull(EdgeChatNativePlugin.class.getMethod("openAppSettings", com.getcapacitor.PluginCall.class));
+        assertEquals("ZYChatNative", annotation.name());
+        assertNotNull(ZYChatNativePlugin.class.getMethod("requestMicrophonePermission", com.getcapacitor.PluginCall.class));
+        assertNotNull(ZYChatNativePlugin.class.getMethod("openAppSettings", com.getcapacitor.PluginCall.class));
     }
 
     @Test
@@ -107,7 +107,7 @@ public class EdgeChatAndroidContractTest {
 
             evaluateJavascript(
                 webView,
-                "window.__micState = 'pending'; Capacitor.Plugins.EdgeChatNative"
+                "window.__micState = 'pending'; Capacitor.Plugins.ZYChatNative"
                     + ".requestMicrophonePermission().then(r => window.__micState = r.state)"
             );
             clickPermissionButton("com.android.permissioncontroller:id/permission_deny_button");
@@ -118,7 +118,7 @@ public class EdgeChatAndroidContractTest {
 
             evaluateJavascript(
                 webView,
-                "window.__micState = 'pending'; Capacitor.Plugins.EdgeChatNative"
+                "window.__micState = 'pending'; Capacitor.Plugins.ZYChatNative"
                     + ".requestMicrophonePermission().then(r => window.__micState = r.state)"
             );
             clickPermissionButton("com.android.permissioncontroller:id/permission_allow_foreground_only_button");

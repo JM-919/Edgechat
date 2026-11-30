@@ -58,6 +58,6 @@ jobs:
       - name: Upload Capacitor debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: edgechat-capacitor-debug
+          name: zychat-capacitor-debug
           path: capacitor/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error

@@ -2,12 +2,12 @@ package com.getcapacitor.myapp;
 
 import static org.junit.Assert.assertEquals;
 
-import com.aozorae.edgechat.web.MainActivity;
+import com.zy.chat.MainActivity;
 import org.junit.Test;
 
-public class EdgeChatApplicationIdTest {
+public class ZYChatApplicationIdTest {
     @Test
     public void mainActivityUsesProductionPackage() {
-        assertEquals("com.aozorae.edgechat.web", MainActivity.class.getPackageName());
+        assertEquals("com.zy.chat", MainActivity.class.getPackageName());
     }
 }

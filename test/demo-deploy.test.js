@@ -38,7 +38,7 @@ test('demo workflow is manual-only and uses dedicated Cloudflare secrets', () =>
 });
 
 test('demo Wrangler config serves only its isolated static build', () => {
-  assert.match(wrangler, /name = "edgechat-demo"/);
+  assert.match(wrangler, /name = "zychat-demo"/);
   assert.match(wrangler, /directory = "\.\/frontend\/demo-dist"/);
   assert.doesNotMatch(wrangler, /d1_databases|kv_namespaces|r2_buckets|durable_objects|triggers|main =/);
   assert.equal(
@@ -51,17 +51,17 @@ test('production Action cannot build or deploy demo assets', () => {
   assert.match(productionWorkflow, /run: npm run build\s/);
   assert.doesNotMatch(
     productionWorkflow,
-    /build:demo|wrangler\.demo\.toml|edgechat-demo|DEMO_CLOUDFLARE/
+    /build:demo|wrangler\.demo\.toml|zychat-demo|DEMO_CLOUDFLARE/
   );
   assert.equal(packageJson.scripts.build, 'npm run build:frontend');
   assert.equal(packageJson.scripts.deploy, 'npm run build && wrangler deploy');
   assert.match(productionVite, /outDir: resolve\(dirname, 'dist'\)/);
-  assert.match(productionVite, /'globalThis\.__EDGECHAT_DEMO__': 'false'/);
-  assert.match(demoVite, /'globalThis\.__EDGECHAT_DEMO__': 'true'/);
-  assert.match(appSource, /globalThis\.__EDGECHAT_DEMO__/);
+  assert.match(productionVite, /'globalThis\.__ZYCHAT_DEMO__': 'false'/);
+  assert.match(demoVite, /'globalThis\.__ZYCHAT_DEMO__': 'true'/);
+  assert.match(appSource, /globalThis\.__ZYCHAT_DEMO__/);
   assert.doesNotMatch(appSource, /import \{ isDemoMode \} from '\.\/runtime\.js'/);
   assert.doesNotMatch(productionVite, /demo-dist|src\/demo|vite\.demo/);
   assert.match(productionWrangler, /name = "cfchat"/);
   assert.match(productionWrangler, /directory = "\.\/frontend\/dist"/);
-  assert.doesNotMatch(productionWrangler, /demo-dist|edgechat-demo/);
+  assert.doesNotMatch(productionWrangler, /demo-dist|zychat-demo/);
 });

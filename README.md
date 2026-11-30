@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="Edgechat.jpg" alt="EdgeChat" width="640" />
+  <img src="ZY-Chat.jpg" alt="ZY-Chat" width="640" />
 
   <p>
-    <a href="https://trendshift.io/repositories/140939?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-140939" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/140939/daily?language=JavaScript" alt="aozorae%2FEdgechat | Trendshift" width="250" height="55"/></a>
+    <a href="https://trendshift.io/repositories/140939?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-140939" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/140939/daily?language=JavaScript" alt="ZY-Chat%2FZY-Chat | Trendshift" width="250" height="55"/></a>
   </p>
 
   <h3>遥遥领先的cloudflare聊天系统</h3>
@@ -10,10 +10,10 @@
   <p>实时群聊与私信 · Telegram 双向桥接 · 语音与文件 · 消息与附件服务端加密</p>
 
   <p>
-    <img src="https://img.shields.io/github/license/aozorae/Edgechat?style=flat-square&color=blue" alt="license" />
-    <img src="https://img.shields.io/github/stars/aozorae/Edgechat?style=flat-square&color=orange" alt="stars" />
-    <img src="https://img.shields.io/github/forks/aozorae/Edgechat?style=flat-square" alt="forks" />
-    <img src="https://img.shields.io/github/last-commit/aozorae/Edgechat?style=flat-square" alt="last commit" />
+    <img src="https://img.shields.io/github/license/ZY-Chat/ZY-Chat?style=flat-square&color=blue" alt="license" />
+    <img src="https://img.shields.io/github/stars/ZY-Chat/ZY-Chat?style=flat-square&color=orange" alt="stars" />
+    <img src="https://img.shields.io/github/forks/ZY-Chat/ZY-Chat?style=flat-square" alt="forks" />
+    <img src="https://img.shields.io/github/last-commit/ZY-Chat/ZY-Chat?style=flat-square" alt="last commit" />
     <img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare Workers" />
   </p>
 
@@ -21,15 +21,15 @@
     <a href="README.md"><b>中文</b></a> ·
     <a href="README.en.md">English</a> ·
     <a href="README.ja.md">日本語</a> ·
-    <a href="https://edgechat-demo.wcjxxgaq.workers.dev">在线演示</a> ·
+    <a href="https://zychat-demo.wcjxxgaq.workers.dev">在线演示</a> ·
     <a href="https://echat.azora.top/">项目文档</a> ·
-    <a href="https://t.me/EdgeChatlounge">Telegram 社区</a>
+    <a href="https://t.me/ZY-Chatlounge">Telegram 社区</a>
   </p>
 </div>
 
 <br />
 
-**EdgeChat 是一个运行在 Cloudflare 上的开源团队聊天系统。** 你可以用它为团队、项目或小圈子搭建一个独立的聊天空间：讨论放进群组，私事留给私信，语音和文件也能随手分享。
+**ZY-Chat 是一个运行在 Cloudflare 上的开源团队聊天系统。** 你可以用它为团队、项目或小圈子搭建一个独立的聊天空间：讨论放进群组，私事留给私信，语音和文件也能随手分享。
 
 它不需要你另外维护一台常驻服务器。应用与数据资源部署在你自己的 Cloudflare 账号下，通过 GitHub Actions 自动部署和更新。如果成员已经在使用 Telegram，也可以把两侧群组连接起来，继续使用各自习惯的聊天入口。
 
@@ -43,14 +43,14 @@
     <td width="50%" align="center"><strong>管理后台</strong></td>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/previews/chat-home.png" alt="EdgeChat 聊天界面预览" width="100%" /></td>
-    <td width="50%"><img src="assets/previews/admin-dashboard.png" alt="EdgeChat 管理后台预览" width="100%" /></td>
+    <td width="50%"><img src="assets/previews/chat-home.png" alt="ZY-Chat 聊天界面预览" width="100%" /></td>
+    <td width="50%"><img src="assets/previews/admin-dashboard.png" alt="ZY-Chat 管理后台预览" width="100%" /></td>
   </tr>
 </table>
 
 ## 在线演示
 
-**[打开 EdgeChat 在线演示 →](https://edgechat-demo.wcjxxgaq.workers.dev)**
+**[打开 ZY-Chat 在线演示 →](https://zychat-demo.wcjxxgaq.workers.dev)**
 
 先看看界面，再决定是否部署。
 
@@ -66,7 +66,7 @@
     </td>
     <td width="50%" valign="top">
       <b>🌐 跨实例群组互联</b><br />
-      两个独立部署的 EdgeChat 站点可绑定同一个群，新消息双向同步。邀请码一次性、10 分钟有效，双方管理员确认后生效。
+      两个独立部署的 ZY-Chat 站点可绑定同一个群，新消息双向同步。邀请码一次性、10 分钟有效，双方管理员确认后生效。
     </td>
   </tr>
   <tr>
@@ -117,14 +117,14 @@
 
 **不用把所有人都搬进同一个应用。**
 
-管理员可以在后台查看 EdgeChat 的公开与私有群组，并将任一群组与 Telegram 群组绑定。Telegram Bot 会双向转发消息：在网页里发出的消息可以同步到 Telegram，Telegram 群里的消息也会回到 EdgeChat；一对一私信不会进入桥接。
+管理员可以在后台查看 ZY-Chat 的公开与私有群组，并将任一群组与 Telegram 群组绑定。Telegram Bot 会双向转发消息：在网页里发出的消息可以同步到 Telegram，Telegram 群里的消息也会回到 ZY-Chat；一对一私信不会进入桥接。
 
 适合已经有 Telegram 群、同时又需要一个独立网页聊天入口的团队和社区。
 
 <div align="center">
   <img
     src="https://github.com/user-attachments/assets/eb5d6b5a-4664-41c6-a760-02c4a1398b36"
-    alt="EdgeChat 与 Telegram 双向消息桥接演示"
+    alt="ZY-Chat 与 Telegram 双向消息桥接演示"
     width="90%"
   />
   <br />
@@ -134,7 +134,7 @@
 
 ## 隐私与加密
 
-EdgeChat 对**新写入的消息正文和新上传的附件**使用 AES-256-GCM 服务端静态加密。历史明文数据保持原状，读取时兼容新旧数据，不会在部署或后台任务中批量回填加密。
+ZY-Chat 对**新写入的消息正文和新上传的附件**使用 AES-256-GCM 服务端静态加密。历史明文数据保持原状，读取时兼容新旧数据，不会在部署或后台任务中批量回填加密。
 
 管理员后台不提供群组或私信消息正文的查看入口，仍可查看消息数量等聚合统计。
 
@@ -151,9 +151,9 @@ EdgeChat 对**新写入的消息正文和新上传的附件**使用 AES-256-GCM 
 
 GitHub Actions 会管理服务端加密 Worker Secrets。首次部署时，如果目标 Worker 尚无加密 Secret，工作流会自动生成随机 32 字节 AES 密钥，以独立的版本化 Secret 注入，并记录当前 active key ID。后续普通部署只检查这些 Secret 是否存在，不会重新生成、覆盖或轮换。
 
-生产环境已经存在的 `EDGECHAT_ENCRYPTION_KEYRING` JSON 密钥环会被原样保留并继续兼容。
+生产环境已经存在的 `ZYCHAT_ENCRYPTION_KEYRING` JSON 密钥环会被原样保留并继续兼容。
 
-需要手动指定密钥时，可创建名为 `EDGECHAT_ENCRYPTION_KEYRING` 的 GitHub Repository Secret：
+需要手动指定密钥时，可创建名为 `ZYCHAT_ENCRYPTION_KEYRING` 的 GitHub Repository Secret：
 
 ```json
 {"activeKeyId":"v1","keys":{"v1":"BASE64_ENCODED_32_BYTE_KEY"}}
@@ -187,15 +187,15 @@ GitHub Actions 会管理服务端加密 Worker Secrets。首次部署时，如�
 
 文件默认使用原生 R2，配置步骤不变。特殊情况下可用单个可选 Secret 接入[自定义 S3 兼容存储](docs/s3-storage.md)，无需公开桶或配置 CORS。
 
-**首次登录：没有默认管理员密码，建表 SQL 不会创建账号，也不开放公开注册。** Actions 部署请配置 `EDGECHAT_ADMIN_USERNAME` / `EDGECHAT_ADMIN_PASSWORD` Repository Secrets；手动部署请生成并执行管理员初始化 SQL。完整命令及漏配处理见[首次管理员初始化](docs/admin-bootstrap.md)。管理员登录后可创建用户或注册邀请。
+**首次登录：没有默认管理员密码，建表 SQL 不会创建账号，也不开放公开注册。** Actions 部署请配置 `ZYCHAT_ADMIN_USERNAME` / `ZYCHAT_ADMIN_PASSWORD` Repository Secrets；手动部署请生成并执行管理员初始化 SQL。完整命令及漏配处理见[首次管理员初始化](docs/admin-bootstrap.md)。管理员登录后可创建用户或注册邀请。
 
 ### GitHub Actions 自动部署
 
-管理员忘记密码时，更新仓库的 `EDGECHAT_ADMIN_PASSWORD` Secret 并重新运行 `00 Deploy Worker` 即可恢复。每次部署以该 Secret 为准；密码改变会使旧会话失效，同密码不影响会话，不会自动提权或解封。详见[管理员初始化与密码恢复](docs/admin-bootstrap.md)。
+管理员忘记密码时，更新仓库的 `ZYCHAT_ADMIN_PASSWORD` Secret 并重新运行 `00 Deploy Worker` 即可恢复。每次部署以该 Secret 为准；密码改变会使旧会话失效，同密码不影响会话，不会自动提权或解封。详见[管理员初始化与密码恢复](docs/admin-bootstrap.md)。
 
 消息默认保留 **30 天**，超过保留期后由每日定时任务分批自动删除；`MESSAGE_RETENTION_DAYS` 可自定义，已有显式配置不会因升级改变，已删除消息无法恢复。
 
-推荐使用仓库内置的 GitHub Actions 工作流进行部署和后续更新。`Sync Upstream` 每天检查两次，仅自动合并带 `EdgeChat-Update: stable` / `security` 尾行标记的上游发布并显式触发部署；首次启用、同步令牌及 `MESSAGE_RETENTION_DAYS` 配置见[自动更新说明](docs/auto-update.md)。
+推荐使用仓库内置的 GitHub Actions 工作流进行部署和后续更新。`Sync Upstream` 每天检查两次，仅自动合并带 `ZYChat-Update: stable` / `security` 尾行标记的上游发布并显式触发部署；首次启用、同步令牌及 `MESSAGE_RETENTION_DAYS` 配置见[自动更新说明](docs/auto-update.md)。
 
 Fork 后首次进入自己的仓库 `Actions` 页面，先按 GitHub 提示启用工作流，再选择列表靠前的 **`00 Deploy Worker`** 并点击 **`Run workflow`**。`00` 前缀随 Fork 继承，用于默认名称排序，不依赖主仓的置顶设置；部署网站无需运行其他工作流。
 
@@ -218,13 +218,13 @@ Docker 相关说明见 [DOCKER.md](DOCKER.md)。
 
 <br />
 
-`capacitor/` 客户端的 APK 内置 Vue Web UI，并通过少量 Kotlin 对接系统文件选择、通知、麦克风权限、通知会话跳转和外部链接。包名为 `com.aozorae.edgechat.web`，首次登录时填写自己的 EdgeChat HTTPS 服务地址，不绑定固定部署。
+`capacitor/` 客户端的 APK 内置 Vue Web UI，并通过少量 Kotlin 对接系统文件选择、通知、麦克风权限、通知会话跳转和外部链接。包名为 `com.zy.chat`，首次登录时填写自己的 ZY-Chat HTTPS 服务地址，不绑定固定部署。
 
-- 安装包：从 [GitHub Releases](https://github.com/aozorae/Edgechat/releases) 下载 `edgechat-*.apk`，并核对 `SHA256SUMS.txt`。
-- 首次使用：填写自己的 EdgeChat HTTPS 服务地址、账号和密码。
+- 安装包：从 [GitHub Releases](https://github.com/ZY-Chat/ZY-Chat/releases) 下载 `zychat-*.apk`，并核对 `SHA256SUMS.txt`。
+- 首次使用：填写自己的 ZY-Chat HTTPS 服务地址、账号和密码。
 - 本地构建：准备 JDK 21 与 Android SDK 36 后，运行 `npm run build:capacitor`。
 - Debug APK：`capacitor/android/app/build/outputs/apk/debug/app-debug.apk`。
-- CI：`.github/workflows/capacitor-android-ci.yml` 上传 `edgechat-capacitor-debug`。
+- CI：`.github/workflows/capacitor-android-ci.yml` 上传 `zychat-capacitor-debug`。
 - 发布：推送 `android-v*` 标签或手动运行 `Android Release`，使用四个 `ANDROID_KEYSTORE_*` Secrets 构建签名 APK/AAB。
 - 服务切换：退出登录后可以修改地址；切换实例时自动清理旧实例令牌。
 
@@ -240,8 +240,8 @@ Docker 相关说明见 [DOCKER.md](DOCKER.md)。
 
 ```bash
 # 获取源码
-git clone https://github.com/aozorae/Edgechat.git
-cd Edgechat
+git clone https://github.com/ZY-Chat/ZY-Chat.git
+cd ZY-Chat
 
 # 安装依赖
 npm install
@@ -276,7 +276,7 @@ npm run build:demo
 npm run deploy:demo
 ```
 
-演示站使用 `wrangler.demo.toml` 和 `.github/workflows/deploy-demo.yml`，Worker 名称为 `edgechat-demo`。GitHub Actions 仅支持手动触发，并读取 `DEMO_CLOUDFLARE_ACCOUNT_ID`、`DEMO_CLOUDFLARE_API_TOKEN`，不会改变现有生产部署工作流。
+演示站使用 `wrangler.demo.toml` 和 `.github/workflows/deploy-demo.yml`，Worker 名称为 `zychat-demo`。GitHub Actions 仅支持手动触发，并读取 `DEMO_CLOUDFLARE_ACCOUNT_ID`、`DEMO_CLOUDFLARE_API_TOKEN`，不会改变现有生产部署工作流。
 
 在非交互环境下部署时，需要提前设置 `CLOUDFLARE_API_TOKEN`。
 
@@ -297,7 +297,7 @@ npm run deploy
 <summary>查看主要目录</summary>
 
 ```text
-Edgechat/
+ZY-Chat/
 ├─ assets/previews/       # 界面预览
 ├─ frontend/             # Vue 前端与浏览器内演示
 ├─ worker/
@@ -319,23 +319,23 @@ Edgechat/
 
 ## 交流与贡献
 
-遇到问题、想讨论功能，或者有自己的使用方式，欢迎提交 [Issue](https://github.com/aozorae/Edgechat/issues)，也欢迎加入 [Telegram 社区](https://t.me/EdgeChatlounge)。
+遇到问题、想讨论功能，或者有自己的使用方式，欢迎提交 [Issue](https://github.com/ZY-Chat/ZY-Chat/issues)，也欢迎加入 [Telegram 社区](https://t.me/ZY-Chatlounge)。
 
 代码、文档、翻译与问题反馈都可以帮助项目继续完善。欢迎提交 Pull Request。
 
-感谢所有为 EdgeChat 提供帮助的贡献者：
+感谢所有为 ZY-Chat 提供帮助的贡献者：
 
-[![贡献者](https://contrib.rocks/image?repo=aozorae/Edgechat)](https://github.com/aozorae/Edgechat/graphs/contributors)
+[![贡献者](https://contrib.rocks/image?repo=ZY-Chat/ZY-Chat)](https://github.com/ZY-Chat/ZY-Chat/graphs/contributors)
 
-特别感谢 [@fix221](https://github.com/fix221) 提交 [PWA 支持 PR #31](https://github.com/aozorae/Edgechat/pull/31)。
+特别感谢 [@fix221](https://github.com/fix221) 提交 [PWA 支持 PR #31](https://github.com/ZY-Chat/ZY-Chat/pull/31)。
 
 ## Star History
 
-<a href="https://www.star-history.com/?type=date&repos=aozorae%2FEdgechat">
+<a href="https://www.star-history.com/?type=date&repos=ZY-Chat%2FZY-Chat">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=aozorae/Edgechat&type=date&theme=dark&legend=top-left&sealed_token=GpyqTbdwb3a2OHOT-WlCSoSzrumr3iwtcNluTpGbcU5CuyfP4eKf9TjtDuJ2uY4XK0P6knEB6OFCkbaAMsMCO3vnGPprGvB4f4rd7kmbUNe3fJ8LNaaGVH7JZLDT7SNNy3DC-sBxZwBmfL7gP9AFv1iKX1FgYnRZuOBGcKkbWFlBuoq2TXpYIfWmoUF9" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=aozorae/Edgechat&type=date&legend=top-left&sealed_token=GpyqTbdwb3a2OHOT-WlCSoSzrumr3iwtcNluTpGbcU5CuyfP4eKf9TjtDuJ2uY4XK0P6knEB6OFCkbaAMsMCO3vnGPprGvB4f4rd7kmbUNe3fJ8LNaaGVH7JZLDT7SNNy3DC-sBxZwBmfL7gP9AFv1iKX1FgYnRZuOBGcKkbWFlBuoq2TXpYIfWmoUF9" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=aozorae/Edgechat&type=date&legend=top-left&sealed_token=GpyqTbdwb3a2OHOT-WlCSoSzrumr3iwtcNluTpGbcU5CuyfP4eKf9TjtDuJ2uY4XK0P6knEB6OFCkbaAMsMCO3vnGPprGvB4f4rd7kmbUNe3fJ8LNaaGVH7JZLDT7SNNy3DC-sBxZwBmfL7gP9AFv1iKX1FgYnRZuOBGcKkbWFlBuoq2TXpYIfWmoUF9" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=ZY-Chat/ZY-Chat&type=date&theme=dark&legend=top-left&sealed_token=GpyqTbdwb3a2OHOT-WlCSoSzrumr3iwtcNluTpGbcU5CuyfP4eKf9TjtDuJ2uY4XK0P6knEB6OFCkbaAMsMCO3vnGPprGvB4f4rd7kmbUNe3fJ8LNaaGVH7JZLDT7SNNy3DC-sBxZwBmfL7gP9AFv1iKX1FgYnRZuOBGcKkbWFlBuoq2TXpYIfWmoUF9" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=ZY-Chat/ZY-Chat&type=date&legend=top-left&sealed_token=GpyqTbdwb3a2OHOT-WlCSoSzrumr3iwtcNluTpGbcU5CuyfP4eKf9TjtDuJ2uY4XK0P6knEB6OFCkbaAMsMCO3vnGPprGvB4f4rd7kmbUNe3fJ8LNaaGVH7JZLDT7SNNy3DC-sBxZwBmfL7gP9AFv1iKX1FgYnRZuOBGcKkbWFlBuoq2TXpYIfWmoUF9" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=ZY-Chat/ZY-Chat&type=date&legend=top-left&sealed_token=GpyqTbdwb3a2OHOT-WlCSoSzrumr3iwtcNluTpGbcU5CuyfP4eKf9TjtDuJ2uY4XK0P6knEB6OFCkbaAMsMCO3vnGPprGvB4f4rd7kmbUNe3fJ8LNaaGVH7JZLDT7SNNy3DC-sBxZwBmfL7gP9AFv1iKX1FgYnRZuOBGcKkbWFlBuoq2TXpYIfWmoUF9" />
  </picture>
 </a>
 
@@ -362,8 +362,8 @@ Edgechat/
 
 [![GitHub](https://img.shields.io/badge/GitHub-VenLac-181717?style=flat-square&logo=github)](https://github.com/VenLac)
 
-项目早期贡献了大量核心代码，为 EdgeChat 的整体架构奠定了基础；
-同时凭借自身在社区中的影响力，为项目推广做出了突出贡献。让更多开发者认识并使用了 EdgeChat。
+项目早期贡献了大量核心代码，为 ZY-Chat 的整体架构奠定了基础；
+同时凭借自身在社区中的影响力，为项目推广做出了突出贡献。让更多开发者认识并使用了 ZY-Chat。
 
 </td>
 </tr>
@@ -377,7 +377,7 @@ Edgechat/
 
 ## 免责声明
 
-EdgeChat 是一个自部署的开源项目。项目维护者仅提供软件本身，不运营、控制或管理任何由用户自行部署的实例。
+ZY-Chat 是一个自部署的开源项目。项目维护者仅提供软件本身，不运营、控制或管理任何由用户自行部署的实例。
 
 实例的部署者和使用者应自行对其部署方式、使用行为及其中产生的内容和数据负责。
 

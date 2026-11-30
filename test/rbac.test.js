@@ -273,9 +273,9 @@ test('RBAC：重复初始化不提升、解封、重设密码或覆盖已有分�
   const h = await harness(); const role = await h.grant();
   const before = await h.env.DB.prepare('SELECT * FROM users WHERE id = 2').first();
   const result = spawnSync(process.execPath, ['.github/scripts/generate-admin-bootstrap-sql.mjs'], { cwd: new URL('..', import.meta.url), env: { ...process.env,
-    EDGECHAT_ADMIN_USERNAME: 'delegate', EDGECHAT_ADMIN_PASSWORD: 'must-not-replace', EDGECHAT_ADMIN_DISPLAY_NAME: 'must-not-replace' }, windowsHide: true });
+    ZYCHAT_ADMIN_USERNAME: 'delegate', ZYCHAT_ADMIN_PASSWORD: 'must-not-replace', ZYCHAT_ADMIN_DISPLAY_NAME: 'must-not-replace' }, windowsHide: true });
   assert.equal(result.status, 0, result.stderr?.toString());
-  h.database.exec(readFileSync(new URL('../.tmp/edgechat-admin-upsert.sql', import.meta.url), 'utf8'));
+  h.database.exec(readFileSync(new URL('../.tmp/zychat-admin-upsert.sql', import.meta.url), 'utf8'));
   assert.deepEqual(await h.env.DB.prepare('SELECT * FROM users WHERE id = 2').first(), before);
   assert.equal((await h.env.DB.prepare('SELECT role_id FROM rbac_user_roles WHERE user_id = 2').first()).role_id, role.id);
 });

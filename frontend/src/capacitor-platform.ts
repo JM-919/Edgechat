@@ -22,7 +22,7 @@ type NativeNotification = {
 	roomId?: number;
 };
 
-interface EdgeChatNativePlugin {
+interface ZYChatNativePlugin {
 	requestMicrophonePermission(): Promise<{
 		state: "granted" | "denied" | "prompt" | "prompt-with-rationale";
 	}>;
@@ -44,23 +44,23 @@ interface EdgeChatNativePlugin {
 	): Promise<{ remove: () => Promise<void> }>;
 }
 
-const NATIVE_SERVER_STORAGE_KEY = "edgechat.nativeServerOrigin";
+const NATIVE_SERVER_STORAGE_KEY = "zychat.nativeServerOrigin";
 const MAX_NATIVE_FILE_BYTES = 20 * 1024 * 1024;
-const EdgeChatNative = registerPlugin<EdgeChatNativePlugin>("EdgeChatNative");
+const ZYChatNative = registerPlugin<ZYChatNativePlugin>("ZYChatNative");
 
 export const isCapacitorAndroid =
 	Capacitor.isNativePlatform() && Capacitor.getPlatform() === "android";
-export const NATIVE_ROOM_OPEN_EVENT = "edgechat:native-room-open";
+export const NATIVE_ROOM_OPEN_EVENT = "zychat:native-room-open";
 let pendingNativeRoomTarget: NativeRoomTarget | null = null;
 
 export async function requestNativeMicrophonePermission() {
 	if (!isCapacitorAndroid) return;
-	const { state } = await EdgeChatNative.requestMicrophonePermission();
+	const { state } = await ZYChatNative.requestMicrophonePermission();
 	if (state !== "granted") throw new Error("native_microphone_permission_denied");
 }
 
 export async function openNativeAppSettings() {
-	if (isCapacitorAndroid) await EdgeChatNative.openAppSettings();
+	if (isCapacitorAndroid) await ZYChatNative.openAppSettings();
 }
 
 export function queueNativeRoomTarget(target: NativeRoomTarget) {
@@ -108,7 +108,7 @@ export function restoreStoredNativeServerOrigin(origin: string) {
 	}
 }
 
-export function getEdgeChatServerOrigin() {
+export function getZYChatServerOrigin() {
 	if (isCapacitorAndroid) {
 		const storedOrigin = getStoredNativeServerOrigin();
 		if (!storedOrigin) {
@@ -123,7 +123,7 @@ export function resolveServerUrl(path: string) {
 	if (!isCapacitorAndroid) {
 		return path;
 	}
-	return new URL(path, `${getEdgeChatServerOrigin()}/`).toString();
+	return new URL(path, `${getZYChatServerOrigin()}/`).toString();
 }
 
 export function resolveServerAssetUrl(value: string) {
@@ -138,7 +138,7 @@ export async function pickNativeFile(accept = "*/*") {
 		return null;
 	}
 
-	const result = await EdgeChatNative.pickFile({ accept });
+	const result = await ZYChatNative.pickFile({ accept });
 	if (result.cancelled || !result.uri || !result.name) {
 		return null;
 	}
@@ -160,13 +160,13 @@ export function getNativeNotificationBridge() {
 
 	return {
 		async checkPermission() {
-			return (await EdgeChatNative.checkNotificationPermission()).state;
+			return (await ZYChatNative.checkNotificationPermission()).state;
 		},
 		async requestPermission() {
-			return (await EdgeChatNative.requestNotificationPermission()).state;
+			return (await ZYChatNative.requestNotificationPermission()).state;
 		},
 		showNotification(notification: NativeNotification) {
-			return EdgeChatNative.showNotification(notification);
+			return ZYChatNative.showNotification(notification);
 		},
 	};
 }
@@ -185,7 +185,7 @@ export async function installCapacitorIntegration(options: {
 		return;
 	}
 
-	await EdgeChatNative.addListener("notificationOpened", options.onOpenRoom);
+	await ZYChatNative.addListener("notificationOpened", options.onOpenRoom);
 	document.addEventListener("click", (event) => {
 		const anchor = (event.target as Element | null)?.closest?.("a[href]");
 		if (!(anchor instanceof HTMLAnchorElement) || !isExternalAnchor(anchor)) {
@@ -193,6 +193,6 @@ export async function installCapacitorIntegration(options: {
 		}
 
 		event.preventDefault();
-		void EdgeChatNative.openExternal({ url: anchor.href });
+		void ZYChatNative.openExternal({ url: anchor.href });
 	});
 }

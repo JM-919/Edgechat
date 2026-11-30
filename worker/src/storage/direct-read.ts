@@ -16,9 +16,9 @@ export async function serveDirectFile(env, key, meta, request: Request, disposit
     'content-security-policy': "sandbox; default-src 'none'; base-uri 'none'; form-action 'none'",
   };
   const info = { key, size: meta.size, secret, headers };
-  if (request.headers.get('x-edgechat-file') === 'descriptor' && directEnabled(env)) {
+  if (request.headers.get('x-zychat-file') === 'descriptor' && directEnabled(env)) {
     return Response.json({ ...info, url: await directSigner(env)(key) }, {
-      headers: { 'cache-control': 'private, no-store', 'x-edgechat-descriptor': 'v2', 'x-content-type-options': 'nosniff', 'vary': 'X-EdgeChat-File' },
+      headers: { 'cache-control': 'private, no-store', 'x-zychat-descriptor': 'v2', 'x-content-type-options': 'nosniff', 'vary': 'X-ZY-Chat-File' },
     });
   }
   // 无 Service Worker 的浏览器、旧客户端和 Telegram 都能按块读取同一份历史密文。

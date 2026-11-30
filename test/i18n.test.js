@@ -79,7 +79,7 @@ test('语言切换会持久化选择', async () => {
   try {
     await setLocale(TRADITIONAL_CHINESE_LOCALE);
     assert.equal(getLocale(), TRADITIONAL_CHINESE_LOCALE);
-    assert.equal(stored.get('edgechat.locale'), TRADITIONAL_CHINESE_LOCALE);
+    assert.equal(stored.get('zychat.locale'), TRADITIONAL_CHINESE_LOCALE);
     assert.equal(t('auth.signIn'), '登錄');
   } finally {
     await setLocale(CHINESE_LOCALE);

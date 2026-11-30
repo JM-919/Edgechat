@@ -14,7 +14,7 @@ function fixture(t) {
 	const roomId = Number(database.exec("SELECT id FROM channels WHERE name = 'general'")[0].values[0][0]);
 	const room = new ChannelRoom({ getWebSockets: () => [] }, {
 		DB: createD1Adapter(database),
-		EDGECHAT_ENCRYPTION_KEYRING: JSON.stringify({ activeKeyId: "test", keys: { test: Buffer.alloc(32, 1).toString("base64") } }),
+		ZYCHAT_ENCRYPTION_KEYRING: JSON.stringify({ activeKeyId: "test", keys: { test: Buffer.alloc(32, 1).toString("base64") } }),
 	});
 	const meta = { room: { id: roomId, kind: "public" }, principal: { userId: 1 } };
 	const frames = [];

@@ -5,8 +5,8 @@ import { createServer } from 'vite';
 
 const projectRoot = fileURLToPath(new URL('..', import.meta.url));
 let vite;
-let createEdgeChatWebMcpTools;
-let registerEdgeChatWebMcp;
+let createZYChatWebMcpTools;
+let registerZYChatWebMcp;
 
 before(async () => {
   vite = await createServer({
@@ -16,7 +16,7 @@ before(async () => {
     logLevel: 'silent',
     server: { middlewareMode: true }
   });
-  ({ createEdgeChatWebMcpTools, registerEdgeChatWebMcp } = await vite.ssrLoadModule(
+  ({ createZYChatWebMcpTools, registerZYChatWebMcp } = await vite.ssrLoadModule(
     '/frontend/src/webmcp.ts'
   ));
 });
@@ -47,7 +47,7 @@ function createApi(overrides = {}) {
 }
 
 function toolMap(apiClient = createApi(), overrides = {}) {
-  const tools = createEdgeChatWebMcpTools({
+  const tools = createZYChatWebMcpTools({
     apiClient,
     createMessageId: () => '11111111-1111-4111-8111-111111111111',
     getSession: () => ({ userId: 1 }),
@@ -62,11 +62,11 @@ test('WebMCP 第一版只注册五个基础工具并标注读写属性', () => {
   assert.deepEqual(
     tools.map((tool) => tool.name),
     [
-      'edgechat.login',
-      'edgechat.list_channels',
-      'edgechat.read_messages',
-      'edgechat.send_message',
-      'edgechat.open_dm'
+      'zychat.login',
+      'zychat.list_channels',
+      'zychat.read_messages',
+      'zychat.send_message',
+      'zychat.open_dm'
     ]
   );
   assert.deepEqual(
@@ -81,12 +81,12 @@ test('WebMCP 第一版只注册五个基础工具并标注读写属性', () => {
 
 test('WebMCP 注册入口一次性注册全部工具并保持幂等', async () => {
   const registered = [];
-  const result = await registerEdgeChatWebMcp({
+  const result = await registerZYChatWebMcp({
     registerTool(tool) {
       registered.push(tool.name);
     }
   });
-  const repeated = await registerEdgeChatWebMcp({
+  const repeated = await registerZYChatWebMcp({
     registerTool() {
       throw new Error('不应重复注册');
     }
@@ -95,11 +95,11 @@ test('WebMCP 注册入口一次性注册全部工具并保持幂等', async () =
   assert.equal(result, true);
   assert.equal(repeated, true);
   assert.deepEqual(registered, [
-    'edgechat.login',
-    'edgechat.list_channels',
-    'edgechat.read_messages',
-    'edgechat.send_message',
-    'edgechat.open_dm'
+    'zychat.login',
+    'zychat.list_channels',
+    'zychat.read_messages',
+    'zychat.send_message',
+    'zychat.open_dm'
   ]);
 });
 
@@ -120,7 +120,7 @@ test('登录复用现有 store 流程且只返回脱敏会话信息', async () =
     }
   });
 
-  const result = await tools.get('edgechat.login').execute({
+  const result = await tools.get('zychat.login').execute({
     username: ' demo ',
     password: 'top-secret'
   });
@@ -153,11 +153,11 @@ test('查询群聊和最近消息直接复用现有只读 API', async () => {
     })
   );
 
-  assert.deepEqual(await tools.get('edgechat.list_channels').execute({}), {
+  assert.deepEqual(await tools.get('zychat.list_channels').execute({}), {
     channels: [{ id: 7, kind: 'private', name: '项目组' }]
   });
   assert.deepEqual(
-    await tools.get('edgechat.read_messages').execute({ kind: 'private', roomId: 7, limit: 12 }),
+    await tools.get('zychat.read_messages').execute({ kind: 'private', roomId: 7, limit: 12 }),
     { room: { id: 7, kind: 'private' }, messages: [{ id: 9 }] }
   );
   assert.deepEqual(calls, [['getChannels'], ['getRecentMessages', 'private', 7, 12]]);
@@ -174,7 +174,7 @@ test('发送消息使用既有 v1 幂等提交入口', async () => {
     })
   );
 
-  const result = await tools.get('edgechat.send_message').execute({
+  const result = await tools.get('zychat.send_message').execute({
     kind: 'public',
     roomId: 3,
     content: '  WebMCP 你好  '
@@ -207,14 +207,14 @@ test('打开私聊按准确用户名解析目标，并要求当前存在登录�
     })
   );
 
-  assert.deepEqual(await tools.get('edgechat.open_dm').execute({ username: 'alice' }), {
+  assert.deepEqual(await tools.get('zychat.open_dm').execute({ username: 'alice' }), {
     dm: { id: 30, kind: 'dm' }
   });
   assert.deepEqual(opened, [2]);
 
   const signedOutTools = toolMap(createApi(), { getSession: () => null });
   await assert.rejects(
-    signedOutTools.get('edgechat.list_channels').execute({}),
-    /请先登录 EdgeChat/
+    signedOutTools.get('zychat.list_channels').execute({}),
+    /请先登录 ZY-Chat/
   );
 });

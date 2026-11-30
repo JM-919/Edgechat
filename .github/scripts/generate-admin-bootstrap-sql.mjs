@@ -13,8 +13,8 @@ function escapeSql(value) {
 
 export async function generateBootstrapSql({ username, password, displayName = username }) {
   username = String(username || "").trim();
-  if (!username) throw new Error("Missing required environment variable: EDGECHAT_ADMIN_USERNAME (or legacy CFCHAT_ADMIN_USERNAME)");
-  if (!password) throw new Error("Missing required environment variable: EDGECHAT_ADMIN_PASSWORD (or legacy CFCHAT_ADMIN_PASSWORD)");
+  if (!username) throw new Error("Missing required environment variable: ZYCHAT_ADMIN_USERNAME (or legacy CFCHAT_ADMIN_USERNAME)");
+  if (!password) throw new Error("Missing required environment variable: ZYCHAT_ADMIN_PASSWORD (or legacy CFCHAT_ADMIN_PASSWORD)");
   if (!isValidNewUsername(username)) throw new Error(USERNAME_RULE_ERROR);
   const hashed = await hashPassword(password);
 
@@ -55,19 +55,19 @@ export async function verifyAdminBootstrap(queryD1) {
   const rows = await queryD1(`SELECT id FROM users WHERE is_super_admin = 1
     AND deleted_at IS NULL AND ${activeUserSql()} LIMIT 1`);
   if (!rows.length) {
-    throw new Error("No active super administrator. Set EDGECHAT_ADMIN_USERNAME and EDGECHAT_ADMIN_PASSWORD Repository Secrets and rerun Deploy Worker, or follow docs/admin-bootstrap.md for manual initialization. Existing accounts are never overwritten; use the explicit recovery procedure if needed.");
+    throw new Error("No active super administrator. Set ZYCHAT_ADMIN_USERNAME and ZYCHAT_ADMIN_PASSWORD Repository Secrets and rerun Deploy Worker, or follow docs/admin-bootstrap.md for manual initialization. Existing accounts are never overwritten; use the explicit recovery procedure if needed.");
   }
 }
 
 async function main() {
-  const username = process.env.EDGECHAT_ADMIN_USERNAME || process.env.CFCHAT_ADMIN_USERNAME || "";
+  const username = process.env.ZYCHAT_ADMIN_USERNAME || process.env.CFCHAT_ADMIN_USERNAME || "";
   const sql = await generateBootstrapSql({
     username,
-    password: process.env.EDGECHAT_ADMIN_PASSWORD || process.env.CFCHAT_ADMIN_PASSWORD || "",
-    displayName: (process.env.EDGECHAT_ADMIN_DISPLAY_NAME || process.env.CFCHAT_ADMIN_DISPLAY_NAME || "").trim() || username.trim(),
+    password: process.env.ZYCHAT_ADMIN_PASSWORD || process.env.CFCHAT_ADMIN_PASSWORD || "",
+    displayName: (process.env.ZYCHAT_ADMIN_DISPLAY_NAME || process.env.CFCHAT_ADMIN_DISPLAY_NAME || "").trim() || username.trim(),
   });
 
-  const outputPath = resolve(process.cwd(), ".tmp", "edgechat-admin-upsert.sql");
+  const outputPath = resolve(process.cwd(), ".tmp", "zychat-admin-upsert.sql");
   mkdirSync(resolve(process.cwd(), ".tmp"), { recursive: true });
   writeFileSync(outputPath, `${sql}\n`, "utf8");
 

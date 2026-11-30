@@ -88,15 +88,15 @@ jobs:
           node capacitor/scripts/run-gradle.mjs
           :app:testDebugUnitTest :app:assembleDebugAndroidTest
           :app:lintRelease :app:assembleRelease :app:bundleRelease
-          -PedgechatVersionName=${{ steps.version.outputs.version }}
-          -PedgechatVersionCode=${{ github.run_number }}
+          -PzychatVersionName=${{ steps.version.outputs.version }}
+          -PzychatVersionCode=${{ github.run_number }}
           --stacktrace
       - name: Prepare checksums
         shell: bash
         run: |
           mkdir -p capacitor/release-artifacts
-          cp capacitor/android/app/build/outputs/apk/release/app-release.apk capacitor/release-artifacts/edgechat-${{ steps.version.outputs.version }}.apk
-          cp capacitor/android/app/build/outputs/bundle/release/app-release.aab capacitor/release-artifacts/edgechat-${{ steps.version.outputs.version }}.aab
+          cp capacitor/android/app/build/outputs/apk/release/app-release.apk capacitor/release-artifacts/zychat-${{ steps.version.outputs.version }}.apk
+          cp capacitor/android/app/build/outputs/bundle/release/app-release.aab capacitor/release-artifacts/zychat-${{ steps.version.outputs.version }}.aab
           cd capacitor/release-artifacts
           sha256sum *.apk *.aab > SHA256SUMS.txt
       - name: Verify APK signature
@@ -124,7 +124,7 @@ jobs:
             gh release upload "$RELEASE_TAG" capacitor/release-artifacts/* --clobber
           else
             gh release create "$RELEASE_TAG" capacitor/release-artifacts/* \
-              --title "EdgeChat Android ${{ steps.version.outputs.version }}" \
+              --title "ZY-Chat Android ${{ steps.version.outputs.version }}" \
               --generate-notes $prerelease_flag
           fi
       - name: Remove signing material

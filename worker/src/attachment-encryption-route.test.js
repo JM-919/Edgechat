@@ -55,7 +55,7 @@ test('attachment upload reports when the deployment has no R2 binding', async ()
   const formData = new FormData();
   formData.set('file', new File(['hello'], 'hello.txt', { type: 'text/plain' }));
   const response = await app.request(
-    'https://edgechat.test/api/upload',
+    'https://zychat.test/api/upload',
     {
       method: 'POST',
       body: formData
@@ -88,7 +88,7 @@ test('authorized attachment download decrypts bytes and disables shared caching'
   registerUploadRoutes(app);
 
   const response = await app.request(
-    `https://edgechat.test/files/${objectKey}?token=valid-session`,
+    `https://zychat.test/files/${objectKey}?token=valid-session`,
     {},
     {
       DB: fileDb({ accessible: true }),
@@ -98,7 +98,7 @@ test('authorized attachment download decrypts bytes and disables shared caching'
           return object;
         }
       },
-      EDGECHAT_ENCRYPTION_KEYRING: keyring
+      ZYCHAT_ENCRYPTION_KEYRING: keyring
     }
   );
 
@@ -114,7 +114,7 @@ test('unauthorized attachment download is rejected before reading R2', async () 
   registerUploadRoutes(app);
 
   const response = await app.request(
-    'https://edgechat.test/files/42/private.bin',
+    'https://zychat.test/files/42/private.bin',
     {},
     {
       DB: fileDb({ accessible: false }),
@@ -124,7 +124,7 @@ test('unauthorized attachment download is rejected before reading R2', async () 
           return null;
         }
       },
-      EDGECHAT_ENCRYPTION_KEYRING: keyring
+      ZYCHAT_ENCRYPTION_KEYRING: keyring
     }
   );
 
@@ -137,7 +137,7 @@ test('authorized attachment download reports when the deployment has no R2 bindi
   registerUploadRoutes(app);
 
   const response = await app.request(
-    'https://edgechat.test/files/42/private.bin?token=valid-session',
+    'https://zychat.test/files/42/private.bin?token=valid-session',
     {},
     { DB: fileDb({ accessible: true }), SESSIONS: sessions }
   );
@@ -156,7 +156,7 @@ test('telegram attachment downloads through message authorization without upload
   registerUploadRoutes(app);
 
   const response = await app.request(
-    `https://edgechat.test/files/${encodeURIComponent(objectKey)}?token=valid-session`,
+    `https://zychat.test/files/${encodeURIComponent(objectKey)}?token=valid-session`,
     {},
     {
       DB: fileDb({ accessible: true, metadata: false }),
@@ -174,7 +174,7 @@ test('telegram attachment downloads through message authorization without upload
           };
         }
       },
-      EDGECHAT_ENCRYPTION_KEYRING: keyring
+      ZYCHAT_ENCRYPTION_KEYRING: keyring
     }
   );
 

@@ -30,7 +30,7 @@ function createEnvironment() {
 		database,
 		env: {
 			DB: createD1Adapter(database),
-			EDGECHAT_ENCRYPTION_KEYRING: JSON.stringify({
+			ZYCHAT_ENCRYPTION_KEYRING: JSON.stringify({
 				activeKeyId: "test-v1",
 				keys: { "test-v1": encodedKey() },
 			}),
@@ -98,7 +98,7 @@ test("回复关系只接受同房间存活消息，并返回可点击的解密�
 			username: "alice",
 			displayName: "Alice",
 			avatarUrl: "",
-			source: "edgechat",
+			source: "zychat",
 		},
 		attachment: null,
 	});

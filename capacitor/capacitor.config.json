@@ -1,6 +1,6 @@
 {
-  "appId": "com.aozorae.edgechat.web",
-  "appName": "EdgeChat Web",
+  "appId": "com.zy.chat",
+  "appName": "ZY-Chat",
   "webDir": "../frontend/dist",
   "android": {
     "allowMixedContent": false,

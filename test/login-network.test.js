@@ -63,7 +63,7 @@ test('WebRTC 触发契约：按需分包、登录 ID 去重、demo 和 Android �
   const probe = readFileSync(new URL('../frontend/src/login-network.ts', import.meta.url), 'utf8');
   assert.match(store, /import\('\.\/login-network.ts'\)/);
   assert.match(store, /isDemoMode \|\| isCapacitorAndroid \|\| !session.loginProbeId/);
-  assert.match(store, /localStorage.getItem\('edgechat.login-probe'\) === session.loginProbeId/);
+  assert.match(store, /localStorage.getItem\('zychat.login-probe'\) === session.loginProbeId/);
   assert.match(store, /controller.signal.aborted \|\| state.token !== session.token/);
   assert.doesNotMatch(probe, /getUserMedia|turn:|iceTransportPolicy/);
 });

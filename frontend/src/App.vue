@@ -6,7 +6,7 @@ import { useI18n } from './i18n.js';
 
 const { t } = useI18n();
 
-const DemoNavigator = globalThis.__EDGECHAT_DEMO__
+const DemoNavigator = globalThis.__ZYCHAT_DEMO__
   ? defineAsyncComponent(() => import('./components/demo/DemoNavigator.vue'))
   : null;
 </script>

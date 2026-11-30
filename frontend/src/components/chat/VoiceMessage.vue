@@ -32,12 +32,12 @@ function pauseOtherVoice(event) {
 	if (event.detail !== playbackKey.value) audio.value?.pause();
 }
 
-globalThis.addEventListener?.("edgechat:voice-play", pauseOtherVoice);
+globalThis.addEventListener?.("zychat:voice-play", pauseOtherVoice);
 
 async function togglePlayback() {
 	if (!audio.value) return;
 	if (audio.value.paused) {
-		globalThis.dispatchEvent(new CustomEvent("edgechat:voice-play", { detail: playbackKey.value }));
+		globalThis.dispatchEvent(new CustomEvent("zychat:voice-play", { detail: playbackKey.value }));
 		try {
 			await audio.value.play();
 		} catch {
@@ -75,7 +75,7 @@ function cycleSpeed() {
 }
 
 onBeforeUnmount(() => {
-	globalThis.removeEventListener?.("edgechat:voice-play", pauseOtherVoice);
+	globalThis.removeEventListener?.("zychat:voice-play", pauseOtherVoice);
 	audio.value?.pause();
 });
 </script>

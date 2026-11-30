@@ -21,7 +21,7 @@ import {
 } from "../worker/src/integrations/telegram/client.js";
 import {
 	importTelegramAttachment,
-	loadEdgeChatAttachment,
+	loadZYChatAttachment,
 	TELEGRAM_BRIDGE_FILE_LIMIT,
 	TELEGRAM_FILE_SKIP_REASON,
 } from "../worker/src/integrations/telegram/files.js";
@@ -151,7 +151,7 @@ test("Telegram 图片、视频、语音、音频与普通文件保留原始元�
 	assert.equal(document.content, "说明");
 });
 
-test("EdgeChat 出站消息使用粗体用户名、紧邻正文的换行和 HTML 转义", () => {
+test("ZY-Chat 出站消息使用粗体用户名、紧邻正文的换行和 HTML 转义", () => {
 	assert.equal(
 		formatTelegramMessage('Alice & Bob', '<hello> "world"'),
 		'<b>Alice &amp; Bob:</b>\n&lt;hello&gt; &quot;world&quot;',
@@ -247,7 +247,7 @@ test("Telegram 入站附件下载后加密写入 R2，超限时不下载", async
 		});
 	};
 	const env = {
-		EDGECHAT_ENCRYPTION_KEYRING: keyring,
+		ZYCHAT_ENCRYPTION_KEYRING: keyring,
 		FILES: {
 			async put(key, value, options) {
 				writes.push({ key, value, options });
@@ -319,7 +319,7 @@ test("Telegram 入站附件下载后加密写入 R2，超限时不下载", async
 		skipReason: TELEGRAM_FILE_SKIP_REASON.STORAGE_UNAVAILABLE,
 	});
 	assert.deepEqual(
-		await loadEdgeChatAttachment({}, { key: "missing.bin", size: 4 }),
+		await loadZYChatAttachment({}, { key: "missing.bin", size: 4 }),
 		{
 			file: null,
 			skipReason: TELEGRAM_FILE_SKIP_REASON.STORAGE_UNAVAILABLE,
@@ -330,7 +330,7 @@ test("Telegram 入站附件下载后加密写入 R2，超限时不下载", async
 test("可信 Telegram 外部消息可以直接引用 Bridge 创建的 R2 附件", async () => {
 	let insertBinds;
 	const env = {
-		EDGECHAT_ENCRYPTION_KEYRING: keyring,
+		ZYCHAT_ENCRYPTION_KEYRING: keyring,
 		DB: {
 			prepare(sql) {
 				if (sql.includes("uploaded_files")) {
@@ -391,7 +391,7 @@ test("可信 Telegram 外部消息可以直接引用 Bridge 创建的 R2 附件"
 });
 
 test("Bot Token 与 Webhook Secret 使用用途绑定的服务端密文", async () => {
-	const env = { EDGECHAT_ENCRYPTION_KEYRING: keyring };
+	const env = { ZYCHAT_ENCRYPTION_KEYRING: keyring };
 	const encrypted = await encryptSecretValue(env, "123:token", "telegram:bot-token");
 	assert.equal(encrypted.includes("123:token"), false);
 	assert.equal(await decryptSecretValue(env, encrypted, "telegram:bot-token"), "123:token");
@@ -402,13 +402,13 @@ test("Bot Token 与 Webhook Secret 使用用途绑定的服务端密文", async 
 });
 
 test("外部消息密文绑定来源和外部用户 ID", async () => {
-	const env = { EDGECHAT_ENCRYPTION_KEYRING: keyring };
+	const env = { ZYCHAT_ENCRYPTION_KEYRING: keyring };
 	const encrypted = await encryptMessageContent(env, "telegram message", {
 		channelId: 7,
 		senderId: 0,
 		senderContext: "telegram:42",
 	});
-	assert.match(encrypted, /^edgechat:enc:v2:/);
+	assert.match(encrypted, /^zychat:enc:v2:/);
 	assert.equal(
 		await decryptMessageContent(env, encrypted, {
 			channelId: 7,
@@ -427,7 +427,7 @@ test("外部消息密文绑定来源和外部用户 ID", async () => {
 	);
 });
 
-test("消息 projection 保留 Telegram 来源而不伪造 EdgeChat 账号", () => {
+test("消息 projection 保留 Telegram 来源而不伪造 ZY-Chat 账号", () => {
 	assert.deepEqual(
 			mapMessage({
 				id: 12,

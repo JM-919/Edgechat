@@ -56,7 +56,7 @@ function internalSender(user) {
     isAdmin: Boolean(user.isAdmin),
     isDisabled: Boolean(user.isDisabled),
     kind: 'user',
-    source: 'edgechat'
+    source: 'zychat'
   };
 }
 
@@ -263,7 +263,7 @@ export function createDemoFixtures(locale = getLocale()) {
         attachment: {
           key: '/logo.svg',
           url: '/logo.svg',
-          name: 'edgechat-logo.svg',
+          name: 'zychat-logo.svg',
           type: 'image/svg+xml',
           size: 8420
         }
@@ -376,9 +376,9 @@ export function createDemoFixtures(locale = getLocale()) {
   };
 
   return {
-    site: { siteName: 'EdgeChat Demo', siteIconUrl: '/logo.svg', colorTheme: 'default' },
+    site: { siteName: 'ZY-Chat Demo', siteIconUrl: '/logo.svg', colorTheme: 'default' },
     session: {
-      token: 'edgechat-demo-session',
+      token: 'zychat-demo-session',
       userId: 1,
       username: 'admin',
       displayName: copy.adminName,
@@ -426,8 +426,8 @@ export function createDemoFixtures(locale = getLocale()) {
     telegram: {
       config: {
         configured: true,
-        botUsername: 'edgechat_demo_bot',
-        webhookUrl: 'https://edgechat-demo.workers.dev/api/telegram/webhook'
+        botUsername: 'zychat_demo_bot',
+        webhookUrl: 'https://zychat-demo.workers.dev/api/telegram/webhook'
       },
       mappings: [
         {

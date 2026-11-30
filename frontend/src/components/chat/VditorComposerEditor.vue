@@ -4,7 +4,7 @@ import DOMPurify from "dompurify";
 import type Vditor from "vditor";
 import { t } from "../../i18n.js";
 import { parseMarkdownImageUrl } from "../../markdown-image.ts";
-import type { EdgeChatVditorRuntime } from "../../vditor-runtime.ts";
+import type { ZYChatVditorRuntime } from "../../vditor-runtime.ts";
 import type { MentionUser } from "../../mentions.ts";
 import { installVditorContentSafety } from "../../vditor-content-safety.ts";
 import { buildVditorMentionHints } from "../../vditor-mention-hints.ts";
@@ -15,7 +15,7 @@ const props = defineProps<{
 	disabled?: boolean;
 	mentionCandidates?: MentionUser[];
 	placeholder: string;
-	runtime: EdgeChatVditorRuntime;
+	runtime: ZYChatVditorRuntime;
 }>();
 const emit = defineEmits<{
 	"update:modelValue": [value: string];

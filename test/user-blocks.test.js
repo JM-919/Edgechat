@@ -52,7 +52,7 @@ test("用户拉黑关系按方向保存，并统一阻断双方私信发送", as
 	const dmId = createDm(database, aliceId, bobId);
 	const env = {
 		DB: createD1Adapter(database),
-		EDGECHAT_ENCRYPTION_KEYRING: JSON.stringify({
+		ZYCHAT_ENCRYPTION_KEYRING: JSON.stringify({
 			activeKeyId: "test-v1",
 			keys: { "test-v1": encodedKey() },
 		}),

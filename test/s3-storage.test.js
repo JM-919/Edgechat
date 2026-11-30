@@ -5,17 +5,17 @@ import { parseS3Config } from '../worker/src/storage/s3-config.ts';
 
 const config = {
   endpoint: 'https://storage.example.test',
-  bucket: 'edgechat',
+  bucket: 'zychat',
   accessKeyId: 'test-access-key',
   secretAccessKey: 'test-secret-key',
 };
-const env = (overrides = {}) => ({ EDGECHAT_S3: JSON.stringify({ ...config, ...overrides }) });
+const env = (overrides = {}) => ({ ZYCHAT_S3: JSON.stringify({ ...config, ...overrides }) });
 
 test('R2 remains a direct binding with no S3 configuration or explicit r2', () => {
   const FILES = {};
   assert.equal(getFileStorage({ FILES }), FILES);
-  assert.equal(getFileStorage({ FILES, EDGECHAT_S3: 'r2' }), FILES);
-  assert.equal(getFileStorage({ FILES, EDGECHAT_S3: '  ' }), FILES);
+  assert.equal(getFileStorage({ FILES, ZYCHAT_S3: 'r2' }), FILES);
+  assert.equal(getFileStorage({ FILES, ZYCHAT_S3: '  ' }), FILES);
   assert.equal(hasFileStorage({}), false);
   assert.equal(getFileStorage({}), undefined);
 });
@@ -30,7 +30,7 @@ test('S3 needs only four fields and never falls back to R2 on invalid configurat
   for (const value of ['bad-json-test-secret-key', '{}', 'null', '[]',
     JSON.stringify({ ...config, endpoint: 'http://storage.example.test' }),
     JSON.stringify({ ...config, endpoint: 'https://user:password@storage.example.test' })]) {
-    assert.throws(() => getFileStorage({ FILES: {}, EDGECHAT_S3: value }), (error) => {
+    assert.throws(() => getFileStorage({ FILES: {}, ZYCHAT_S3: value }), (error) => {
       assert.equal(error.status, 503);
       assert.doesNotMatch(error.message, /test-secret-key|password/);
       return true;
@@ -48,7 +48,7 @@ test('S3 signs PUT/GET/DELETE, preserves bytes and Unicode metadata, and never r
     requests.push(request);
     assert.equal(request.redirect, 'error');
     assert.match(request.headers.get('authorization'), /^AWS4-HMAC-SHA256 Credential=test-access-key\/\d+\/us-east-1\/s3\/aws4_request/);
-    assert.equal(new URL(request.url).pathname, `/edgechat/42/${encodeURIComponent(key.slice(3)).replace(/[!'()*]/g, (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`)}`);
+    assert.equal(new URL(request.url).pathname, `/zychat/42/${encodeURIComponent(key.slice(3)).replace(/[!'()*]/g, (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`)}`);
     if (request.method === 'PUT') {
       stored = await request.arrayBuffer();
       savedHeaders = new Headers(request.headers);
@@ -65,7 +65,7 @@ test('S3 signs PUT/GET/DELETE, preserves bytes and Unicode metadata, and never r
   const storage = getFileStorage(env());
   await storage.put(key, bytes, {
     httpMetadata: { contentType: 'application/octet-stream', cacheControl: 'private, no-store' },
-    customMetadata: { filename: '报告文件.bin', edgechatEncryption: 'v1' },
+    customMetadata: { filename: '报告文件.bin', zychatEncryption: 'v1' },
   });
   const object = await storage.get(key);
   assert.equal(object.customMetadata.filename, '报告文件.bin');
@@ -82,7 +82,7 @@ test('S3 signs PUT/GET/DELETE, preserves bytes and Unicode metadata, and never r
 
 test('S3 supports virtual-host addressing, endpoint path prefixes and custom regions', async (t) => {
   t.mock.method(globalThis, 'fetch', async (request) => {
-    assert.equal(request.url, 'https://edgechat.storage.example.test/s3/42/file.bin');
+    assert.equal(request.url, 'https://zychat.storage.example.test/s3/42/file.bin');
     assert.match(request.headers.get('authorization'), /\/eu-west-2\/s3\//);
     assert.equal(request.headers.get('x-amz-security-token'), 'temporary-session');
     return new Response(null, { status: 204 });

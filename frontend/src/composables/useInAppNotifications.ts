@@ -58,8 +58,8 @@ export function useInAppNotifications(options: {
 
 	function showNotification(event: InAppNotificationEvent) {
 		const id = nextId++;
-		const senderName = event.sender?.displayName || event.sender?.username || "EdgeChat";
-		const roomName = event.room.name || "EdgeChat";
+		const senderName = event.sender?.displayName || event.sender?.username || "ZY-Chat";
+		const roomName = event.room.name || "ZY-Chat";
 			const preview =
 				messageMarkdownToPlainText(event.contentPreview || "") ||
 			(event.room.kind === "dm"

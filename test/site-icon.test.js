@@ -94,7 +94,7 @@ for (const [label, storedValue] of [
 test("本站完整 URL 保存为原子保护的本地 key，外链不阻止无关孤儿清理", async () => {
 	const local = createHarness();
 	const saved = await updateSiteSettings(local.db, {
-		siteName: "Edgechat",
+		siteName: "ZY-Chat",
 		siteIconUrl: "https://chat.example/files/1%2Ficon.png",
 		siteOrigin: "https://chat.example",
 	});
@@ -114,12 +114,12 @@ test("本站完整 URL 保存为原子保护的本地 key，外链不阻止无�
 
 	const external = createHarness("1/orphan.png");
 	await updateSiteSettings(external.db, {
-		siteName: "Edgechat",
+		siteName: "ZY-Chat",
 		siteIconUrl: "https://cdn.example/icon.png",
 		siteOrigin: "https://chat.example",
 	});
 	assert.deepEqual(await getSiteSettings(external.db), {
-		siteName: "Edgechat",
+		siteName: "ZY-Chat",
 		siteIconUrl: "https://cdn.example/icon.png",
 			colorTheme: "default",
 	});
@@ -170,7 +170,7 @@ test("管理 API 将站点图标竞态映射为明确业务错误", async () => 
 			method: "PATCH",
 			headers: { "content-type": "application/json" },
 			body: JSON.stringify({
-				siteName: "Edgechat",
+				siteName: "ZY-Chat",
 				siteIconUrl: "https://chat.example/files/1%2Ficon.png",
 			}),
 		}),
@@ -187,7 +187,7 @@ test("上传图标保存后可匿名读取与解密，替换、清除及隐身�
 	const objects = new Map();
 	const env = {
 		DB: db,
-		EDGECHAT_ENCRYPTION_KEYRING: JSON.stringify({ activeKeyId: 'test', keys: { test: Buffer.alloc(32, 1).toString('base64') } }),
+		ZYCHAT_ENCRYPTION_KEYRING: JSON.stringify({ activeKeyId: 'test', keys: { test: Buffer.alloc(32, 1).toString('base64') } }),
 		FILES: {
 			async put(key, bytes, metadata) { objects.set(key, { bytes, metadata }); },
 			async get(key) {

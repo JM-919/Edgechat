@@ -120,7 +120,7 @@ export async function signedResponse(secret: string, nonce: string, data: unknow
   const body = JSON.stringify(data);
   return new Response(body, { status, headers: {
     "content-type": "application/json", "cache-control": "no-store",
-    "x-edgechat-signature": await sign(secret, `response\n${nonce}\n${status}\n${body}`),
+    "x-zychat-signature": await sign(secret, `response\n${nonce}\n${status}\n${body}`),
   } });
 }
 
@@ -132,11 +132,11 @@ export async function sendEnvelope(secret: string, envelope: Envelope, {
   const body = JSON.stringify(envelope);
   const response = await fetcher(`${origin}${BRIDGE_PATH}`, {
     method: "POST", redirect: "error", signal: AbortSignal.timeout(10_000),
-    headers: { "content-type": "application/json", "x-edgechat-signature": await sign(secret, body) }, body,
+    headers: { "content-type": "application/json", "x-zychat-signature": await sign(secret, body) }, body,
   });
   const text = await readLimitedText(response);
   if (!await verify(secret, `response\n${envelope.nonce}\n${response.status}\n${text}`,
-    response.headers.get("x-edgechat-signature") || "")) throw bridgeError("invalid_peer_response", 502);
+    response.headers.get("x-zychat-signature") || "")) throw bridgeError("invalid_peer_response", 502);
   let result: { ok?: boolean; error?: { code?: string } };
   try { result = JSON.parse(text); } catch { throw bridgeError("invalid_peer_response", 502); }
   if (!response.ok || !result.ok) throw bridgeError(result.error?.code || "peer_rejected", response.status);

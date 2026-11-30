@@ -75,6 +75,18 @@
     color: var(--admin-muted);
     font-size: 0.75rem;
   }
+  /* 移动端取消身份列与操作列的固定最小宽度，避免把整行撑出屏幕。 */
+  .admin-users .admin-user-identity,
+  .admin-users .admin-user-actions {
+    min-width: 0;
+    max-width: none;
+  }
+
+  .admin-users .admin-user-actions .group-assignment {
+    margin-inline-start: 0;
+    width: 100%;
+  }
+
   .admin-users .inline-actions {
     flex-direction: row;
     flex-wrap: wrap;

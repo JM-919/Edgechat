@@ -10,7 +10,7 @@ export const decode64 = text => Uint8Array.from(atob(text), c => c.charCodeAt(0)
 export function chunkAlgorithm(key, size, index) {
   const iv = new Uint8Array(12);
   new DataView(iv.buffer).setUint32(8, index);
-  return { name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(JSON.stringify(['edgechat-file-v2', key, size, index])) };
+  return { name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(JSON.stringify(['zychat-file-v2', key, size, index])) };
 }
 
 export function plaintextRange(value, size) {

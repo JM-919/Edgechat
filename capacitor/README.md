@@ -1,8 +1,8 @@
-# EdgeChat Capacitor Android
+# ZY-Chat Capacitor Android
 
-The EdgeChat Android app bundles the Web UI and uses the application ID `com.aozorae.edgechat.web`.
+The ZY-Chat Android app bundles the Web UI and uses the application ID `com.zy.chat`.
 
-The Vue UI remains the source of product behavior. A small Kotlin plugin provides Android file selection, local notifications, notification room opening, and external URL handling. The APK contains no fixed EdgeChat deployment: users enter their HTTPS server URL on the first sign-in screen.
+The Vue UI remains the source of product behavior. A small Kotlin plugin provides Android file selection, local notifications, notification room opening, and external URL handling. The APK contains no fixed ZY-Chat deployment: users enter their HTTPS server URL on the first sign-in screen.
 
 ## Build
 

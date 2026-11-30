@@ -12,16 +12,16 @@
 
 Cloudflare 当前 [Realtime 定价](https://developers.cloudflare.com/realtime/sfu/platform/pricing/)：SFU 与 TURN 每月共享前 1,000 GB 免费出站流量，超出 $0.05/GB；Worker、D1、KV 与 DO 另外计量。该额度不是每个 TURN Key 各自拥有 1,000 GB，也不是无限免费。
 
-在目标账户创建或复用 TURN Key。通过官方 API 创建时，Cloudflare 管理 Token 需要 `Calls Write` 权限。创建接口：`POST /accounts/{account_id}/calls/turn_keys`，请求体 `{"name":"edgechat-voice"}`。保管返回的 `uid` 与 `key`；已有 Key 不能回读长期秘密，丢失时应在面板确认后创建新 Key，不要重复部署就创建 Key。
+在目标账户创建或复用 TURN Key。通过官方 API 创建时，Cloudflare 管理 Token 需要 `Calls Write` 权限。创建接口：`POST /accounts/{account_id}/calls/turn_keys`，请求体 `{"name":"zychat-voice"}`。保管返回的 `uid` 与 `key`；已有 Key 不能回读长期秘密，丢失时应在面板确认后创建新 Key，不要重复部署就创建 Key。
 
 将两项长期信息注入 Worker Secret，禁止放入前端、源码或 wrangler 明文配置：
 
 ```bash
-npx wrangler secret put EDGECHAT_TURN_KEY_ID
-npx wrangler secret put EDGECHAT_TURN_API_TOKEN
+npx wrangler secret put ZYCHAT_TURN_KEY_ID
+npx wrangler secret put ZYCHAT_TURN_API_TOKEN
 ```
 
-`EDGECHAT_TURN_KEY_ID` 是 TURN Key 的 `uid`；`EDGECHAT_TURN_API_TOKEN` 是该 Key 返回的 `key`，不是用于部署的 `CLOUDFLARE_API_TOKEN`。Worker 调用 `https://rtc.live.cloudflare.com/v1/turn/keys/{uid}/credentials/generate-ice-servers` 生成 3,600 秒短期凭据，每个通话参与者复用一次签发，结束后删除 DO 缓存。
+`ZYCHAT_TURN_KEY_ID` 是 TURN Key 的 `uid`；`ZYCHAT_TURN_API_TOKEN` 是该 Key 返回的 `key`，不是用于部署的 `CLOUDFLARE_API_TOKEN`。Worker 调用 `https://rtc.live.cloudflare.com/v1/turn/keys/{uid}/credentials/generate-ice-servers` 生成 3,600 秒短期凭据，每个通话参与者复用一次签发，结束后删除 DO 缓存。
 
 GitHub Actions 用户在 Repository Secrets 添加相同的两项名称；必须成对配置。工作流在部署后通过 `wrangler secret put` 注入。未提供时保留已有 Worker Secrets；新安装没有 TURN 配置时只能 P2P，连接失败会明确报错，不会假装已切换中继。
 

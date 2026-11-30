@@ -2,10 +2,10 @@ import { decryptedResponse } from './attachment-crypto.js';
 
 async function downloadAttachment(request) {
   const headers = new Headers(request.headers);
-  headers.set('x-edgechat-file', 'descriptor');
+  headers.set('x-zychat-file', 'descriptor');
   const descriptor = await fetch(request.url, { headers, credentials: 'same-origin', redirect: 'error', cache: 'no-store', signal: request.signal });
   // 未启用直传时服务端返回普通文件；专用响应头区分描述符与用户上传的 JSON。
-  if (descriptor.headers.get('x-edgechat-descriptor') !== 'v2') return descriptor;
+  if (descriptor.headers.get('x-zychat-descriptor') !== 'v2') return descriptor;
   const info = await descriptor.json();
   return decryptedResponse(info, request.headers.get('range'), async (offset, length) => {
     const res = await fetch(info.url, { headers: { Range: `bytes=${offset}-${offset + length - 1}` },
@@ -62,7 +62,7 @@ self.addEventListener('notificationclick', (event) => {
       .then((clientList) => {
         const client = clientList.find((c) => 'focus' in c);
         if (client) {
-          client.postMessage({ type: 'edgechat:notification-click', data });
+          client.postMessage({ type: 'zychat:notification-click', data });
           return client.focus();
         }
         const url = new URL('/', self.location.origin);

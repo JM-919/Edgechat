@@ -14,7 +14,7 @@ interface ListOptions {
   include?: string[];
 }
 
-const METADATA_HEADER = 'x-amz-meta-edgechat-json';
+const METADATA_HEADER = 'x-amz-meta-zychat-json';
 const HTTP_METADATA = ['content-type', 'cache-control', 'content-disposition', 'content-language', 'content-encoding', 'expires'];
 const xml = new XMLParser({
   ignoreAttributes: true,

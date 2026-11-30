@@ -47,7 +47,7 @@ export async function enqueueTelegramNotification(env: NotificationEnv, {
       AND (SELECT COUNT(*) FROM telegram_notification_outbox WHERE created_at > datetime('now', '-1 minute')) < 100
       AND (SELECT COUNT(*) FROM telegram_notification_outbox WHERE channel_id = ? AND message_id = ?) < 10
       AND (SELECT COUNT(*) FROM telegram_notification_outbox WHERE status IN ('pending', 'sending')) < 500
-  `).bind(senderId ?? 0, room.id, message.id, kind, String(room.name || "EdgeChat").slice(0, 80),
+  `).bind(senderId ?? 0, room.id, message.id, kind, String(room.name || "ZY-Chat").slice(0, 80),
     userId, kind, senderId ?? 0, userId, room.id, message.id).run();
   if (result.meta?.changes) await wakeTelegramNotifications(env);
 }

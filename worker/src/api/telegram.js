@@ -117,7 +117,7 @@ export function registerTelegramPublicRoutes(app) {
 			c.executionCtx.waitUntil(
 				sendTelegramText(credentials.botToken, {
 					chatId: update.message.chat.id,
-					text: "EdgeChat 已绑定。通知将显示消息正文；点击「私聊列表」可直接发送站内私聊。你可以在 EdgeChat 设置中关闭提醒或解绑。",
+					text: "ZY-Chat 已绑定。通知将显示消息正文；点击「私聊列表」可直接发送站内私聊。你可以在 ZY-Chat 设置中关闭提醒或解绑。",
 					parseMode: null,
 					replyMarkup: telegramMenu,
 					timeoutMs: 5000,
@@ -236,7 +236,7 @@ export function registerTelegramAdminRoutes(app) {
 				return telegramError;
 			}
 			if (String(error?.message || error).includes("UNIQUE")) {
-				return errorResponse("这个 EdgeChat 群组或 Telegram 群已经绑定");
+				return errorResponse("这个 ZY-Chat 群组或 Telegram 群已经绑定");
 			}
 			throw error;
 		}

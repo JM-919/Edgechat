@@ -24,11 +24,11 @@ test('a fresh fork configures its provisioned bucket with just the existing depl
     return Response.json({ success: true, result: { rules } });
   };
   const options = { accountId, apiToken: 'example', bucket, fetchImpl, installSecret(name, value) {
-    if (name === 'EDGECHAT_FILE_WRAPPING') generatedPairs++;
+    if (name === 'ZYCHAT_FILE_WRAPPING') generatedPairs++;
     secrets.set(name, value);
   } };
   await configureR2Direct(options);
-  const config = secrets.get('EDGECHAT_R2_DIRECT');
+  const config = secrets.get('ZYCHAT_R2_DIRECT');
   assert.deepEqual(config, { accountId, bucket, accessKeyId: 'access-id', secretAccessKey: createHash('sha256').update('example').digest('hex') });
   assert.equal(rules[0].exposeHeaders.includes('ETag'), true);
   assert.deepEqual(rules[0].allowed.origins, ['*']);
@@ -46,5 +46,5 @@ test('a fresh fork configures its provisioned bucket with just the existing depl
   assert.match(step, /steps\.ensure_resources\.outputs\.r2_bucket_name/);
   assert.match(step, /steps\.ensure_resources\.outputs\.r2_available == 'true'/);
   assert.match(step, /node .github\/scripts\/configure-r2-direct.mjs wrangler.ci.toml/);
-  assert.doesNotMatch(step, /secrets\.EDGECHAT_R2_DIRECT/);
+  assert.doesNotMatch(step, /secrets\.ZYCHAT_R2_DIRECT/);
 });

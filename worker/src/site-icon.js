@@ -41,7 +41,7 @@ export function normalizeSiteIconForStorage(value, trustedOrigins = []) {
 	if (raw.startsWith(R2_SITE_ICON_PREFIX)) return raw;
 
 	if (raw.startsWith("/files/")) {
-		const key = decodeFilePath(new URL(raw, "https://edgechat.invalid").pathname);
+		const key = decodeFilePath(new URL(raw, "https://zychat.invalid").pathname);
 		return key ? `${R2_SITE_ICON_PREFIX}${key}` : raw;
 	}
 
@@ -67,7 +67,7 @@ export function classifyStoredSiteIcon(value, trustedOrigins = []) {
 	if (stored.startsWith("/files/")) {
 		return {
 			kind: "local",
-			key: decodeFilePath(new URL(stored, "https://edgechat.invalid").pathname),
+			key: decodeFilePath(new URL(stored, "https://zychat.invalid").pathname),
 		};
 	}
 

@@ -25,7 +25,7 @@ export function registerDirectUploads(app) {
     c.header('Cache-Control', 'private, no-store');
     const direct = directEnabled(c.env);
     return c.json({ maxBytes: bytes, publicKey: direct ? uploadPublicKey(c.env) : null,
-      keyLabel: 'edgechat-upload:' + c.get('session').userId });
+      keyLabel: 'zychat-upload:' + c.get('session').userId });
   });
   app.use('/api/uploads/direct/*', async (c, next) => {
     if (!directEnabled(c.env)) throw new ApiError('当前部署未启用 R2 直传', 503);

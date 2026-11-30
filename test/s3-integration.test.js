@@ -8,7 +8,7 @@ import { getUserByUsername } from '../worker/src/data/users.js';
 import { cleanupR2Keys, runScheduledGc } from '../worker/src/gc.js';
 import { deleteRoomMessage } from '../worker/src/message-deletion.js';
 import { runSystemCheck } from '../worker/src/maintenance/system-check.ts';
-import { importTelegramAttachment, loadEdgeChatAttachment, deleteImportedTelegramAttachment } from '../worker/src/integrations/telegram/files.js';
+import { importTelegramAttachment, loadZYChatAttachment, deleteImportedTelegramAttachment } from '../worker/src/integrations/telegram/files.js';
 import { createD1Adapter, createKvAdapter } from './support/d1.js';
 
 const SQL = await initSqlJs();
@@ -21,8 +21,8 @@ async function harness(t) {
   database.run("INSERT INTO users (username, display_name, password_hash, password_salt, is_super_admin) VALUES ('owner', 'Owner', 'hash', 'salt', 1)");
   const env = {
     DB: createD1Adapter(database), SESSIONS: createKvAdapter(),
-    EDGECHAT_ENCRYPTION_KEYRING: JSON.stringify({ activeKeyId: 'test', keys: { test: Buffer.alloc(32, 7).toString('base64') } }),
-    EDGECHAT_S3: JSON.stringify({ endpoint: 'https://s3.test', bucket: 'files', accessKeyId: 'test-key', secretAccessKey: 'test-secret' }),
+    ZYCHAT_ENCRYPTION_KEYRING: JSON.stringify({ activeKeyId: 'test', keys: { test: Buffer.alloc(32, 7).toString('base64') } }),
+    ZYCHAT_S3: JSON.stringify({ endpoint: 'https://s3.test', bucket: 'files', accessKeyId: 'test-key', secretAccessKey: 'test-secret' }),
   };
   const session = await createSession(env, await getUserByUsername(env.DB, 'owner'));
   const objects = new Map();
@@ -61,7 +61,7 @@ async function harness(t) {
       headers.set('content-type', 'application/json');
       body = JSON.stringify(body);
     }
-    return worker.fetch(new Request(`https://edgechat.test${path}`, { method, body, headers }), env, { waitUntil(promise) { promise.catch(() => {}); } });
+    return worker.fetch(new Request(`https://zychat.test${path}`, { method, body, headers }), env, { waitUntil(promise) { promise.catch(() => {}); } });
   }
   async function upload(path = '/api/upload', clientUploadId) {
     const body = new FormData();
@@ -157,7 +157,7 @@ test('Telegram S3 imports remain encrypted, load through the adapter, and clean 
   });
   assert.equal(result.skipReason, null);
   assert.notEqual(Buffer.from(h.objects.get(result.attachment.key).bytes).toString(), 'hello');
-  const loaded = await loadEdgeChatAttachment(h.env, result.attachment);
+  const loaded = await loadZYChatAttachment(h.env, result.attachment);
   assert.equal(new TextDecoder().decode(loaded.file.bytes), 'hello');
   await deleteImportedTelegramAttachment(h.env, result.attachment);
   assert.equal(h.objects.size, 0);

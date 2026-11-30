@@ -24,7 +24,7 @@ async function fixture(t, count = 30) {
   const alarms = [];
   let deleted = 0;
   const env = { DB: createD1Adapter(db), SESSIONS: createKvAdapter(),
-    EDGECHAT_ENCRYPTION_KEYRING: JSON.stringify({ activeKeyId: 'v1', keys: { v1: Buffer.alloc(32, 7).toString('base64') } }) };
+    ZYCHAT_ENCRYPTION_KEYRING: JSON.stringify({ activeKeyId: 'v1', keys: { v1: Buffer.alloc(32, 7).toString('base64') } }) };
   const scheduler = new TelegramNotifications({ storage: {
     async setAlarm(at) { alarms.push(at); }, async deleteAlarm() { deleted++; },
   } }, env);
@@ -32,7 +32,7 @@ async function fixture(t, count = 30) {
   const bot = await encryptSecretValue(env, '123456:example-token', 'telegram:bot-token');
   const secret = await encryptSecretValue(env, 'secret', 'telegram:webhook-secret');
   db.run(`INSERT INTO telegram_bridge_config (id, bot_token_ciphertext, webhook_secret_ciphertext, bot_username, webhook_url)
-    VALUES (1, ?, ?, 'EdgeChatBot', 'https://notification.test/api/integrations/telegram/webhook')`, [bot, secret]);
+    VALUES (1, ?, ?, 'ZYChatBot', 'https://notification.test/api/integrations/telegram/webhook')`, [bot, secret]);
   const requests = [];
   const originalFetch = globalThis.fetch;
   let response = () => Response.json({ ok: true, result: { message_id: 1 } });

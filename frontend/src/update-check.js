@@ -38,7 +38,7 @@ function githubError(response) {
 }
 
 export function getBuildInfo() {
-	return normalizeBuildInfo(globalThis.__EDGECHAT_BUILD__);
+	return normalizeBuildInfo(globalThis.__ZYCHAT_BUILD__);
 }
 
 export async function checkForUpdates({ build = getBuildInfo(), fetchImpl = globalThis.fetch } = {}) {

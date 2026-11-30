@@ -12,7 +12,7 @@ export async function verifyLoginSecurity(env, request: Request, token: unknown)
   await enforceRateLimit(env.LOGIN_RATE_LIMITER, request);
   const settings = await getLoginVerification(env.DB);
   if (!settings.enabled) return;
-  if (!env.EDGECHAT_TURNSTILE_SECRET_KEY || !settings.siteKey) {
+  if (!env.ZYCHAT_TURNSTILE_SECRET_KEY || !settings.siteKey) {
     throw new ApiError('登录验证暂不可用', 503, 'verification_unavailable');
   }
   if (typeof token !== 'string' || !token) {
@@ -23,7 +23,7 @@ export async function verifyLoginSecurity(env, request: Request, token: unknown)
     const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ secret: env.EDGECHAT_TURNSTILE_SECRET_KEY, response: token,
+      body: JSON.stringify({ secret: env.ZYCHAT_TURNSTILE_SECRET_KEY, response: token,
         remoteip: request.headers.get('CF-Connecting-IP') || undefined }),
       signal: AbortSignal.timeout(10000),
     });

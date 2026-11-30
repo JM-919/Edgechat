@@ -128,8 +128,8 @@ for (const state of ['ordinary', 'banned', 'temporary', 'deleted']) {
 
 test('Actions 同步拒绝缺失凭据并传播 D1 失败，不会误报成功', async () => {
   const h = harness();
-  await assert.rejects(syncAdminCredentials({ username: '', password: 'x' }, h.query), /EDGECHAT_ADMIN_USERNAME/);
-  await assert.rejects(syncAdminCredentials({ username: 'admin', password: '' }, h.query), /EDGECHAT_ADMIN_PASSWORD/);
+  await assert.rejects(syncAdminCredentials({ username: '', password: 'x' }, h.query), /ZYCHAT_ADMIN_USERNAME/);
+  await assert.rejects(syncAdminCredentials({ username: 'admin', password: '' }, h.query), /ZYCHAT_ADMIN_PASSWORD/);
   await assert.rejects(syncAdminCredentials({ username: 'admin', password: 'x' }, async () => { throw new Error('D1 unavailable'); }), /D1 unavailable/);
   await syncAdminCredentials({ username: 'admin', password: 'original' }, h.query);
   await assert.rejects(syncAdminCredentials({ username: 'admin', password: 'replacement' }, async (sql, params) => {
@@ -155,7 +155,7 @@ for (const [state, fields, valid] of [
 }
 
 test('初始化缺少任一凭据时给出明确配置名，数据库查询失败不会被当作已初始化', async () => {
-  await assert.rejects(generateBootstrapSql({ username: '', password: 'provided' }), /EDGECHAT_ADMIN_USERNAME/);
-  await assert.rejects(generateBootstrapSql({ username: 'admin', password: '' }), /EDGECHAT_ADMIN_PASSWORD/);
+  await assert.rejects(generateBootstrapSql({ username: '', password: 'provided' }), /ZYCHAT_ADMIN_USERNAME/);
+  await assert.rejects(generateBootstrapSql({ username: 'admin', password: '' }), /ZYCHAT_ADMIN_PASSWORD/);
   await assert.rejects(verifyAdminBootstrap(async () => { throw new Error('D1 unavailable'); }), /D1 unavailable/);
 });

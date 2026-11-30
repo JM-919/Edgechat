@@ -16,11 +16,11 @@ npx wrangler d1 execute DB --remote --config wrangler.toml --file worker/schema.
 
 规划、应用和校验（新库登记基线，旧库只执行适用迁移）：
 
-先设置自己的 `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`、`EDGECHAT_D1_DATABASE_ID` 环境变量。数据库 ID 必须与 `wrangler.toml` 的 `DB` binding 一致；规划脚本直接调用 Cloudflare API，不使用 Wrangler 登录状态。Token 需要目标 D1 的读取和写入权限，不要写入源码或配置文件。
+先设置自己的 `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`、`ZYCHAT_D1_DATABASE_ID` 环境变量。数据库 ID 必须与 `wrangler.toml` 的 `DB` binding 一致；规划脚本直接调用 Cloudflare API，不使用 Wrangler 登录状态。Token 需要目标 D1 的读取和写入权限，不要写入源码或配置文件。
 
 ```bash
 node .github/scripts/prepare-d1-migrations.mjs
-npx wrangler d1 execute DB --remote --config wrangler.toml --file .tmp/edgechat-d1-migrations.sql
+npx wrangler d1 execute DB --remote --config wrangler.toml --file .tmp/zychat-d1-migrations.sql
 node .github/scripts/prepare-d1-migrations.mjs --verify
 ```
 
@@ -46,7 +46,7 @@ npx wrangler d1 execute DB --remote --config wrangler.toml --command "SELECT typ
 - Existing database: back up first, then use the planning/apply/verify commands. Do not replace incremental upgrades with the full schema or manually replay `worker/migrations/*.sql`.
 - GitHub Actions already handles initialization, planning, application and verification. No extra manual SQL is required.
 
-For the planner, set your own `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `EDGECHAT_D1_DATABASE_ID` environment variables. The database ID must match the `DB` binding. The planner calls Cloudflare's API directly, not Wrangler's login session. The token needs read/write access to the target D1; never put it in source or configuration files.
+For the planner, set your own `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `ZYCHAT_D1_DATABASE_ID` environment variables. The database ID must match the `DB` binding. The planner calls Cloudflare's API directly, not Wrangler's login session. The token needs read/write access to the target D1; never put it in source or configuration files.
 
 Run each command separately and continue only after success. Planning only reads D1 and writes a local SQL file; `wrangler d1 execute` applies it. A complete schema produces `baseline` decisions; recorded migrations produce `skip`. Stop deployment if planning or verification fails. Do not edit the ledger, remove triggers or force historical SQL to run.
 

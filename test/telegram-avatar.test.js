@@ -30,15 +30,15 @@ function createCache() {
 
 async function createEnv({ knownSender = true } = {}) {
 	const [botTokenCiphertext, webhookSecretCiphertext] = await Promise.all([
-		encryptSecretValue({ EDGECHAT_ENCRYPTION_KEYRING: keyring }, "123:secret", "telegram:bot-token"),
+		encryptSecretValue({ ZYCHAT_ENCRYPTION_KEYRING: keyring }, "123:secret", "telegram:bot-token"),
 		encryptSecretValue(
-			{ EDGECHAT_ENCRYPTION_KEYRING: keyring },
+			{ ZYCHAT_ENCRYPTION_KEYRING: keyring },
 			"webhook-secret",
 			"telegram:webhook-secret",
 		),
 	]);
 	return {
-		EDGECHAT_ENCRYPTION_KEYRING: keyring,
+		ZYCHAT_ENCRYPTION_KEYRING: keyring,
 		DB: {
 			prepare(sql) {
 				const query = {
@@ -58,7 +58,7 @@ async function createEnv({ knownSender = true } = {}) {
 								results: [{
 									bot_token_ciphertext: botTokenCiphertext,
 									webhook_secret_ciphertext: webhookSecretCiphertext,
-									bot_username: "edgechat_bot",
+									bot_username: "zychat_bot",
 									webhook_url: "https://example.com/webhook",
 								}],
 							};

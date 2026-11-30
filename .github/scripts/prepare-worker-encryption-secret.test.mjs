@@ -22,7 +22,7 @@ test('generated deployment keyrings contain a random 32-byte active key', () => 
 
 test('first deployment writes versioned automatic secrets and normal redeployments preserve them', async (t) => {
   const originalFetch = globalThis.fetch;
-  const directory = mkdtempSync(join(tmpdir(), 'edgechat-secret-test-'));
+  const directory = mkdtempSync(join(tmpdir(), 'zychat-secret-test-'));
   t.after(() => {
     globalThis.fetch = originalFetch;
     rmSync(directory, { recursive: true, force: true });
@@ -38,15 +38,15 @@ test('first deployment writes versioned automatic secrets and normal redeploymen
   });
   assert.equal(created.action, 'created');
   const payload = JSON.parse(readFileSync(secretsFile, 'utf8'));
-  assert.equal(payload.EDGECHAT_ENCRYPTION_ACTIVE_KEY_ID, 'auto-v1');
+  assert.equal(payload.ZYCHAT_ENCRYPTION_ACTIVE_KEY_ID, 'auto-v1');
   assert.equal(loadEncryptionKeyring(payload).keys.get('auto-v1').bytes.byteLength, 32);
 
   globalThis.fetch = async () =>
     Response.json({
       success: true,
       result: [
-        { name: 'EDGECHAT_ENCRYPTION_ACTIVE_KEY_ID', type: 'secret_text' },
-        { name: 'EDGECHAT_ENCRYPTION_KEY_1', type: 'secret_text' }
+        { name: 'ZYCHAT_ENCRYPTION_ACTIVE_KEY_ID', type: 'secret_text' },
+        { name: 'ZYCHAT_ENCRYPTION_KEY_1', type: 'secret_text' }
       ]
     });
   const preserved = await prepareWorkerEncryptionSecret({
@@ -60,7 +60,7 @@ test('first deployment writes versioned automatic secrets and normal redeploymen
 
 test('automatic rotation adds only a new key version and advances the active key', async (t) => {
   const originalFetch = globalThis.fetch;
-  const directory = mkdtempSync(join(tmpdir(), 'edgechat-auto-rotation-test-'));
+  const directory = mkdtempSync(join(tmpdir(), 'zychat-auto-rotation-test-'));
   t.after(() => {
     globalThis.fetch = originalFetch;
     rmSync(directory, { recursive: true, force: true });
@@ -69,9 +69,9 @@ test('automatic rotation adds only a new key version and advances the active key
     Response.json({
       success: true,
       result: [
-        { name: 'EDGECHAT_ENCRYPTION_KEYRING', type: 'secret_text' },
-        { name: 'EDGECHAT_ENCRYPTION_ACTIVE_KEY_ID', type: 'secret_text' },
-        { name: 'EDGECHAT_ENCRYPTION_KEY_1', type: 'secret_text' }
+        { name: 'ZYCHAT_ENCRYPTION_KEYRING', type: 'secret_text' },
+        { name: 'ZYCHAT_ENCRYPTION_ACTIVE_KEY_ID', type: 'secret_text' },
+        { name: 'ZYCHAT_ENCRYPTION_KEY_1', type: 'secret_text' }
       ]
     });
 
@@ -87,15 +87,15 @@ test('automatic rotation adds only a new key version and advances the active key
   assert.equal(rotated.action, 'rotated');
   assert.equal(rotated.activeKeyId, 'auto-v2');
   assert.deepEqual(Object.keys(payload).sort(), [
-    'EDGECHAT_ENCRYPTION_ACTIVE_KEY_ID',
-    'EDGECHAT_ENCRYPTION_KEY_2'
+    'ZYCHAT_ENCRYPTION_ACTIVE_KEY_ID',
+    'ZYCHAT_ENCRYPTION_KEY_2'
   ]);
   assert.equal(loadEncryptionKeyring(payload).activeKeyId, 'auto-v2');
 });
 
 test('manual updates accept a complete incremental keyring and reject an empty override', async (t) => {
   const originalFetch = globalThis.fetch;
-  const directory = mkdtempSync(join(tmpdir(), 'edgechat-rotation-test-'));
+  const directory = mkdtempSync(join(tmpdir(), 'zychat-rotation-test-'));
   t.after(() => {
     globalThis.fetch = originalFetch;
     rmSync(directory, { recursive: true, force: true });
@@ -103,7 +103,7 @@ test('manual updates accept a complete incremental keyring and reject an empty o
   globalThis.fetch = async () =>
     Response.json({
       success: true,
-      result: [{ name: 'EDGECHAT_ENCRYPTION_KEYRING', type: 'secret_text' }]
+      result: [{ name: 'ZYCHAT_ENCRYPTION_KEYRING', type: 'secret_text' }]
     });
 
   await assert.rejects(
@@ -130,11 +130,11 @@ test('manual updates accept a complete incremental keyring and reject an empty o
   });
   assert.equal(updated.action, 'updated');
   assert.equal(
-    JSON.parse(readFileSync(secretsFile, 'utf8')).EDGECHAT_ENCRYPTION_KEYRING,
+    JSON.parse(readFileSync(secretsFile, 'utf8')).ZYCHAT_ENCRYPTION_KEYRING,
     suppliedKeyring
   );
   assert.equal(
-    JSON.parse(readFileSync(secretsFile, 'utf8')).EDGECHAT_ENCRYPTION_ACTIVE_KEY_ID,
+    JSON.parse(readFileSync(secretsFile, 'utf8')).ZYCHAT_ENCRYPTION_ACTIVE_KEY_ID,
     'v2'
   );
 });

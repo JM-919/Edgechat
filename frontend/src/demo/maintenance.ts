@@ -13,6 +13,6 @@ export function demoMaintenanceReport() {
     checks: ['d1', 'schema', 'sessions', 'files', 'channelRoom', 'userInbox', 'scheduler', 'instanceBridge', 'voiceCall', 'telegramNotifications', 'environment'].map((id) => ({
       id, status: 'ok', code: 'ok', durationMs: 0, ...(id === 'schema' ? { schema } : {})
     })),
-    environment: [{ name: 'EDGECHAT_ENCRYPTION_KEYRING', required: true, present: true }]
+    environment: [{ name: 'ZYCHAT_ENCRYPTION_KEYRING', required: true, present: true }]
   };
 }

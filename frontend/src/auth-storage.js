@@ -1,6 +1,6 @@
-export const PRIMARY_AUTH_KEY = 'edgechat.token';
+export const PRIMARY_AUTH_KEY = 'zychat.token';
 export const LEGACY_AUTH_KEY = 'cfchat.token';
-export const AUTH_INVALID_EVENT = 'edgechat:auth-invalid';
+export const AUTH_INVALID_EVENT = 'zychat:auth-invalid';
 export const LEGACY_AUTH_INVALID_EVENT = 'cfchat:auth-invalid';
 
 const AUTH_INVALID_EVENTS = [AUTH_INVALID_EVENT, LEGACY_AUTH_INVALID_EVENT];

@@ -1,5 +1,5 @@
 import { dispatchAuthInvalid, getStoredToken } from './auth-storage.js';
-import { getEdgeChatServerOrigin, isCapacitorAndroid, resolveServerUrl } from './capacitor-platform.ts';
+import { getZYChatServerOrigin, isCapacitorAndroid, resolveServerUrl } from './capacitor-platform.ts';
 import { t } from './i18n.js';
 import { localizedError, localizeErrorMessage } from './localized-error.js';
 import { getRuntimeFileUrl, isDemoMode, requestRuntime } from './runtime.js';
@@ -259,14 +259,14 @@ export default {
   },
   getRoomWebSocketUrl(kind, roomId) {
     const token = getStoredToken();
-    const url = new URL(`${apiPrefix}/ws/${kind}/${roomId}`, getEdgeChatServerOrigin());
+    const url = new URL(`${apiPrefix}/ws/${kind}/${roomId}`, getZYChatServerOrigin());
     url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
     url.searchParams.set('token', token || '');
     return url.toString();
   },
   getInboxWebSocketUrl() {
     const token = getStoredToken();
-    const url = new URL(`${apiPrefix}/inbox/ws`, getEdgeChatServerOrigin());
+    const url = new URL(`${apiPrefix}/inbox/ws`, getZYChatServerOrigin());
     url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
     url.searchParams.set('token', token || '');
     return url.toString();
@@ -281,8 +281,8 @@ export default {
     }
 
     const url = raw.startsWith('/files/')
-      ? new URL(resolveServerUrl(raw), getEdgeChatServerOrigin())
-      : new URL(resolveServerUrl(`/files/${encodeURIComponent(raw)}`), getEdgeChatServerOrigin());
+      ? new URL(resolveServerUrl(raw), getZYChatServerOrigin())
+      : new URL(resolveServerUrl(`/files/${encodeURIComponent(raw)}`), getZYChatServerOrigin());
     const token = getStoredToken();
     if (token) {
       url.searchParams.set('token', token);

@@ -12,8 +12,8 @@ type QueryD1 = (sql: string, params?: unknown[]) => Promise<Record<string, unkno
 
 export async function syncAdminCredentials(credentials: Credentials, queryD1: QueryD1) {
   const username = credentials.username.trim();
-  if (!username) throw new Error("Missing required environment variable: EDGECHAT_ADMIN_USERNAME");
-  if (!credentials.password) throw new Error("Missing required environment variable: EDGECHAT_ADMIN_PASSWORD");
+  if (!username) throw new Error("Missing required environment variable: ZYCHAT_ADMIN_USERNAME");
+  if (!credentials.password) throw new Error("Missing required environment variable: ZYCHAT_ADMIN_PASSWORD");
   const [user] = await queryD1(`SELECT id, password_hash, password_salt,
     (is_super_admin = 1 AND deleted_at IS NULL AND ${activeUserSql()}) AS can_sync
     FROM users WHERE username = ?`, [username]);
@@ -37,11 +37,11 @@ export async function syncAdminCredentials(credentials: Credentials, queryD1: Qu
 }
 
 async function main() {
-  const username = process.env.EDGECHAT_ADMIN_USERNAME || process.env.CFCHAT_ADMIN_USERNAME || "";
+  const username = process.env.ZYCHAT_ADMIN_USERNAME || process.env.CFCHAT_ADMIN_USERNAME || "";
   const result = await syncAdminCredentials({
     username,
-    password: process.env.EDGECHAT_ADMIN_PASSWORD || process.env.CFCHAT_ADMIN_PASSWORD || "",
-    displayName: (process.env.EDGECHAT_ADMIN_DISPLAY_NAME || process.env.CFCHAT_ADMIN_DISPLAY_NAME || "").trim() || username.trim(),
+    password: process.env.ZYCHAT_ADMIN_PASSWORD || process.env.CFCHAT_ADMIN_PASSWORD || "",
+    displayName: (process.env.ZYCHAT_ADMIN_DISPLAY_NAME || process.env.CFCHAT_ADMIN_DISPLAY_NAME || "").trim() || username.trim(),
   }, createD1Query());
   console.log(`Administrator credentials: ${result}.`);
 }

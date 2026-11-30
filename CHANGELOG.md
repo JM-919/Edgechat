@@ -1,6 +1,6 @@
 # Changelog
 
-EdgeChat 从 `2.1.2` 起正式采用语义化版本。更早的版本号依据已经完成的主要里程碑补记，用于说明项目演进，不对应历史 Git 标签。
+ZY-Chat 从 `2.1.2` 起正式采用语义化版本。更早的版本号依据已经完成的主要里程碑补记，用于说明项目演进，不对应历史 Git 标签。
 
 ## 2.24.0 - 2026-11-27
 
@@ -33,7 +33,7 @@ EdgeChat 从 `2.1.2` 起正式采用语义化版本。更早的版本号依据�
 
 ## 2.21.0 - 2026-11-15
 
-- 新增可选 S3 兼容对象存储：一个 `EDGECHAT_S3` Secret 配置 Endpoint、已有桶和密钥；原生 R2 仍为默认，配置方法与部署步骤不变。区域和寻址方式按需覆盖，无需公开桶或浏览器 CORS。
+- 新增可选 S3 兼容对象存储：一个 `ZYCHAT_S3` Secret 配置 Endpoint、已有桶和密钥；原生 R2 仍为默认，配置方法与部署步骤不变。区域和寻址方式按需覆盖，无需公开桶或浏览器 CORS。
 - TypeScript 存储适配层统一上传下载、Telegram、GC、消息删除、统计与维护检查，保留原有授权、AES-GCM 和清理重试。Actions 按选择跳过 R2 创建，通过 Wrangler Secret 注入；不删除旧桶、不自动迁移或双读双写，无新数据库迁移，未修改 Android。
 
 ## 2.20.3 - 2026-11-05
@@ -43,12 +43,12 @@ EdgeChat 从 `2.1.2` 起正式采用语义化版本。更早的版本号依据�
 
 ## 2.20.2 - 2026-11-02
 
-- Actions 每次部署以当前管理员密码 Secret 为准，忘记密码后更新 `EDGECHAT_ADMIN_PASSWORD` 并重跑部署即可恢复；同密码不写库，改密使旧会话失效。
+- Actions 每次部署以当前管理员密码 Secret 为准，忘记密码后更新 `ZYCHAT_ADMIN_PASSWORD` 并重跑部署即可恢复；同密码不写库，改密使旧会话失效。
 - 仅同步同名有效超管，不自动提权、解封或恢复已删除账号；手动初始化仍只创建新账号。新增 TypeScript 部署同步与共用 D1 API 模块，补充测试和三语部署说明，无新迁移、资源或 Secret，未修改 Android。
 
 ## 2.20.1 - 2026-10-31
 
-- Telegram 私人提醒恢复最小正文预览：最多前 8 个 Unicode 字符，附件不暴露名称；每条附无凭据的 EdgeChat 会话链接，禁用 Telegram 链接预览。保留按钮私聊、站内加密、出队权限复核和预算；群组桥接不变。
+- Telegram 私人提醒恢复最小正文预览：最多前 8 个 Unicode 字符，附件不暴露名称；每条附无凭据的 ZY-Chat 会话链接，禁用 Telegram 链接预览。保留按钮私聊、站内加密、出队权限复核和预算；群组桥接不变。
 - Liquid Glass 迁为 TypeScript，移除 DOM 变更后的全页扫描及重复绑定，改为幂等事件委托、动画帧合并和清理；触摸设备、后台页面与低特效模式停止指针跟踪。
 - 个人设置新增本地低特效模式并跟随系统减少动态/透明度偏好，关闭背景光团、玻璃高光与背景滤镜。补充三语、回归测试与通知隐私说明；无需新增迁移、资源、Secret 或部署步骤，未修改 Android。
 
@@ -139,7 +139,7 @@ EdgeChat 从 `2.1.2` 起正式采用语义化版本。更早的版本号依据�
 
 ## 2.16.4 - 2026-10-12
 
-- 新增 `Sync Upstream` Actions，每天两次识别上游 `EdgeChat-Update: stable` / `security` 提交 trailer，合并到最新发布边界并保留 fork 自定义提交；冲突及分支保护不强推，工作流文件更新支持最小权限同步令牌。
+- 新增 `Sync Upstream` Actions，每天两次识别上游 `ZYChat-Update: stable` / `security` 提交 trailer，合并到最新发布边界并保留 fork 自定义提交；冲突及分支保护不强推，工作流文件更新支持最小权限同步令牌。
 - 自动合并提交跳过 push CI，再显式派发 `Deploy Worker` 避开 GitHub 递归保护；当前 SHA 已部署或运行中不重复派发，失败可在下次检查补派。
 - Actions 支持 `MESSAGE_RETENTION_DAYS` Repository Variable，默认 7 天并拒绝非正整数；修复 GC 中小于一天的配置误取整为 0 天的问题，补充自动更新与清理配置文档和真实 Git/SQLite 回归测试。无需迁移、新 Cloudflare 资源，不修改 Android。
 
@@ -364,4 +364,4 @@ EdgeChat 从 `2.1.2` 起正式采用语义化版本。更早的版本号依据�
 
 ## 1.0.0 - 2026-04-05
 
-- 建立 EdgeChat 的 Cloudflare Worker、D1、KV、R2 与 Vue Web 基础版本。
+- 建立 ZY-Chat 的 Cloudflare Worker、D1、KV、R2 与 Vue Web 基础版本。

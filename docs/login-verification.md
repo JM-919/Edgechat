@@ -5,7 +5,7 @@
 `2.19.0` 起，超级管理员可在「后台 → 集成 → 登录验证」设置 Cloudflare Turnstile。默认关闭，不影响已有会话或邀请注册。开启后，每次提交密码都生成新的 `action=login` token，服务端先向 Siteverify 验证，再查询账号和校验密码；密码错误后重试同样重新验证，不按失败次数触发，不新增尝试计数或风控 D1/KV 写入。原有成功登录记录继续保留。
 
 1. 在 Cloudflare Turnstile 创建 Managed 类型小组件，配置实际登录域名。Site Key 可以公开，Secret Key 不能提交到代码、配置文件或数据库。
-2. 在项目根目录执行 `npx wrangler secret put EDGECHAT_TURNSTILE_SECRET_KEY --config wrangler.toml`，交互输入 Secret Key。GitHub Actions 用户也可设置同名 Repository Secret，工作流会通过 `wrangler secret put` 注入；未提供时保留线上 Secret，不清空。
+2. 在项目根目录执行 `npx wrangler secret put ZYCHAT_TURNSTILE_SECRET_KEY --config wrangler.toml`，交互输入 Secret Key。GitHub Actions 用户也可设置同名 Repository Secret，工作流会通过 `wrangler secret put` 注入；未提供时保留线上 Secret，不清空。
 3. 在后台填写配套的 Site Key、勾选启用并保存。关闭开关后保存即可恢复无需挑战的登录，Site Key 保留。若误配导致无法登录，可修复 Worker Secret；必要时由部署者仅将 `site_settings` 的 `login_verification` JSON 的 `enabled` 改为 `false`，不要重置数据库。
 
 普通网页、隐身表单及 API v1 密码入口均执行同样的校验。隐身模式开启验证后会按需加载 Cloudflare 脚本/iframe，不再是纯无脚本表单。API v1 capabilities 返回 `loginVerification: { enabled, siteKey }`，登录请求携带 `turnstileToken`；旧原生客户端和 WebMCP 自动登录不具备交互挑战能力，开启后无法新登录。Android 本轮不开发，已有会话恢复/刷新不受影响。demo 仅模拟设置，不调用真实 Turnstile。
@@ -22,7 +22,7 @@
 
 Since `2.19.0`, super administrators can configure Cloudflare Turnstile under **Admin → Integrations → Login Verification**. It is off by default. Each password submission obtains a fresh `action=login` token, verified by Siteverify before account lookup/password hashing. Failed passwords require a new challenge on retry. No failed-attempt counters or additional risk-control D1/KV writes are introduced; existing successful-login records remain.
 
-Create a Managed Turnstile widget for your login hostnames. Inject its secret using `npx wrangler secret put EDGECHAT_TURNSTILE_SECRET_KEY --config wrangler.toml`, or set the same Repository Secret for Actions to inject using `wrangler secret put`. An omitted Repository Secret preserves the deployed value. Enter the matching public Site Key in Admin, enable and save. Disable and save to stop requiring challenges. In a lockout, fix the Worker Secret or explicitly set only `enabled` to `false` in the existing `site_settings.login_verification` JSON; do not reset the database.
+Create a Managed Turnstile widget for your login hostnames. Inject its secret using `npx wrangler secret put ZYCHAT_TURNSTILE_SECRET_KEY --config wrangler.toml`, or set the same Repository Secret for Actions to inject using `wrangler secret put`. An omitted Repository Secret preserves the deployed value. Enter the matching public Site Key in Admin, enable and save. Disable and save to stop requiring challenges. In a lockout, fix the Worker Secret or explicitly set only `enabled` to `false` in the existing `site_settings.login_verification` JSON; do not reset the database.
 
 Web, stealth-gate and API v1 password logins enforce the same rule. Enabling this feature adds the Cloudflare script/iframe to the otherwise script-free stealth gate. API v1 capabilities exposes `loginVerification: { enabled, siteKey }`; submit a fresh `turnstileToken` with login. Legacy native clients and WebMCP automatic login cannot complete an interactive challenge and cannot start new sessions while enabled. Existing sessions/refresh and invitation registration are unchanged. Android is not updated. Demo only simulates settings.
 

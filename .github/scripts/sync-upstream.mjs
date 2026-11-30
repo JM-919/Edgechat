@@ -3,8 +3,8 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
 const exec = promisify(execFile);
-const UPSTREAM = "aozorae/Edgechat";
-const UPSTREAM_REF = "refs/remotes/edgechat-upstream/release";
+const UPSTREAM = "ZY-Chat/ZY-Chat";
+const UPSTREAM_REF = "refs/remotes/zychat-upstream/release";
 const DEPLOY_WORKFLOW = "deploy-worker.yml";
 
 async function runGit(args) {
@@ -71,7 +71,7 @@ export async function syncUpstream({
 		await git([
 			"log",
 			"--first-parent",
-			"--format=%H%x00%(trailers:key=EdgeChat-Update,valueonly)%x00",
+			"--format=%H%x00%(trailers:key=ZYChat-Update,valueonly)%x00",
 			UPSTREAM_REF,
 		]),
 	);
@@ -110,7 +110,7 @@ export async function syncUpstream({
 		]);
 		if (workflowsChanged && !hasSyncToken) {
 			throw new Error(
-				"更新包含 Actions 文件，请配置具有 Contents/Workflows 写权限的 EDGECHAT_SYNC_TOKEN 后重试。",
+				"更新包含 Actions 文件，请配置具有 Contents/Workflows 写权限的 ZYCHAT_SYNC_TOKEN 后重试。",
 			);
 		}
 		await git(["push", "origin", `HEAD:refs/heads/${branch}`]);
@@ -139,8 +139,8 @@ export async function syncUpstream({
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	syncUpstream({
 		repository: process.env.GITHUB_REPOSITORY,
-		branch: process.env.EDGECHAT_DEFAULT_BRANCH,
-		hasSyncToken: process.env.EDGECHAT_HAS_SYNC_TOKEN === "true",
+		branch: process.env.ZYCHAT_DEFAULT_BRANCH,
+		hasSyncToken: process.env.ZYCHAT_HAS_SYNC_TOKEN === "true",
 	}).catch((error) => {
 		console.error(error.message);
 		process.exitCode = 1;

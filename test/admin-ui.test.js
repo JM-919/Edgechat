@@ -259,7 +259,7 @@ test('Telegram 互通页由管理员路由保护并统一管理公开与私有�
   assert.match(telegramSource, /api\.createAdminTelegramMapping/);
   assert.match(telegramSource, /type="checkbox"/);
   assert.match(telegramSource, /t\('telegram\.chatId'\)/);
-  assert.match(telegramSource, /t\('telegram\.edgechatGroup'\)/);
+  assert.match(telegramSource, /t\('telegram\.zychatGroup'\)/);
   assert.match(telegramSource, /channel\.kind === 'private'/);
 });
 

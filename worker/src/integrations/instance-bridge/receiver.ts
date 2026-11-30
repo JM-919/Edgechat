@@ -15,7 +15,7 @@ export async function receiveBridgeRequest(env: BridgeEnv, request: Request) {
   const binding = await getBinding(env, envelope.bindingId);
   if (!binding || !(envelope.type === "claim" ? binding.invitation_secret : binding.secret)) throw bridgeError("authentication_failed", 401);
   const secret = envelope.type === "claim" ? await invitationSecret(env, binding) : await bindingSecret(env, binding);
-  if (!await verify(secret, raw, request.headers.get("x-edgechat-signature") || "")) {
+  if (!await verify(secret, raw, request.headers.get("x-zychat-signature") || "")) {
     throw bridgeError("authentication_failed", 401);
   }
   try {

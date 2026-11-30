@@ -1,12 +1,12 @@
 type D1Row = Record<string, unknown>;
 
 export function createD1Query(env = process.env) {
-  for (const key of ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "EDGECHAT_D1_DATABASE_ID"]) {
+  for (const key of ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "ZYCHAT_D1_DATABASE_ID"]) {
     if (!env[key]) throw new Error(`Missing required environment variable: ${key}`);
   }
   return async (sql: string, params: unknown[] = []): Promise<D1Row[]> => {
     const response = await fetch(
-      `https://api.cloudflare.com/client/v4/accounts/${env.CLOUDFLARE_ACCOUNT_ID}/d1/database/${env.EDGECHAT_D1_DATABASE_ID}/query`,
+      `https://api.cloudflare.com/client/v4/accounts/${env.CLOUDFLARE_ACCOUNT_ID}/d1/database/${env.ZYCHAT_D1_DATABASE_ID}/query`,
       {
         method: "POST",
         headers: {

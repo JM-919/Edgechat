@@ -9,7 +9,7 @@ import {
   unpinRoomMessage
 } from '../message-pinning.js';
 import { submitExternalMessage } from '../external-message-submission.js';
-import { forwardEdgeChatMessageToTelegram } from '../integrations/telegram/bridge.js';
+import { forwardZYChatMessageToTelegram } from '../integrations/telegram/bridge.js';
 import { isGroupChannelKind } from '../../../shared/group-channel.ts';
 import { authorizeRoom } from '../room-access.js';
 import { validateSession } from '../session.js';
@@ -157,7 +157,7 @@ export class ChannelRoom {
           message,
           replyToSenderId
         }),
-        forwardEdgeChatMessageToTelegram(this.env, { room, message }),
+        forwardZYChatMessageToTelegram(this.env, { room, message }),
         wakeForMessage(this.env, room, message)
       ])
     );

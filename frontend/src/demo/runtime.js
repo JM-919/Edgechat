@@ -4,7 +4,7 @@ import { getDemoFileUrl, resetDemoState } from './state.js';
 import { t } from '../i18n.js';
 
 export const isDemoMode = true;
-export const runtimeSessionToken = 'edgechat-demo-session';
+export const runtimeSessionToken = 'zychat-demo-session';
 export const requestRuntime = requestDemo;
 export const getRuntimeFileUrl = getDemoFileUrl;
 export const connectRuntimeRoomSocket = connectDemoRoomSocket;

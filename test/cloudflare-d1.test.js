@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createD1Query } from '../.github/scripts/cloudflare-d1.ts';
 
-const env = { CLOUDFLARE_API_TOKEN: 'test-only-token', CLOUDFLARE_ACCOUNT_ID: 'account', EDGECHAT_D1_DATABASE_ID: 'database' };
+const env = { CLOUDFLARE_API_TOKEN: 'test-only-token', CLOUDFLARE_ACCOUNT_ID: 'account', ZYCHAT_D1_DATABASE_ID: 'database' };
 
 test('D1 API 使用目标账户数据库和绑定参数，不在 SQL 中拼接密码哈希', async (t) => {
   t.mock.method(globalThis, 'fetch', async (url, options) => {

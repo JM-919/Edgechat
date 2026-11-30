@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       apply_encryption_keyring:
-        description: Apply EDGECHAT_ENCRYPTION_KEYRING, retaining every old key ID during rotation
+        description: Apply ZYCHAT_ENCRYPTION_KEYRING, retaining every old key ID during rotation
         required: false
         default: false
         type: boolean
@@ -68,8 +68,8 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          EDGECHAT_KV_NAMESPACE_TITLE: ${{ vars.EDGECHAT_KV_NAMESPACE_TITLE || 'cfchat-sessions' }}
-          EDGECHAT_S3: ${{ secrets.EDGECHAT_S3 }}
+          ZYCHAT_KV_NAMESPACE_TITLE: ${{ vars.ZYCHAT_KV_NAMESPACE_TITLE || 'cfchat-sessions' }}
+          ZYCHAT_S3: ${{ secrets.ZYCHAT_S3 }}
         run: node .github/scripts/ensure-cloudflare-resources.mjs
       - name: Generate wrangler config for CI
         shell: bash
@@ -97,33 +97,33 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          EDGECHAT_D1_DATABASE_ID: ${{ steps.ensure_resources.outputs.d1_database_id }}
+          ZYCHAT_D1_DATABASE_ID: ${{ steps.ensure_resources.outputs.d1_database_id }}
         run: node .github/scripts/prepare-d1-migrations.mjs
       - name: Apply D1 migrations
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler d1 execute ${{ steps.ensure_resources.outputs.d1_database_name }} --remote --file .tmp/edgechat-d1-migrations.sql --config wrangler.ci.toml
+        run: npx wrangler d1 execute ${{ steps.ensure_resources.outputs.d1_database_name }} --remote --file .tmp/zychat-d1-migrations.sql --config wrangler.ci.toml
       - name: Verify D1 schema contract
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          EDGECHAT_D1_DATABASE_ID: ${{ steps.ensure_resources.outputs.d1_database_id }}
+          ZYCHAT_D1_DATABASE_ID: ${{ steps.ensure_resources.outputs.d1_database_id }}
         run: node .github/scripts/prepare-d1-migrations.mjs --verify
       - name: Sync administrator credentials (optional)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          EDGECHAT_D1_DATABASE_ID: ${{ steps.ensure_resources.outputs.d1_database_id }}
-          EDGECHAT_ADMIN_USERNAME: ${{ secrets.EDGECHAT_ADMIN_USERNAME || secrets.CFCHAT_ADMIN_USERNAME }}
-          EDGECHAT_ADMIN_PASSWORD: ${{ secrets.EDGECHAT_ADMIN_PASSWORD || secrets.CFCHAT_ADMIN_PASSWORD }}
-          EDGECHAT_ADMIN_DISPLAY_NAME: ${{ secrets.EDGECHAT_ADMIN_DISPLAY_NAME || secrets.CFCHAT_ADMIN_DISPLAY_NAME }}
+          ZYCHAT_D1_DATABASE_ID: ${{ steps.ensure_resources.outputs.d1_database_id }}
+          ZYCHAT_ADMIN_USERNAME: ${{ secrets.ZYCHAT_ADMIN_USERNAME || secrets.CFCHAT_ADMIN_USERNAME }}
+          ZYCHAT_ADMIN_PASSWORD: ${{ secrets.ZYCHAT_ADMIN_PASSWORD || secrets.CFCHAT_ADMIN_PASSWORD }}
+          ZYCHAT_ADMIN_DISPLAY_NAME: ${{ secrets.ZYCHAT_ADMIN_DISPLAY_NAME || secrets.CFCHAT_ADMIN_DISPLAY_NAME }}
         shell: bash
         run: |
-          if [[ -n "$EDGECHAT_ADMIN_USERNAME" && -n "$EDGECHAT_ADMIN_PASSWORD" ]]; then
+          if [[ -n "$ZYCHAT_ADMIN_USERNAME" && -n "$ZYCHAT_ADMIN_PASSWORD" ]]; then
             node .github/scripts/sync-admin-credentials.ts
-          elif [[ -n "$EDGECHAT_ADMIN_USERNAME" || -n "$EDGECHAT_ADMIN_PASSWORD" ]]; then
-            echo "Configure both EDGECHAT_ADMIN_USERNAME and EDGECHAT_ADMIN_PASSWORD Repository Secrets."
+          elif [[ -n "$ZYCHAT_ADMIN_USERNAME" || -n "$ZYCHAT_ADMIN_PASSWORD" ]]; then
+            echo "Configure both ZYCHAT_ADMIN_USERNAME and ZYCHAT_ADMIN_PASSWORD Repository Secrets."
             exit 1
           else
             echo "Skipping administrator credential sync; admin credentials were not provided."
@@ -132,37 +132,37 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          EDGECHAT_D1_DATABASE_ID: ${{ steps.ensure_resources.outputs.d1_database_id }}
+          ZYCHAT_D1_DATABASE_ID: ${{ steps.ensure_resources.outputs.d1_database_id }}
         run: node .github/scripts/prepare-d1-migrations.mjs --verify-admin
       # 先注入 S3，再发布无 R2 binding 的版本；缺省分支不执行任何额外云操作。
       - name: Configure custom S3 secret (optional)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          EDGECHAT_S3: ${{ secrets.EDGECHAT_S3 }}
+          ZYCHAT_S3: ${{ secrets.ZYCHAT_S3 }}
         shell: bash
         run: |
-          if [[ -n "${EDGECHAT_S3//[[:space:]]/}" && "${EDGECHAT_S3//[[:space:]]/}" != "r2" ]]; then
-            printf '%s' "$EDGECHAT_S3" | npx wrangler secret put EDGECHAT_S3 --config wrangler.ci.toml
+          if [[ -n "${ZYCHAT_S3//[[:space:]]/}" && "${ZYCHAT_S3//[[:space:]]/}" != "r2" ]]; then
+            printf '%s' "$ZYCHAT_S3" | npx wrangler secret put ZYCHAT_S3 --config wrangler.ci.toml
           fi
       - name: Prepare Worker encryption secret
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          EDGECHAT_WORKER_NAME: cfchat
-          EDGECHAT_SECRETS_FILE: .tmp/worker-secrets.json
-          EDGECHAT_ENCRYPTION_KEYRING: ${{ secrets.EDGECHAT_ENCRYPTION_KEYRING }}
-          EDGECHAT_APPLY_ENCRYPTION_KEYRING: ${{ github.event_name == 'workflow_dispatch' && inputs.apply_encryption_keyring || false }}
-          EDGECHAT_ROTATE_ENCRYPTION_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.rotate_encryption_key || false }}
+          ZYCHAT_WORKER_NAME: cfchat
+          ZYCHAT_SECRETS_FILE: .tmp/worker-secrets.json
+          ZYCHAT_ENCRYPTION_KEYRING: ${{ secrets.ZYCHAT_ENCRYPTION_KEYRING }}
+          ZYCHAT_APPLY_ENCRYPTION_KEYRING: ${{ github.event_name == 'workflow_dispatch' && inputs.apply_encryption_keyring || false }}
+          ZYCHAT_ROTATE_ENCRYPTION_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.rotate_encryption_key || false }}
         run: node .github/scripts/prepare-worker-encryption-secret.mjs
       - name: Validate optional TURN configuration
         env:
-          EDGECHAT_TURN_KEY_ID: ${{ secrets.EDGECHAT_TURN_KEY_ID }}
-          EDGECHAT_TURN_API_TOKEN: ${{ secrets.EDGECHAT_TURN_API_TOKEN }}
+          ZYCHAT_TURN_KEY_ID: ${{ secrets.ZYCHAT_TURN_KEY_ID }}
+          ZYCHAT_TURN_API_TOKEN: ${{ secrets.ZYCHAT_TURN_API_TOKEN }}
         shell: bash
         run: |
-          if [[ -n "$EDGECHAT_TURN_KEY_ID" || -n "$EDGECHAT_TURN_API_TOKEN" ]]; then
-            test -n "$EDGECHAT_TURN_KEY_ID" && test -n "$EDGECHAT_TURN_API_TOKEN"
+          if [[ -n "$ZYCHAT_TURN_KEY_ID" || -n "$ZYCHAT_TURN_API_TOKEN" ]]; then
+            test -n "$ZYCHAT_TURN_KEY_ID" && test -n "$ZYCHAT_TURN_API_TOKEN"
           fi
       - name: Deploy worker
         env:
@@ -180,42 +180,42 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          EDGECHAT_S3: ${{ secrets.EDGECHAT_S3 }}
+          ZYCHAT_S3: ${{ secrets.ZYCHAT_S3 }}
         shell: bash
         run: |
-          if [[ "${EDGECHAT_S3//[[:space:]]/}" == "r2" ]]; then
-            printf '%s' 'r2' | npx wrangler secret put EDGECHAT_S3 --config wrangler.ci.toml
+          if [[ "${ZYCHAT_S3//[[:space:]]/}" == "r2" ]]; then
+            printf '%s' 'r2' | npx wrangler secret put ZYCHAT_S3 --config wrangler.ci.toml
           fi
       - name: Configure direct transfers for the deployed R2 bucket
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           R2_BUCKET_NAME: ${{ steps.ensure_resources.outputs.r2_bucket_name }}
-          EDGECHAT_R2_ORIGINS: ${{ vars.EDGECHAT_R2_ORIGINS }}
+          ZYCHAT_R2_ORIGINS: ${{ vars.ZYCHAT_R2_ORIGINS }}
         if: steps.ensure_resources.outputs.r2_available == 'true'
         run: node .github/scripts/configure-r2-direct.mjs wrangler.ci.toml
       - name: Configure TURN secrets (optional)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          EDGECHAT_TURN_KEY_ID: ${{ secrets.EDGECHAT_TURN_KEY_ID }}
-          EDGECHAT_TURN_API_TOKEN: ${{ secrets.EDGECHAT_TURN_API_TOKEN }}
+          ZYCHAT_TURN_KEY_ID: ${{ secrets.ZYCHAT_TURN_KEY_ID }}
+          ZYCHAT_TURN_API_TOKEN: ${{ secrets.ZYCHAT_TURN_API_TOKEN }}
         shell: bash
         run: |
-          if [[ -n "$EDGECHAT_TURN_KEY_ID" || -n "$EDGECHAT_TURN_API_TOKEN" ]]; then
-            test -n "$EDGECHAT_TURN_KEY_ID" && test -n "$EDGECHAT_TURN_API_TOKEN"
-            printf '%s' "$EDGECHAT_TURN_KEY_ID" | npx wrangler secret put EDGECHAT_TURN_KEY_ID --config wrangler.ci.toml
-            printf '%s' "$EDGECHAT_TURN_API_TOKEN" | npx wrangler secret put EDGECHAT_TURN_API_TOKEN --config wrangler.ci.toml
+          if [[ -n "$ZYCHAT_TURN_KEY_ID" || -n "$ZYCHAT_TURN_API_TOKEN" ]]; then
+            test -n "$ZYCHAT_TURN_KEY_ID" && test -n "$ZYCHAT_TURN_API_TOKEN"
+            printf '%s' "$ZYCHAT_TURN_KEY_ID" | npx wrangler secret put ZYCHAT_TURN_KEY_ID --config wrangler.ci.toml
+            printf '%s' "$ZYCHAT_TURN_API_TOKEN" | npx wrangler secret put ZYCHAT_TURN_API_TOKEN --config wrangler.ci.toml
           fi
       - name: Configure Turnstile secret (optional)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          EDGECHAT_TURNSTILE_SECRET_KEY: ${{ secrets.EDGECHAT_TURNSTILE_SECRET_KEY }}
+          ZYCHAT_TURNSTILE_SECRET_KEY: ${{ secrets.ZYCHAT_TURNSTILE_SECRET_KEY }}
         shell: bash
         run: |
-          if [[ -n "$EDGECHAT_TURNSTILE_SECRET_KEY" ]]; then
-            printf '%s' "$EDGECHAT_TURNSTILE_SECRET_KEY" | npx wrangler secret put EDGECHAT_TURNSTILE_SECRET_KEY --config wrangler.ci.toml
+          if [[ -n "$ZYCHAT_TURNSTILE_SECRET_KEY" ]]; then
+            printf '%s' "$ZYCHAT_TURNSTILE_SECRET_KEY" | npx wrangler secret put ZYCHAT_TURNSTILE_SECRET_KEY --config wrangler.ci.toml
           fi
       - name: Remove temporary secret files
         if: always()

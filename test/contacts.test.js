@@ -33,7 +33,7 @@ async function harness() {
 		id: 2, username: "existing-dm", display_name: "existing-dm", is_super_admin: 0, session_version: 0,
 	});
 	async function request(path, { token = admin.token, method = "GET", body } = {}) {
-		const response = await worker.fetch(new Request(`https://edgechat.test/api${path}`, {
+		const response = await worker.fetch(new Request(`https://zychat.test/api${path}`, {
 			method,
 			headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), "Content-Type": "application/json" },
 			...(body === undefined ? {} : { body: JSON.stringify(body) }),

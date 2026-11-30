@@ -3,7 +3,7 @@ import { getNativeNotificationBridge } from "../capacitor-platform.ts";
 import { t } from "../i18n.js";
 import { messageMarkdownToPlainText } from "../message-markdown.ts";
 
-const STORAGE_KEY_PREFIX = "edgechat:browser-notifications";
+const STORAGE_KEY_PREFIX = "zychat:browser-notifications";
 
 export function browserNotificationRoomKey(room) {
 	return room ? `${room.kind}:${Number(room.id)}` : "";
@@ -171,11 +171,11 @@ export function useBrowserNotifications(options = {}) {
 		}
 
 		const callInvite = event?.type === 'call_invite';
-		const title = callInvite ? `${room.name || 'EdgeChat'} · ${t('call.incoming')}` : event?.replyToMe
-			? t("notifications.repliedTitle", { room: room.name || "EdgeChat" })
+		const title = callInvite ? `${room.name || 'ZY-Chat'} · ${t('call.incoming')}` : event?.replyToMe
+			? t("notifications.repliedTitle", { room: room.name || "ZY-Chat" })
 			: event?.mentionsMe
-				? t("notifications.mentionedTitle", { room: room.name || "EdgeChat" })
-				: room.name || "EdgeChat";
+				? t("notifications.mentionedTitle", { room: room.name || "ZY-Chat" })
+				: room.name || "ZY-Chat";
 		const senderName =
 			event?.sender?.displayName || event?.sender?.username || "";
 			const attentionBody = [
@@ -197,14 +197,14 @@ export function useBrowserNotifications(options = {}) {
 			void nativeNotifications.showNotification({
 				title,
 				body,
-				tag: `edgechat:${browserNotificationRoomKey(room)}`,
+				tag: `zychat:${browserNotificationRoomKey(room)}`,
 				roomKind: room.kind,
 				roomId: Number(room.id),
 			});
 			return true;
 		}
 
-		const tag = `edgechat:${browserNotificationRoomKey(room)}`;
+		const tag = `zychat:${browserNotificationRoomKey(room)}`;
 
 		// PWA / standalone 模式下，Service Worker 的 showNotification 比
 		// Notification 构造函数更可靠（构造函数在部分 Chrome 独立窗口中

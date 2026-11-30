@@ -46,7 +46,7 @@ function delay() {
 
 function sessionForUser(user) {
   return {
-    token: 'edgechat-demo-session',
+    token: 'zychat-demo-session',
     userId: user.id,
     username: user.username,
     displayName: user.displayName,
@@ -252,7 +252,7 @@ function createAdminUser(body, allowRole = false) {
 async function handleDemoRequest(path, options = {}) {
   await delay();
   const method = String(options.method || 'GET').toUpperCase();
-  const url = new URL(path, 'https://edgechat.demo');
+  const url = new URL(path, 'https://zychat.demo');
   const pathname = url.pathname;
   const body = parseBody(options);
   if (pathname.startsWith('/admin/')) authorizeDemoAdmin(pathname, method, body);
@@ -561,8 +561,8 @@ async function handleDemoRequest(path, options = {}) {
     if (!body.botToken) fail('请输入 Bot Token');
     demoState.telegram.config = {
       configured: true,
-      botUsername: 'edgechat_demo_bot',
-      webhookUrl: 'https://edgechat-demo.workers.dev/api/telegram/webhook'
+      botUsername: 'zychat_demo_bot',
+      webhookUrl: 'https://zychat-demo.workers.dev/api/telegram/webhook'
     };
     return telegramPayload();
   }

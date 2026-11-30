@@ -4,7 +4,7 @@ import { usesCustomS3 } from './s3-config.ts';
 export const MIB = 1024 * 1024;
 export const DIRECT_MAX_MIB = 1024;
 export const proxyCeiling = env => Number(env.MAX_FILE_SIZE || 20 * MIB);
-export const directEnabled = env => Boolean(env.FILES && env.EDGECHAT_R2_DIRECT && env.EDGECHAT_FILE_WRAPPING && !usesCustomS3(env.EDGECHAT_S3));
+export const directEnabled = env => Boolean(env.FILES && env.ZYCHAT_R2_DIRECT && env.ZYCHAT_FILE_WRAPPING && !usesCustomS3(env.ZYCHAT_S3));
 
 export async function uploadLimits(env) {
   const row = await env.DB.prepare("SELECT setting_value FROM site_settings WHERE setting_key = 'max_upload_bytes'").first();
@@ -15,7 +15,7 @@ export async function uploadLimits(env) {
 }
 
 export function directSigner(env) {
-  const { accountId, bucket, accessKeyId, secretAccessKey } = JSON.parse(env.EDGECHAT_R2_DIRECT);
+  const { accountId, bucket, accessKeyId, secretAccessKey } = JSON.parse(env.ZYCHAT_R2_DIRECT);
   if (!/^[a-f\d]{32}$/.test(accountId) || !/^[a-z0-9-]+$/.test(bucket) || !accessKeyId || !secretAccessKey) {
     throw new Error('R2 直传配置无效');
   }

@@ -40,11 +40,11 @@ async function integration(request: Request, env, ctx, dispatch) {
   const telegram = path === '/api/integrations/telegram/webhook'
     && request.headers.has('X-Telegram-Bot-Api-Secret-Token');
   const bridge = path === '/api/integrations/instance-bridge/v1'
-    && request.headers.has('x-edgechat-signature');
+    && request.headers.has('x-zychat-signature');
   if (!telegram && !bridge) return null;
   const response = await dispatch(request, env, ctx);
   // 协议自身先验证 secret/HMAC。桥接签名错误响应只可能在认证成功后生成，应保留供对端重试判定。
-  if (response.ok || (bridge && response.headers.has('x-edgechat-signature'))) return privateResponse(response);
+  if (response.ok || (bridge && response.headers.has('x-zychat-signature'))) return privateResponse(response);
   return notFound();
 }
 

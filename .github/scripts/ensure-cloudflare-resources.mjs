@@ -34,13 +34,13 @@ function readEnv(env, ...names) {
 function resourceNames(env) {
   return {
     d1DatabaseName:
-      readEnv(env, "EDGECHAT_D1_DATABASE_NAME", "CFCHAT_D1_DATABASE_NAME") ??
+      readEnv(env, "ZYCHAT_D1_DATABASE_NAME", "CFCHAT_D1_DATABASE_NAME") ??
       LEGACY_D1_DATABASE_NAME,
     kvNamespaceTitle:
-      readEnv(env, "EDGECHAT_KV_NAMESPACE_TITLE", "CFCHAT_KV_NAMESPACE_TITLE") ??
+      readEnv(env, "ZYCHAT_KV_NAMESPACE_TITLE", "CFCHAT_KV_NAMESPACE_TITLE") ??
       LEGACY_KV_NAMESPACE_TITLE,
     r2BucketName:
-      readEnv(env, "EDGECHAT_R2_BUCKET_NAME", "CFCHAT_R2_BUCKET_NAME") ??
+      readEnv(env, "ZYCHAT_R2_BUCKET_NAME", "CFCHAT_R2_BUCKET_NAME") ??
       LEGACY_R2_BUCKET_NAME,
   };
 }
@@ -315,9 +315,9 @@ export async function ensureCloudflareResources({
 } = {}) {
   const names = resourceNames(env);
   const context = { accountId, apiToken, fetchImpl };
-  const customS3 = usesCustomS3(env.EDGECHAT_S3);
+  const customS3 = usesCustomS3(env.ZYCHAT_S3);
   // 在任何云端写操作之前检查必填项；不探测外部服务，也不输出配置或凭据。
-  if (customS3) parseS3Config(env.EDGECHAT_S3);
+  if (customS3) parseS3Config(env.ZYCHAT_S3);
 
   console.log("Ensuring Cloudflare resources for production deployment...");
   console.log(`Target account: ${accountId}`);
