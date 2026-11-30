@@ -70,7 +70,7 @@ test("Capacitor keeps its published Android application ID", () => {
 	const config = JSON.parse(read("../capacitor/capacitor.config.json"));
 	const appBuild = read("../capacitor/android/app/build.gradle");
 	assert.equal(config.appId, "com.zy.chat");
-	assert.match(appBuild, /applicationId "com\.aozorae\.zychat\.web"/);
+	assert.match(appBuild, /applicationId "com\.zy\.chat"/);
 });
 
 test("Capacitor asks for a server at sign-in and registers the Kotlin bridge", () => {
@@ -80,10 +80,10 @@ test("Capacitor asks for a server at sign-in and registers the Kotlin bridge", (
 		"../frontend/src/components/chat/GroupSettingsDialog.vue",
 	);
 	const mainActivity = read(
-		"../capacitor/android/app/src/main/java/com/aozorae/zychat/web/MainActivity.kt",
+		"../capacitor/android/app/src/main/java/com/zy/chat/MainActivity.kt",
 	);
 	const plugin = read(
-		"../capacitor/android/app/src/main/java/com/aozorae/zychat/web/nativebridge/ZYChatNativePlugin.kt",
+		"../capacitor/android/app/src/main/java/com/zy/chat/nativebridge/ZYChatNativePlugin.kt",
 	);
 	assert.match(loginPage, /v-if="isCapacitorAndroid"/);
 	assert.match(loginPage, /new FormData\(event\.currentTarget\)/);

@@ -636,7 +636,7 @@ watch(
           <div class="sidebar-header-actions">
             <a
               class="header-action header-action--github"
-              href="https://github.com/ZY-Chat/ZY-Chat"
+              href="https://github.com/JM-919/Edgechat"
               target="_blank"
               rel="noopener noreferrer"
               :title="t('nav.githubRepository')"

@@ -70,7 +70,8 @@ initializeI18n().finally(() => {
 
   // 原生返回键桥接：hash 路由不产生 WebView 历史条目，需要由 Vue Router 判断能否后退。
   // 返回值约定：'back' 表示已处理，'exit' 表示应退出应用。
-  if (isCapacitorAndroid) {
+  // 用 typeof 守卫：测试沙箱会剥离 import，直接引用未定义标识符会抛 ReferenceError。
+  if (typeof isCapacitorAndroid !== 'undefined' && isCapacitorAndroid) {
     globalThis.__zychatNativeBack = () => {
       const current = router.currentRoute.value;
       const path = current?.path || '';
