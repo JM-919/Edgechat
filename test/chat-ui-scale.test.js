@@ -140,7 +140,7 @@ test("桌面侧栏提供明确的个人设置入口并保留移动端入口", ()
 });
 
 	test("GitHub 仓库入口位于添加人员左侧并复用相同按钮尺寸", () => {
-		const githubLink = chatPage.indexOf('href="https://github.com/ZY-Chat/ZY-Chat"');
+		const githubLink = chatPage.indexOf('href="https://github.com/JM-919/Edgechat"');
 		const addConversation = chatPage.indexOf(':title="t(\'chat.addPeople\')"');
 	assert.notEqual(githubLink, -1);
 	assert.ok(githubLink < addConversation);
