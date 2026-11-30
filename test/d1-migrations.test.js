@@ -349,5 +349,8 @@ test("CI Wrangler 配置保留收件箱 Durable Object 与管理员变量", () =
 
 	assert.match(config, /ADMIN_USERNAMES = "admin"/);
 	assert.match(config, /name = "USER_INBOX"\s+class_name = "UserInbox"/);
-	assert.match(config, /tag = "v2"\s+new_sqlite_classes = \["UserInbox"\]/);
+	// Durable Object 采用声明式 exports 注册：该 Worker 曾以 exports 流程部署，
+	// Cloudflare 不允许回退到旧的 [[migrations]] 形式（错误码 100403）。
+	assert.match(config, /\[exports\.UserInbox\]\s+type = "durable-object"\s+storage = "sqlite"/);
+	assert.doesNotMatch(config, /\[\[migrations\]\]/);
 });
